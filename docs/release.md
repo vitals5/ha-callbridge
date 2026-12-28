@@ -2,7 +2,7 @@ Update **both** the Home Assistant integration and Android app. Restart HA, refr
 
 ## Home Assistant integration
 
-Use HACS or extract `CallBridge-HA-v0.1.3.zip` into the HA configuration directory. The flat `callbridge.zip` is for HACS. HA installs the aiortc dependency on first load.
+Use HACS or extract `CallBridge-HA-v0.1.4.zip` into the HA configuration directory. The flat `callbridge.zip` is for HACS. HA installs the aiortc dependency on first load.
 
 - Two-way profiles with a camera now connect the phone microphone to the camera after answer. Choose **Browser** under **Talk to** to keep the previous operator workflow.
 - Camera audio requires a compatible, reachable HA WebRTC provider with talkback. A snapshot or a stream name cannot establish compatibility. Verify the same entity in HA before relying on two-way audio.

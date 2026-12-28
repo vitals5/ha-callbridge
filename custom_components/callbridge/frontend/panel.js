@@ -6878,7 +6878,7 @@ class as extends vA {
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.3" : "/callbridge-brand/logo.png?v=0.1.3"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.4" : "/callbridge-brand/logo.png?v=0.1.4"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>

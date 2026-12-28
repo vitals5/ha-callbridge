@@ -5,7 +5,7 @@ Use Python 3.14, Node 22, JDK 17, Android SDK 36, Build Tools 35.0.0, NDK 27.2.1
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-pip install homeassistant==2026.12.3 aiortc==1.18.0 pytest pytest-asyncio ruff mypy
+pip install homeassistant==2026.12.3 aiortc==1.18.0 numpy==2.3.2 PyTurboJPEG==1.8.3 av==19.0.2 pillow pytest pytest-asyncio ruff mypy
 python scripts/check_clean_refs.py
 ruff check custom_components scripts tests
 mypy custom_components/callbridge
