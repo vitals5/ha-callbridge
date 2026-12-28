@@ -27,7 +27,10 @@ async def async_setup(hass, config):
     ):
         hass.http.register_view(view())
     await hass.http.async_register_static_paths(
-        [StaticPathConfig("/callbridge-assets", str(Path(__file__).parent / "frontend"), False)]
+        [
+            StaticPathConfig("/callbridge-assets", str(Path(__file__).parent / "frontend"), False),
+            StaticPathConfig("/callbridge-brand", str(Path(__file__).parent / "brand"), False),
+        ]
     )
     services.register(hass)
     return True
@@ -59,7 +62,7 @@ async def async_setup_entry(hass, entry):
         "callbridge-panel",
         sidebar_title="CallBridge",
         sidebar_icon="mdi:phone-in-talk",
-        module_url="/callbridge-assets/panel.js?v=0.1.1",
+        module_url="/callbridge-assets/panel.js?v=0.1.2",
         require_admin=True,
     )
     return True

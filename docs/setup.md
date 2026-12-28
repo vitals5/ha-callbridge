@@ -4,7 +4,7 @@
 
 Use HA Core 2026.3 or later with the HTTP, frontend and Companion integrations. The development test version is 2026.12.3. Set a reachable HTTPS address under Settings → System → Network. Configure a second trusted internal HTTPS address for LAN-first access if available. A plain HTTP internal URL is skipped. Use a valid certificate and the root of the host. The client does not accept redirects or custom certificate exceptions.
 
-Follow the HACS installation steps in the README. For a manual installation, extract callbridge.zip into config/custom_components/callbridge so manifest.json is immediately inside that directory. Restart HA and add the integration once. Open the sidebar as an administrator. The built files are included.
+Follow the HACS installation steps in the README. For a manual installation, extract the versioned CallBridge-HA ZIP into the Home Assistant configuration directory alongside configuration.yaml. It includes custom_components/callbridge and blueprints/automation/callbridge. The separate HACS archive callbridge.zip contains only the contents of custom_components/callbridge. Use one installation method. Restart HA and add the integration once. Open the sidebar as an administrator. The built files are included.
 
 ## Pairing and permissions
 

@@ -14,6 +14,7 @@ import { styles } from "./views/styles";
 type Dict = Record<string, string>;
 type Hass = Catalog & {
   language: string;
+  themes?: { darkMode?: boolean };
   callApi: <T>(method: string, path: string, body?: object) => Promise<T>;
 };
 type Device = {
@@ -78,7 +79,9 @@ class Panel extends LitElement {
   private connecting = false;
   set hass(value: Hass) {
     const first = !this.home;
-    const changed = value.language !== this.home?.language;
+    const changed =
+      value.language !== this.home?.language ||
+      value.themes?.darkMode !== this.home?.themes?.darkMode;
     this.home = value;
     if (first && this.isConnected) this.start();
     if (changed) this.requestUpdate();
@@ -619,7 +622,13 @@ class Panel extends LitElement {
         >
           ${icon("menu")}
         </button>
-        <h1>CallBridge</h1>
+        <h1>
+          <img
+            class="brand"
+            alt="CallBridge"
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.2" : "/callbridge-brand/logo.png?v=0.1.2"}
+          />
+        </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>
       </header>
       <nav>

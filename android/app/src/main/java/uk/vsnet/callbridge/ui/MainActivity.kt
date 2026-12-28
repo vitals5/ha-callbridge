@@ -16,6 +16,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
@@ -117,7 +118,11 @@ class MainActivity : ComponentActivity() {
             }
             BackHandler(enabled = step != 0 && setupComplete()) { step = 0 }
             Screen(step) {
-                Text(app.text(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
+                Image(
+                    painterResource(R.drawable.callbridge_logo),
+                    contentDescription = app.text(R.string.app_name),
+                    modifier = Modifier.widthIn(max = 248.dp).fillMaxWidth().aspectRatio(3.8f)
+                )
                 if (step > 0) Text(app.localized.getString(R.string.step, step), color = MaterialTheme.colorScheme.primary)
                 if (app.problem) Text(app.text(R.string.failed), color = MaterialTheme.colorScheme.error)
                 when (step) {

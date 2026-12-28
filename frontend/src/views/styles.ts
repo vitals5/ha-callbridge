@@ -46,6 +46,18 @@ export const styles = css`
     font-size: 24px;
     letter-spacing: -0.7px;
   }
+  header h1 {
+    min-width: 0;
+    flex: 0 1 215px;
+    max-width: calc(100% - 96px);
+  }
+  .brand {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3.8;
+    object-fit: contain;
+    object-position: left;
+  }
   h2 {
     font-size: 21px;
     letter-spacing: -0.4px;

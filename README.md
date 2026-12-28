@@ -1,8 +1,11 @@
-# CallBridge
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/callbridge/brand/dark_logo.png">
+  <img alt="CallBridge" src="custom_components/callbridge/brand/logo.png" width="370">
+</picture>
 
 [![CI](https://github.com/vitals5/ha-callbridge/actions/workflows/ci.yml/badge.svg)](https://github.com/vitals5/ha-callbridge/actions/workflows/ci.yml)
 
-Ring one phone or a group from Home Assistant. Answer on Android, use the browser as an intercom or talk between two paired phones. The first phone to answer stops the other phones ringing. Profile buttons send events back to Home Assistant.
+Ring one phone or a group from Home Assistant. Answer on Android, use the browser as an intercom or talk between two paired phones. The first phone to answer stops the other phones ringing. Profile buttons can run scripts and other actions or send events to Home Assistant.
 
 **Early release.** Device testing is still required. Do not rely on CallBridge for emergency calls or safety-critical alarms.
 
@@ -16,7 +19,9 @@ Ring one phone or a group from Home Assistant. Answer on Android, use the browse
 1. Install the Android Home Assistant Companion app and register the phone with HA. Confirm that its notification action works.
 2. Add `https://github.com/vitals5/ha-callbridge` to HACS as a custom **Integration** repository. Download CallBridge, restart HA and add **CallBridge** in Settings → Devices & services.
 3. Install the signed APK from [Releases](https://github.com/vitals5/ha-callbridge/releases). Open **CallBridge → Devices** in HA, select the phone's Companion service and create a pairing code.
-4. Scan the code in CallBridge, check the HTTPS origin, connect and finish the permission checks. Run the Companion test, then call the phone from **Intercom**.
+4. Scan the code in CallBridge, check the HTTPS origin, connect and finish the permission checks. Run the optional Companion test, choose **Finish setup**, then call the phone from **Intercom**.
+
+For manual installation use the **CallBridge-HA** ZIP from [the latest release](https://github.com/vitals5/ha-callbridge/releases/latest). Extract it into your Home Assistant configuration directory. It includes the custom component and automation blueprints. HACS uses the smaller flat `callbridge.zip` instead.
 
 See [setup](docs/setup.md), [tunnel configuration](docs/cloudflared.md), [troubleshooting](docs/troubleshooting.md) and the [device test matrix](docs/testing.md).
 

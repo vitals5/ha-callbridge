@@ -5942,6 +5942,18 @@ const ml = Wr`
     font-size: 24px;
     letter-spacing: -0.7px;
   }
+  header h1 {
+    min-width: 0;
+    flex: 0 1 215px;
+    max-width: calc(100% - 96px);
+  }
+  .brand {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3.8;
+    object-fit: contain;
+    object-position: left;
+  }
   h2 {
     font-size: 21px;
     letter-spacing: -0.4px;
@@ -6363,7 +6375,7 @@ class gl extends mA {
   snapshot = "";
   connecting = !1;
   set hass(A) {
-    const r = !this.home, t = A.language !== this.home?.language;
+    const r = !this.home, t = A.language !== this.home?.language || A.themes?.darkMode !== this.home?.themes?.darkMode;
     this.home = A, r && this.isConnected && this.start(), t && this.requestUpdate();
   }
   get lang() {
@@ -6772,7 +6784,13 @@ class gl extends mA {
         >
           ${z("menu")}
         </button>
-        <h1>CallBridge</h1>
+        <h1>
+          <img
+            class="brand"
+            alt="CallBridge"
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.2" : "/callbridge-brand/logo.png?v=0.1.2"}
+          />
+        </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>
       </header>
       <nav>

@@ -38,7 +38,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: hacs
-          path: callbridge.zip
+          path: |
+            callbridge.zip
+            CallBridge-HA-v*.zip
   android:
     needs: references
     runs-on: ubuntu-latest

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import uk.vsnet.callbridge.BridgeApp
@@ -82,7 +83,11 @@ class IncomingCallActivity : ComponentActivity() {
                     "mdi:alarm-light" -> "🚨"
                     else -> "☎"
                 }
-                Text(symbol, center, color = tint, style = MaterialTheme.typography.displayLarge)
+                if (test) {
+                    Image(painterResource(R.drawable.callbridge_icon), null, center.height(88.dp))
+                } else {
+                    Text(symbol, center, color = tint, style = MaterialTheme.typography.displayLarge)
+                }
                 Text(app.label(call, "title"), center, style = MaterialTheme.typography.headlineLarge)
                 Text(if (test) app.text(R.string.test_success) else app.label(call, "subtitle"), center)
                 app.image?.let { Image(it.asImageBitmap(), null, center.heightIn(max = 220.dp)) }
