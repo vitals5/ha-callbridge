@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 import kotlin.concurrent.thread
-import org.json.JSONObject
 import uk.vsnet.callbridge.BridgeApp
 import uk.vsnet.callbridge.R
 import uk.vsnet.callbridge.network.Transport
@@ -110,6 +109,7 @@ class MainActivity : ComponentActivity() {
                 if (app.problem) Text(app.text(R.string.failed), color = MaterialTheme.colorScheme.error)
                 when (step) {
                     1 -> {
+                        Text(app.text(R.string.pair), style = MaterialTheme.typography.titleLarge)
                         Text(app.text(R.string.pair_hint))
                         OutlinedTextField(link, {
                             link = it
@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
                         }) { Text(app.text(R.string.scan)) }
                         Button({ pair() }, enabled = link.isNotEmpty() && !waiting) { Text(app.text(R.string.connect)) }
                     }
-                    2 -> key(revision) { permissions() }
+                    2 -> key(revision) { Permissions() }
                     3 -> {
                         Text(app.text(R.string.diagnostics), style = MaterialTheme.typography.titleLarge)
                         Text(app.device?.optString("notify").orEmpty())
@@ -145,7 +145,7 @@ class MainActivity : ComponentActivity() {
                         if (app.phones.isNotEmpty()) Text(app.text(R.string.dial), style = MaterialTheme.typography.titleLarge)
                         app.phones.forEach { (id, name) ->
                             Button(
-                                { app.send("call.start", JSONObject().put("data", JSONObject().put("target_device", id))) },
+                                { app.dial(id) },
                                 enabled =
                                 app.connected && app.call == null && permitted(RECORD_AUDIO)
                             ) { Text(name) }
@@ -170,18 +170,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    @Composable private fun permission(label: Int, ok: Boolean, click: () -> Unit) {
+    @Composable private fun PermissionRow(label: Int, ok: Boolean, click: () -> Unit) {
         OutlinedButton(click, Modifier.fillMaxWidth()) {
             Text("● ", color = if (ok) Color(0xff20aa78) else Color(0xffdf8135))
             Text(app.text(label))
         }
     }
 
-    @Composable private fun permissions() {
+    @Composable private fun Permissions() {
         val manager = getSystemService(NotificationManager::class.java)
         Text(app.text(R.string.permissions), style = MaterialTheme.typography.titleLarge)
-        permission(R.string.mic, permitted(RECORD_AUDIO)) { ask.launch(RECORD_AUDIO) }
-        permission(R.string.notifications, manager.areNotificationsEnabled()) {
+        PermissionRow(R.string.mic, permitted(RECORD_AUDIO)) { ask.launch(RECORD_AUDIO) }
+        PermissionRow(R.string.notifications, manager.areNotificationsEnabled()) {
             if (Build.VERSION.SDK_INT >= 33 &&
                 !permitted(POST_NOTIFICATIONS)
             ) {
@@ -193,19 +193,19 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >=
             34
         ) {
-            permission(R.string.full, manager.canUseFullScreenIntent()) { open(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg) }
+            PermissionRow(R.string.full, manager.canUseFullScreenIntent()) { open(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg) }
         }
-        permission(
+        PermissionRow(
             R.string.account,
             runCatching {
                 getSystemService(TelecomManager::class.java).getPhoneAccount(account)?.isEnabled == true
             }.getOrDefault(false)
         ) { open(TelecomManager.ACTION_CHANGE_PHONE_ACCOUNTS) }
-        permission(R.string.power, getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) {
+        PermissionRow(R.string.power, getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) {
             open(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
         }
         Text(app.text(R.string.battery_hint))
-        if (Build.VERSION.SDK_INT >= 31) permission(R.string.bluetooth, permitted(BLUETOOTH_CONNECT)) { ask.launch(BLUETOOTH_CONNECT) }
-        permission(R.string.dnd, manager.isNotificationPolicyAccessGranted) { open(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) }
+        if (Build.VERSION.SDK_INT >= 31) PermissionRow(R.string.bluetooth, permitted(BLUETOOTH_CONNECT)) { ask.launch(BLUETOOTH_CONNECT) }
+        PermissionRow(R.string.dnd, manager.isNotificationPolicyAccessGranted) { open(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) }
     }
 }

@@ -43,6 +43,5 @@
     <string name="step">Step %1$d of 3</string>
     <string name="next">Continue</string>
     <string name="back">Back</string>
-    <string name="settings">Setup</string>
     <string name="unlock">Unlock to use this action</string>
 </resources>

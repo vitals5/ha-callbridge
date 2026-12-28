@@ -84,7 +84,7 @@ class IncomingCallActivity : ComponentActivity() {
                 Text(app.label(call, "subtitle"), center)
                 app.image?.let { Image(it.asImageBitmap(), null, center.heightIn(max = 220.dp)) }
                 if (app.active) {
-                    controls(call)
+                    Controls(call)
                 } else if (!outgoing && call.optString("audio_mode") == "two_way") {
                     Button({ answer() }, Modifier.fillMaxWidth().height(64.dp)) { Text(app.text(R.string.answer)) }
                 }
@@ -126,10 +126,10 @@ class IncomingCallActivity : ComponentActivity() {
         }
     }
 
-    @Composable private fun controls(call: JSONObject) {
+    @Composable private fun Controls(call: JSONObject) {
         val engine = app.engine ?: return
         var mute by remember { mutableStateOf(engine.mute) }
-        var ptt by remember { mutableStateOf(false) }
+        var ptt by remember { mutableStateOf(engine.ptt) }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(mute, {
                 mute = it

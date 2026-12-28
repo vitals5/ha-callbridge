@@ -42,6 +42,7 @@ class BridgeApp : Application() {
     var engine by mutableStateOf<Duplex?>(null)
     private var socket: WebSocket? = null
     private var url = ""
+    private var dialDeadline = 0L
     private var consentId = ""
     private var speech: TextToSpeech? = null
     private var reconnect = 0
@@ -156,6 +157,10 @@ class BridgeApp : Application() {
             }
         }, 22000)
     }
+    fun dial(deviceId: String) {
+        dialDeadline = android.os.SystemClock.elapsedRealtime() + 10000
+        send("call.start", JSONObject().put("data", JSONObject().put("target_device", deviceId)))
+    }
     fun send(type: String, data: JSONObject = JSONObject(), cid: String = id) {
         val body = data.put("type", type).put("v", 1).put("call_id", cid).put("ts_ms", System.currentTimeMillis())
         if (socket?.send(body.toString()) != true) problem = true
@@ -185,6 +190,13 @@ class BridgeApp : Application() {
                     return
                 }
                 val first = call == null
+                if (first && m.optBoolean("outgoing")) {
+                    if (!visible || android.os.SystemClock.elapsedRealtime() >= dialDeadline) {
+                        send("call.hangup", cid = cid)
+                        return
+                    }
+                    dialDeadline = 0
+                }
                 call = m
                 val path = m.optString("snapshot_url")
                 if (path.startsWith("/api/callbridge/snapshot/")) {

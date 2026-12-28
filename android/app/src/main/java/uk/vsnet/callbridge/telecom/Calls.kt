@@ -1,6 +1,7 @@
 package uk.vsnet.callbridge.telecom
 import android.app.*
 import android.content.*
+import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
@@ -152,8 +153,13 @@ class CallService : Service() {
             42,
             R.string.active,
             IncomingCallActivity::class.java,
-            android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or
-                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+            when {
+                Build.VERSION.SDK_INT >= 30 ->
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+                Build.VERSION.SDK_INT == 29 -> ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+                else -> 0
+            }
         )
         return START_NOT_STICKY
     }
