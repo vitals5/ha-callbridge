@@ -22,6 +22,10 @@
     <string name="notifications">Benachrichtigungen</string>
     <string name="full">Vollbildanrufe</string>
     <string name="account">Anrufkonto</string>
+    <string name="account_registered">Das Anrufkonto ist registriert. Du musst nichts freigeben.</string>
+    <string name="account_automatic">CallBridge verwaltet das Anrufkonto automatisch. Du kannst direkt weitergehen.</string>
+    <string name="account_unavailable">Das Anrufkonto ist nicht verfügbar. Du kannst fortfahren. CallBridge nutzt dann Anrufbenachrichtigungen.</string>
+    <string name="account_retry">Erneut registrieren</string>
     <string name="power">Hintergrundbetrieb zulassen</string>
     <string name="battery_hint">Bei einigen Herstellern zusätzlich den Autostart aktivieren und die App aus dem Standby entfernen.</string>
     <string name="bluetooth">Bluetooth (optional)</string>
@@ -32,7 +36,12 @@
     <string name="german">Deutsch</string>
     <string name="diagnostics">Verbindungstest</string>
     <string name="test">Weckruf über Companion testen</string>
-    <string name="test_hint">Im WLAN und im Mobilfunknetz wiederholen. LAN oder WAN und Weckzeit prüfen.</string>
+    <string name="finish_setup">Einrichtung abschließen</string>
+    <string name="home">Startseite</string>
+    <string name="test_success">Weckruf empfangen</string>
+    <string name="close_test">Test schließen</string>
+    <string name="dial_hint">Starte zum Gegensprechen im Home-Assistant-Panel einen Anruf oder kopple ein zweites Telefon.</string>
+    <string name="test_hint">Der Weckruf ist optional und prüft das Klingeln ohne Gespräch. Für einen Audioanruf wähle im Home-Assistant-Panel „Gegensprechen“.</string>
     <string name="latency">Weckzeit %1$d ms</string>
     <string name="failed">Verbindung oder Aktion fehlgeschlagen. Kopplung, Berechtigungen und Netzwerk prüfen.</string>
     <string name="offline">Offline</string>

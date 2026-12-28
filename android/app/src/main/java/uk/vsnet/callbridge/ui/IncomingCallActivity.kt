@@ -57,6 +57,7 @@ class IncomingCallActivity : ComponentActivity() {
             }
             Screen {
                 val outgoing = call.optBoolean("outgoing")
+                val test = call.optBoolean("wake_test")
                 val tint = runCatching {
                     Color(android.graphics.Color.parseColor(call.optString("color")))
                 }.getOrDefault(MaterialTheme.colorScheme.primary)
@@ -64,7 +65,9 @@ class IncomingCallActivity : ComponentActivity() {
                 Spacer(Modifier.height(18.dp))
                 Text(
                     app.text(
-                        if (app.active) {
+                        if (test) {
+                            R.string.diagnostics
+                        } else if (app.active) {
                             R.string.active
                         } else if (outgoing) {
                             R.string.calling
@@ -81,7 +84,7 @@ class IncomingCallActivity : ComponentActivity() {
                 }
                 Text(symbol, center, color = tint, style = MaterialTheme.typography.displayLarge)
                 Text(app.label(call, "title"), center, style = MaterialTheme.typography.headlineLarge)
-                Text(app.label(call, "subtitle"), center)
+                Text(if (test) app.text(R.string.test_success) else app.label(call, "subtitle"), center)
                 app.image?.let { Image(it.asImageBitmap(), null, center.heightIn(max = 220.dp)) }
                 if (app.active) {
                     Controls(call)
@@ -95,9 +98,25 @@ class IncomingCallActivity : ComponentActivity() {
                     Modifier.fillMaxWidth().height(
                         64.dp
                     ),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    colors = if (test) {
+                        ButtonDefaults.buttonColors()
+                    } else {
+                        ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error
+                        )
+                    }
                 ) {
-                    Text(app.text(if (app.active || outgoing) R.string.hangup else R.string.reject))
+                    Text(
+                        app.text(
+                            if (test) {
+                                R.string.close_test
+                            } else if (app.active || outgoing) {
+                                R.string.hangup
+                            } else {
+                                R.string.reject
+                            }
+                        )
+                    )
                 }
                 val actions = call.optJSONArray("actions")
                 if (!outgoing && actions != null) {

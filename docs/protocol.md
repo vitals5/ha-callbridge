@@ -6,6 +6,10 @@ The Android wake command targets uk.vsnet.callbridge.wake.CompanionBroadcastRece
 
 Connect to ws/signal with a device bearer header. A browser obtains a one-use ticket from control and sends it in the first JSON message. Each message contains v=1, type, call_id (empty outside calls) and ts_ms (Unix milliseconds). The server sends call.invite with display fields, audio_mode, actions, codecs, timeout_s, snapshot_url and audio_token. Clients send call.ringing, call.accept (codec, sample_rate=16000, frame_ms=20), call.reject, call.busy, call.hangup or call.action (action_id, optional hangup). call.answered_elsewhere releases losing phones. call.active starts media. call.update refreshes display data. audio.stats carries rtt_ms, jitter_ms, dropped_frames and buffer_ms. Use ping/pong every 22 seconds.
 
+A device can send `test` for itself. Administrators can POST `{"op":"test","device_id":"…"}` to control. Both issue a tier-one alert with `wake_test=true` and no profile actions or camera. Close the alert with call.hangup. Phone-originated calls use plain two-way audio.
+
+Only the administrator profile editor can bind an action to an HA service. A stored button may include `"execute":{"service":"script.turn_on","entity_id":"script.chime"}` with optional static `data`. The bridge snapshots these bindings when starting the call and omits them from signaling. Only a current recipient may submit a button ID. A bound button is consumed once across all recipients before dispatch. The bridge emits callbridge_action_pressed and reports dispatch exceptions as callbridge_action_failed with the same identifiers. Replacing buttons via the call update service removes the bindings. Action overrides at call start are event-only.
+
 Use the participant's short-lived audio_token as bearer for GET snapshot/{call_id} and WSS ws/audio/{call_id}. Browsers send the latter credential in the first text frame. Access ends on removal or hangup. Subsequent frames use network byte order for the header.
 
 | Offset | Bytes | Value |

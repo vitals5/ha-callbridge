@@ -145,7 +145,18 @@ class Control(HomeAssistantView):
             if op == "settings":
                 b.data["settings"].update(SETTINGS(m["fields"]))
             elif op == "profile":
-                b.data["profiles"][IDENT(m["id"])] = PROFILE(m["fields"])
+                profile_id = IDENT(m["id"])
+                if m.get("create") and profile_id in b.data["profiles"]:
+                    raise ValueError
+                fields = PROFILE(m["fields"])
+                for action in fields.get("actions", []):
+                    if (execution := action.get("execute")) and not b.hass.services.has_service(
+                        *execution["service"].split(".")
+                    ):
+                        raise ValueError
+                b.data["profiles"][profile_id] = fields
+            elif op == "test":
+                b.test_wake(m["device_id"])
             elif op == "delete" and m["id"] != "intercom":
                 del b.data["profiles"][m["id"]]
             elif op == "end":

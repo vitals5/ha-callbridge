@@ -17,12 +17,26 @@ import uk.vsnet.callbridge.wake.DeclineReceiver
 
 var connection: Connection? = null
 val Context.account get() = PhoneAccountHandle(ComponentName(this, Connections::class.java), "callbridge")
-fun BridgeApp.registerAccount() {
-    runCatching {
-        val phone = PhoneAccount.builder(account, text(R.string.app_name)).setCapabilities(PhoneAccount.CAPABILITY_SELF_MANAGED).build()
-        getSystemService(TelecomManager::class.java).registerPhoneAccount(phone)
+fun BridgeApp.registerAccount(): Boolean {
+    val telecom = getSystemService(TelecomManager::class.java) ?: return false
+    return try {
+        val phone = PhoneAccount.builder(account, text(R.string.app_name))
+            .setCapabilities(PhoneAccount.CAPABILITY_SELF_MANAGED)
+            .build()
+        telecom.registerPhoneAccount(phone)
+        true
+    } catch (_: RuntimeException) {
+        false
     }
 }
+
+fun BridgeApp.callingAccountStatus(): AccountStatus {
+    val telecom = getSystemService(TelecomManager::class.java) ?: return AccountStatus.UNAVAILABLE
+    return accountStatus(registrationSubmitted) {
+        if (Build.VERSION.SDK_INT >= 33) account in telecom.ownSelfManagedPhoneAccounts else null
+    }
+}
+
 fun BridgeApp.incoming() {
     if (call?.optString("audio_mode") != "two_way") {
         notifyCall()
@@ -116,7 +130,7 @@ fun BridgeApp.notifyCall() {
             NotificationCompat.CallStyle.forIncomingCall(Person.Builder().setName(title).setImportant(true).build(), decline, open(true))
         )
     } else {
-        builder.addAction(R.drawable.phone, text(R.string.reject), decline)
+        builder.addAction(R.drawable.phone, text(if (m.optBoolean("wake_test")) R.string.close_test else R.string.reject), decline)
     }
     if (!notifications.areNotificationsEnabled() && !visible && connection == null) return
     val note = builder.build()

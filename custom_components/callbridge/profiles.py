@@ -35,7 +35,55 @@ FIELDS = {
     "announce": bool,
     "actions": vol.All([ACTION], vol.Length(max=3)),
 }
-PROFILE = vol.Schema(FIELDS)
+TARGETED = {
+    "script.turn_on",
+    "scene.turn_on",
+    "button.press",
+    "input_button.press",
+    "automation.trigger",
+    "switch.toggle",
+    "light.toggle",
+    "switch.turn_on",
+    "switch.turn_off",
+    "light.turn_on",
+    "light.turn_off",
+}
+
+
+def validate_execution(value):
+    service = value["service"]
+    entity = value.get("entity_id", "")
+    if service in TARGETED and (
+        not entity.startswith(service.split(".")[0] + ".") or entity.endswith(".all")
+    ):
+        raise vol.Invalid("invalid_target")
+    if "entity_id" in value.get("data", {}):
+        raise vol.Invalid("duplicate_target")
+    return value
+
+
+EXECUTION = vol.All(
+    {
+        vol.Required("service"): vol.All(str, vol.Match(r"^[a-z0-9_]+\.[a-z0-9_]+$")),
+        "entity_id": vol.All(str, vol.Match(r"^[a-z0-9_]+\.[a-z0-9_]+$")),
+        "data": dict,
+    },
+    validate_execution,
+)
+
+
+def unique_buttons(actions):
+    if len({a["id"] for a in actions}) != len(actions):
+        raise vol.Invalid("duplicate_button")
+    return actions
+
+
+PROFILE = vol.Schema(
+    {
+        **FIELDS,
+        "actions": vol.All([{**ACTION, "execute": EXECUTION}], vol.Length(max=3), unique_buttons),
+    }
+)
 START_FIELDS: dict = {
     **FIELDS,
     vol.Required("target_device"): vol.Any(IDENT, vol.All([IDENT], vol.Length(min=1))),

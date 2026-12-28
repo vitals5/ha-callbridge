@@ -22,6 +22,10 @@
     <string name="notifications">Notifications</string>
     <string name="full">Full-screen calls</string>
     <string name="account">Calling account</string>
+    <string name="account_registered">The calling account is registered. No action is needed.</string>
+    <string name="account_automatic">CallBridge manages the calling account automatically. You can continue.</string>
+    <string name="account_unavailable">The calling account is unavailable. You can continue with call notifications.</string>
+    <string name="account_retry">Retry registration</string>
     <string name="power">Allow background use</string>
     <string name="battery_hint">Some manufacturers also require enabling auto-start and removing the app from sleeping apps.</string>
     <string name="bluetooth">Bluetooth (optional)</string>
@@ -32,7 +36,12 @@
     <string name="german">Deutsch</string>
     <string name="diagnostics">Connection test</string>
     <string name="test">Test Companion wake</string>
-    <string name="test_hint">Repeat on Wi-Fi and mobile data. Check LAN or WAN and wake time.</string>
+    <string name="finish_setup">Finish setup</string>
+    <string name="home">Home</string>
+    <string name="test_success">Wake notification received</string>
+    <string name="close_test">Close test</string>
+    <string name="dial_hint">Start a call from Intercom in the Home Assistant panel or pair a second phone.</string>
+    <string name="test_hint">This optional test checks ringing without a voice call. To test audio, use Intercom in the Home Assistant panel.</string>
     <string name="latency">Wake time %1$d ms</string>
     <string name="failed">Connection or action failed. Check pairing, permissions and network.</string>
     <string name="offline">Offline</string>

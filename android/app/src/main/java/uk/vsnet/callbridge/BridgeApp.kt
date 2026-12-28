@@ -57,11 +57,18 @@ class BridgeApp : Application() {
         val value = json.optJSONObject(key) ?: return json.optString(key)
         return value.optString(localized.resources.configuration.locales[0].language, value.optString("en"))
     }
+    var registrationSubmitted = false
+        private set
+
+    fun refreshAccount() {
+        registrationSubmitted = registerAccount()
+    }
+
     override fun onCreate() {
         super.onCreate()
         device = vault.load()
         locale = vault.prefs.getString("language", "").orEmpty()
-        registerAccount()
+        refreshAccount()
     }
 
     fun connect(force: Boolean = false, external: Boolean = false) {
@@ -179,7 +186,9 @@ class BridgeApp : Application() {
                 if (calls?.length() == 0 && !visible && !persistent) main.postDelayed({ idle() }, 1500)
             }
             "error" -> problem = true
-            "wake.stats" -> latency = m.getInt("wake_ms")
+            "wake.stats" -> if (cid == id && call?.optBoolean("wake_test", true) == true) {
+                latency = m.getInt("wake_ms")
+            }
             "call.hangup", "call.answered_elsewhere" -> if (id == cid) clear()
             "call.update" -> {
                 if (cid == id) handle(m.put("type", call?.getString("type")))
@@ -288,7 +297,7 @@ class BridgeApp : Application() {
     fun end(error: Boolean = false) {
         if (call != null) {
             send(
-                if (active ||
+                if (active || call?.optBoolean("wake_test") == true ||
                     call?.optBoolean("outgoing") == true
                 ) {
                     "call.hangup"

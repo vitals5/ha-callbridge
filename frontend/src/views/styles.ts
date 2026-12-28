@@ -8,7 +8,10 @@ export const styles = css`
     overflow: auto;
     --accent: #08786e;
     --line: var(--divider-color, #dce5e6);
-    font: 15px/1.5 var(--paper-font-body1_-_font-family, system-ui);
+    font-family: var(--paper-font-body1_-_font-family, system-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    scroll-padding-bottom: 92px;
   }
   * {
     box-sizing: border-box;
@@ -238,6 +241,179 @@ export const styles = css`
   .hold {
     touch-action: none;
     user-select: none;
+  }
+  .profile-bar,
+  .profile-grid,
+  .mode-grid,
+  .matches,
+  .lookup,
+  .chosen {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .profile-bar,
+  .chosen {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .editor,
+  .editor form,
+  .editor article,
+  .editor section {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .editor input,
+  .editor select,
+  .editor textarea {
+    min-width: 0;
+  }
+  .profile-grid {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+  }
+  .editor .mode-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .editor summary {
+    cursor: pointer;
+    padding: 10px 0;
+    font-weight: 600;
+  }
+  .editor details {
+    border-top: 1px solid var(--line);
+  }
+  .editor details section {
+    padding-top: 8px;
+  }
+  .editor input[type="color"] {
+    padding: 5px;
+  }
+  .editor textarea {
+    color: inherit;
+    background: var(--card-background-color, #fff);
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    resize: vertical;
+  }
+  .editor :is(input, textarea, select, button, summary):focus-visible {
+    outline: 2px solid #13b49f;
+    outline-offset: 1px;
+  }
+  .editor .flat {
+    border: 0;
+    background: transparent;
+    padding: 4px 8px;
+  }
+  .editor .danger {
+    color: var(--error-color, #c6434d);
+  }
+  .editor .button-card {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    gap: 12px;
+  }
+  .lookup {
+    gap: 6px;
+  }
+  .field-title {
+    font-size: 14px;
+    color: var(--secondary-text-color, #536770);
+  }
+  .chosen,
+  .matches {
+    padding: 4px 6px 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  .chosen small {
+    display: block;
+  }
+  .chosen button {
+    font-size: 20px;
+    padding: 4px 12px;
+    border: 0;
+  }
+  .matches {
+    gap: 0;
+    max-height: 220px;
+    overflow: auto;
+    padding: 0;
+    overscroll-behavior: contain;
+  }
+  .matches button {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    justify-content: start;
+    white-space: normal;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .matches button:hover,
+  .matches button:focus {
+    background: var(--secondary-background-color, #e4f2f1);
+  }
+  .matches small {
+    font-weight: 400;
+  }
+  .matches > small {
+    padding: 12px;
+  }
+  .editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    position: sticky;
+    bottom: 8px;
+    padding: 10px;
+    background: var(--card-background-color, #fff);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #0001;
+    margin-top: 16px;
+  }
+  .editor-footer span {
+    margin-right: auto;
+    flex: 1 0 110px;
+  }
+  @media (max-width: 740px) {
+    .profile-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .editor article {
+      padding: 16px;
+      gap: 14px;
+    }
+    .editor .mode-grid {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .editor input,
+    .editor select,
+    .editor button {
+      padding-inline: 9px;
+    }
+    .profile-bar {
+      gap: 8px;
+    }
+  }
+  @media (max-width: 350px) {
+    .editor .mode-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   code,
   small {

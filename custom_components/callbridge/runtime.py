@@ -27,6 +27,9 @@ class Call:
     caller: str
     targets: set[str]
     tiers: dict
+    wake_test: bool = False
+    executions: dict = field(default_factory=dict)
+    pressed: set[str] = field(default_factory=set)
     created: float = field(default_factory=time)
     winner: str = ""
     tokens: dict = field(default_factory=dict)
@@ -89,7 +92,14 @@ class Bridge:
             else "offline"
         )
 
-    def start(self, data, caller=""):
+    def test_wake(self, key):
+        if key not in self.devices:
+            raise ValueError
+        return self.start(
+            dict(target_device=key, wake_tier_override=1, audio_mode="alert_only"), wake_test=True
+        )
+
+    def start(self, data, caller="", *, wake_test=False, plain=False):
         data = START(data)
         target = data["target_device"]
         targets = set(
@@ -111,11 +121,17 @@ class Bridge:
         profile = data.get("profile", "intercom")
         fields = {
             **BASE_PROFILE,
-            **self.data["profiles"][profile],
+            **({} if wake_test or plain else self.data["profiles"][profile]),
             **{k: v for k, v in data.items() if k in FIELDS},
         }
         tiers = {k: data.get("wake_tier_override", 2 if k in self.sockets else 1) for k in targets}
-        c = Call(token_urlsafe(16), profile, fields, caller, targets, tiers)
+        c = Call(token_urlsafe(16), profile, fields, caller, targets, tiers, wake_test=wake_test)
+        # Keep server-side action configuration out of every signaling message.
+        c.executions = {a["id"]: a["execute"] for a in fields["actions"] if "execute" in a}
+        fields["actions"] = [
+            {k: a[k] for k in ("id", "label", "icon", "hangup") if k in a}
+            for a in fields["actions"]
+        ]
         self.calls[c.id] = c
         c.timer = asyncio.get_running_loop().call_later(fields["timeout_s"], self.end, c, "missed")
         self.emit(c, "call_started", caller, targets=list(targets))
@@ -154,6 +170,7 @@ class Bridge:
             c.id,
             profile=c.profile,
             **c.fields,
+            wake_test=c.wake_test,
             audio_token=token,
             codec=c.codec or s["codec"],
             codecs=[s["codec"]] + (["pcm16"] if s["codec"] == "opus" else []),
@@ -210,9 +227,22 @@ class Bridge:
         self.changed()
 
     def update(self, c, fields):
+        if "actions" in fields:
+            c.executions.clear()
         c.fields.update(fields)
         for key in c.members():
             self.invite(c, key, update=True)
+
+    async def execute(self, c, key, action_id, execution):
+        domain, service = execution["service"].split(".")
+        target = {"entity_id": execution["entity_id"]} if "entity_id" in execution else None
+        try:
+            await self.hass.services.async_call(
+                domain, service, execution.get("data", {}).copy(), target=target, blocking=True
+            )
+        except Exception:
+            # Service exceptions may include private parameters.
+            self.emit(c, "action_failed", key, action_id=action_id)
 
     def signal(self, key, m):
         kind = m["type"]
@@ -228,7 +258,7 @@ class Bridge:
             self.changed()
             return
         if kind == "test" and key in self.devices:
-            self.start(dict(target_device=key, wake_tier_override=1, audio_mode="alert_only"))
+            self.test_wake(key)
             return
         if kind == "call.start":
             args = (
@@ -236,7 +266,7 @@ class Bridge:
                 if key.startswith("panel:")
                 else {"target_device": m["data"]["target_device"]}
             )
-            self.start(args, key)
+            self.start(args, key, plain=key in self.devices)
             return
         c = self.calls[cid]
         if (
@@ -265,6 +295,11 @@ class Bridge:
             if not action:
                 raise ValueError
             c.action = action["id"]
+            if execution := c.executions.get(c.action):
+                if c.action in c.pressed:
+                    return
+                c.pressed.add(c.action)
+                self.hass.async_create_task(self.execute(c, key, c.action, execution))
             self.emit(c, "action_pressed", key, action_id=c.action)
             if action.get("hangup") or m.get("hangup"):
                 self.end(c, "action")

@@ -34,7 +34,9 @@ Record phone model, OS, network, codec, timestamps, observed latency and outcome
 | Persistent service on | Silent status notification and direct socket invitation, target below 1 s |
 | LAN, each codec | Browser and phone hear each other, target below 120 ms acoustic latency |
 | LTE or 5G via tunnel | No inbound phone ports, target 120–280 ms acoustic latency |
-| Two Android phones | Dial from setup, accept, alternate speakers and talk simultaneously |
+| Upgrade and onboarding | Install over a paired phone, finish step 3, reopen on the home screen and revisit Permissions without changing SIM settings |
+| Profile editor | At 360 px width, find a camera by name, add a script button and save. Reload, press from a simulated recipient and check a virtual switch |
+| Two Android phones | Dial from the home screen, accept, alternate speakers and talk simultaneously |
 | Bluetooth, speaker, earpiece | Route changes, mute, PTT press and release, no residual capture after hangup |
 | Two phones ringing | Decline one and answer the other. In a second run answer immediately and check the other stops |
 | Action while locked | Unlock first. Check event call ID, device, profile and action with a harmless automation |

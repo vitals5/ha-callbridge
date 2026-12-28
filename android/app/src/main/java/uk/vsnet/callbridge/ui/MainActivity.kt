@@ -6,8 +6,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.*
 import android.provider.Settings
-import android.telecom.TelecomManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
@@ -23,11 +23,12 @@ import kotlin.concurrent.thread
 import uk.vsnet.callbridge.BridgeApp
 import uk.vsnet.callbridge.R
 import uk.vsnet.callbridge.network.Transport
-import uk.vsnet.callbridge.telecom.account
+import uk.vsnet.callbridge.telecom.AccountStatus
+import uk.vsnet.callbridge.telecom.callingAccountStatus
 import uk.vsnet.callbridge.wake.SocketService
 
 @Composable
-fun Screen(content: @Composable ColumnScope.() -> Unit) {
+fun Screen(page: Int = 0, content: @Composable ColumnScope.() -> Unit) {
     MaterialTheme(
         colorScheme = if (isSystemInDarkTheme()) {
             darkColorScheme(
@@ -38,8 +39,9 @@ fun Screen(content: @Composable ColumnScope.() -> Unit) {
         }
     ) {
         Surface(Modifier.fillMaxSize()) {
+            val scroll = key(page) { rememberScrollState() }
             Column(
-                Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(22.dp),
+                Modifier.safeDrawingPadding().verticalScroll(scroll).padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 content = content
             )
@@ -73,6 +75,8 @@ class MainActivity : ComponentActivity() {
                 app.vault.save(data)
                 runOnUiThread {
                     app.device = data
+                    app.latency = -1
+                    intent.data = null
                     link = ""
                     step = 2
                     app.connect(true)
@@ -83,6 +87,7 @@ class MainActivity : ComponentActivity() {
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         link = intent.dataString.orEmpty()
         if (link.isNotBlank()) step = 1
     }
@@ -100,12 +105,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         link = intent.dataString.orEmpty()
-        step = if (link.isBlank() && app.device != null) 3 else 1
+        step = initialStep(
+            app.device?.optString("device_id"),
+            app.vault.prefs.getString("setup_device", null),
+            link.isNotBlank(),
+            savedInstanceState?.getInt("step")
+        )
         setContent {
-            Screen {
-                val ctx = app.localized
+            LaunchedEffect(app.device) {
+                if (app.device == null) step = 1
+            }
+            BackHandler(enabled = step != 0 && setupComplete()) { step = 0 }
+            Screen(step) {
                 Text(app.text(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
-                Text(ctx.getString(R.string.step, step), color = MaterialTheme.colorScheme.primary)
+                if (step > 0) Text(app.localized.getString(R.string.step, step), color = MaterialTheme.colorScheme.primary)
                 if (app.problem) Text(app.text(R.string.failed), color = MaterialTheme.colorScheme.error)
                 when (step) {
                     1 -> {
@@ -127,34 +140,22 @@ class MainActivity : ComponentActivity() {
                     2 -> key(revision) { Permissions() }
                     3 -> {
                         Text(app.text(R.string.diagnostics), style = MaterialTheme.typography.titleLarge)
-                        Text(app.device?.optString("notify").orEmpty())
-                        Text(if (app.connected) ctx.getString(R.string.online, app.mode) else app.text(R.string.offline))
-                        Row {
-                            Switch(app.persistent, {
-                                val service = Intent(this@MainActivity, SocketService::class.java)
-                                if (it) startForegroundService(service) else stopService(service)
-                            })
-                            Text(app.text(R.string.persistent), Modifier.padding(10.dp))
-                        }
-                        Text(app.text(R.string.test_hint))
-                        Button({
-                            app.latency = -1
-                            app.send("test")
-                        }, enabled = app.connected && app.call == null) { Text(app.text(R.string.test)) }
-                        if (app.latency >= 0) Text(ctx.getString(R.string.latency, app.latency))
-                        if (app.phones.isNotEmpty()) Text(app.text(R.string.dial), style = MaterialTheme.typography.titleLarge)
-                        app.phones.forEach { (id, name) ->
-                            Button(
-                                { app.dial(id) },
-                                enabled =
-                                app.connected && app.call == null && permitted(RECORD_AUDIO)
-                            ) { Text(name) }
+                        ConnectionCard()
+                        WakeTest()
+                    }
+                    0 -> Home()
+                }
+                if (step > 0) {
+                    if (step == 3) {
+                        Button({ finishSetup() }, Modifier.fillMaxWidth(), enabled = app.device != null) {
+                            Text(app.text(R.string.finish_setup))
                         }
                     }
-                }
-                Row {
-                    if (step > 1) TextButton({ step-- }) { Text(app.text(R.string.back)) }
-                    if (step < 3) Button({ step++ }, enabled = app.device != null) { Text(app.text(R.string.next)) }
+                    Row {
+                        if (step > 1) TextButton({ step-- }) { Text(app.text(R.string.back)) }
+                        if (step < 3) Button({ step++ }, enabled = app.device != null) { Text(app.text(R.string.next)) }
+                        if (step < 3 && setupComplete()) TextButton({ step = 0 }) { Text(app.text(R.string.home)) }
+                    }
                 }
                 HorizontalDivider()
                 Text(app.text(R.string.language))
@@ -170,10 +171,96 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("step", step)
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun setupComplete(): Boolean {
+        val deviceId = app.device?.optString("device_id") ?: return false
+        return deviceId == app.vault.prefs.getString("setup_device", null)
+    }
+
+    private fun finishSetup() {
+        val deviceId = app.device?.getString("device_id") ?: return
+        app.vault.prefs.edit().putString("setup_device", deviceId).apply()
+        step = 0
+    }
+
+    @Composable private fun ConnectionCard() {
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val status = if (app.connected) app.localized.getString(R.string.online, app.mode) else app.text(R.string.offline)
+                Text(status, style = MaterialTheme.typography.titleMedium)
+                Text(app.device?.optString("notify").orEmpty(), style = MaterialTheme.typography.bodyMedium)
+                if (app.latency >= 0) Text(app.localized.getString(R.string.latency, app.latency))
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Switch(app.persistent, {
+                        val service = Intent(this@MainActivity, SocketService::class.java)
+                        if (it) startForegroundService(service) else stopService(service)
+                    })
+                    Text(app.text(R.string.persistent), Modifier.padding(start = 12.dp))
+                }
+            }
+        }
+    }
+
+    @Composable private fun WakeTest() {
+        if (app.latency >= 0) {
+            Text(app.text(R.string.test_success), color = MaterialTheme.colorScheme.primary)
+        }
+        Text(app.text(R.string.test_hint))
+        OutlinedButton({
+            app.latency = -1
+            app.send("test")
+        }, enabled = app.connected && app.call == null) { Text(app.text(R.string.test)) }
+    }
+
+    @Composable private fun Home() {
+        ConnectionCard()
+        Text(app.text(R.string.dial), style = MaterialTheme.typography.titleLarge)
+        if (app.phones.isEmpty()) Text(app.text(R.string.dial_hint))
+        app.phones.forEach { (id, name) ->
+            Button(
+                { app.dial(id) },
+                Modifier.fillMaxWidth(),
+                enabled = app.connected && app.call == null && permitted(RECORD_AUDIO)
+            ) { Text(name) }
+        }
+        HorizontalDivider()
+        OutlinedButton({ step = 3 }, Modifier.fillMaxWidth()) { Text(app.text(R.string.diagnostics)) }
+        OutlinedButton({ step = 2 }, Modifier.fillMaxWidth()) { Text(app.text(R.string.permissions)) }
+    }
+
     @Composable private fun PermissionRow(label: Int, ok: Boolean, click: () -> Unit) {
         OutlinedButton(click, Modifier.fillMaxWidth()) {
             Text("● ", color = if (ok) Color(0xff20aa78) else Color(0xffdf8135))
             Text(app.text(label))
+        }
+    }
+
+    @Composable private fun CallingAccount() {
+        val status = remember(revision) { app.callingAccountStatus() }
+        val description = when (status) {
+            AccountStatus.REGISTERED -> R.string.account_registered
+            AccountStatus.AUTOMATIC -> R.string.account_automatic
+            AccountStatus.UNAVAILABLE -> R.string.account_unavailable
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surfaceVariant
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(app.text(R.string.account), style = MaterialTheme.typography.titleSmall)
+                Text(app.text(description), style = MaterialTheme.typography.bodyMedium)
+                if (status == AccountStatus.UNAVAILABLE) {
+                    TextButton(onClick = {
+                        app.refreshAccount()
+                        revision++
+                    }) { Text(app.text(R.string.account_retry)) }
+                }
+            }
         }
     }
 
@@ -195,12 +282,7 @@ class MainActivity : ComponentActivity() {
         ) {
             PermissionRow(R.string.full, manager.canUseFullScreenIntent()) { open(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg) }
         }
-        PermissionRow(
-            R.string.account,
-            runCatching {
-                getSystemService(TelecomManager::class.java).getPhoneAccount(account)?.isEnabled == true
-            }.getOrDefault(false)
-        ) { open(TelecomManager.ACTION_CHANGE_PHONE_ACCOUNTS) }
+        CallingAccount()
         PermissionRow(R.string.power, getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) {
             open(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
         }

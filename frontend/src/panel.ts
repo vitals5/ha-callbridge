@@ -1,5 +1,10 @@
 import { LitElement, html, nothing } from "lit";
-import { keyed } from "lit/directives/keyed.js";
+import {
+  ProfileEditor,
+  label,
+  type Catalog,
+  type Profile,
+} from "./views/profiles";
 import QRCode from "qrcode";
 import en from "./i18n/en.json";
 import de from "./i18n/de.json";
@@ -7,25 +12,9 @@ import { Duplex, endpoint, envelope, type Session } from "./audio/duplex";
 import { styles } from "./views/styles";
 
 type Dict = Record<string, string>;
-type Hass = {
+type Hass = Catalog & {
   language: string;
   callApi: <T>(method: string, path: string, body?: object) => Promise<T>;
-};
-type Label = string | Record<string, string>;
-type Profile = {
-  title?: Label;
-  subtitle?: Label;
-  icon?: string;
-  color?: string;
-  timeout_s?: number;
-  audio_mode?: string;
-  camera_entity?: string;
-  ringtone?: string;
-  vibration?: number[];
-  dnd?: boolean;
-  tts_message?: string;
-  announce?: boolean;
-  actions?: { id: string; label: Label; icon: string; hangup: boolean }[];
 };
 type Device = {
   device_id: string;
@@ -62,8 +51,6 @@ const icons = [
 const icon = (name: string) => html`<ha-icon .icon=${"mdi:" + name}></ha-icon>`;
 const date = (s: string | number) =>
   s ? new Date(Number(s) * 1000).toLocaleString() : "—";
-const label = (v: Label | undefined, lang: string) =>
-  typeof v === "string" ? v : (v?.[lang] ?? v?.en ?? "");
 const form = (e: SubmitEvent) => {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.target as HTMLFormElement)) as Dict;
@@ -76,7 +63,7 @@ class Panel extends LitElement {
   private profile = "intercom";
   private destination = "all";
   private members = new Set<string>();
-  private editing = "intercom";
+  private editor = new ProfileEditor(() => this.requestUpdate());
   private ws?: WebSocket;
   private timer = 0;
   private tick = 0;
@@ -468,7 +455,7 @@ class Panel extends LitElement {
               </div>
               <div class="row">
                 <button
-                  @click=${() => this.run(() => this.home!.callApi("POST", "callbridge/calls", { target_device: d.device_id, audio_mode: "alert_only", wake_tier_override: 1 }))}
+                  @click=${() => this.run(() => this.control("test", { device_id: d.device_id }))}
                 >
                   ${icon("bell-ring-outline")}${t("test")}
                 </button>
@@ -533,112 +520,21 @@ class Panel extends LitElement {
     >`;
   }
   private profiles(s: State) {
-    const t = this.t,
-      k = this.editing,
-      p = s.profiles[k] ?? {};
-    const check = (name: string, value = false, key = name) =>
-      html`<label class="row"
-        ><input
-          type="checkbox"
-          name=${name}
-          ?checked=${value}
-        />${t(key)}</label
-      >`;
-    const pair = (name: string, v?: Label, key = name) =>
-      html`<section class="two">
-        ${["en", "de"].map((lang) => this.input(name + lang, label(v, lang), "text", key, lang.toUpperCase()))}
-      </section>`;
-    const save = (e: SubmitEvent) => {
-      const f = form(e);
-      const both = (k: string) => ({
-        en: f[k + "en"] || f[k + "de"],
-        de: f[k + "de"] || f[k + "en"],
-      });
-      const fields = {
-        title: both("title"),
-        subtitle: both("subtitle"),
-        icon: f.icon,
-        color: f.color,
-        timeout_s: +f.timeout_s,
-        audio_mode: f.audio_mode,
-        camera_entity: f.camera_entity,
-        ringtone: f.ringtone,
-        dnd: !!f.dnd,
-        announce: !!f.announce,
-        tts_message: f.tts_message,
-        vibration: f.vibration ? f.vibration.split(",").map(Number) : [],
-        actions: [0, 1, 2]
-          .filter((i) => f["a" + i])
-          .map((i) => ({
-            id: f["a" + i],
-            label: both("l" + i),
-            icon: f["i" + i],
-            hangup: !!f["h" + i],
-          })),
-      };
-      void this.run(async () => {
-        await this.control("profile", { id: f.id, fields });
-        this.editing = f.id;
-      });
-    };
-    return html`<section>
-      <div class="row">
-        ${[...Object.keys(s.profiles), ""].map(
-          (id) =>
-            html`<button
-              class=${id === k ? "on" : ""}
-              @click=${() => {
-                this.editing = id;
-                this.requestUpdate();
-              }}
-            >
-              ${id || t("new")}
-            </button>`,
-        )}
-      </div>
-      ${keyed(
-        k,
-        html`<form @submit=${save}>
-          <article>
-            ${this.input("id", k)}${pair("title", p.title)}${pair("subtitle", p.subtitle)}
-            <section class="two">
-              ${this.input("icon", p.icon || "mdi:phone")}${this.input("color", p.color || "#13766c", "color")}
-              ${this.select("audio_mode", ["two_way", "one_way_in", "alert_only"], p.audio_mode || "two_way")}${this.input("timeout_s", p.timeout_s ?? 30, "number")}
-              ${this.input("camera_entity", p.camera_entity)}${this.input("ringtone", p.ringtone)}${this.input("vibration", p.vibration?.join(","))}${this.input("tts_message", p.tts_message)}
-              ${check("dnd", p.dnd)}${check("announce", p.announce)}
-            </section>
-            <h3>${t("actions")}</h3>
-            ${[0, 1, 2].map((i) => {
-              const a = p.actions?.[i];
-              return html`<hr />
-                <section class="two">
-                  ${this.input("a" + i, a?.id, "text", "action", String(i + 1))}${this.input("i" + i, a?.icon, "text", "icon")}
-                </section>
-                ${pair("l" + i, a?.label, "label")}${check("h" + i, a?.hangup, "end")}`;
-            })}
-            <div class="row">
-              <button class="on">${t("save")}</button> ${
-                k && k !== "intercom"
-                  ? html`<button
-                      type="button"
-                      class="danger"
-                      @click=${() => {
-                        if (confirm(t("confirm")))
-                          void this.run(async () => {
-                            await this.control("delete", { id: k });
-                            this.editing = this.profile = "intercom";
-                          });
-                      }}
-                    >
-                      ${t("delete")}
-                    </button>`
-                  : nothing
-              }
-            </div>
-          </article>
-        </form>`,
-      )}
-    </section>`;
+    return this.editor.render(
+      s.profiles,
+      this.home!,
+      this.t,
+      this.lang,
+      async (id, fields, create) => {
+        await this.control(fields ? "profile" : "delete", {
+          id,
+          fields,
+          create,
+        });
+        if (!fields && this.profile === id) this.profile = "intercom";
+        await this.refresh();
+      },
+    );
   }
   private history(s: State) {
     const download = async () => {
