@@ -1,0 +1,44 @@
+# Build and verification
+
+Use Python 3.14, Node 22, JDK 17, Android SDK 36, Build Tools 35.0.0, NDK 27.2.12479018 and CMake 3.22.1. Install ktlint 1.7.1. Accept SDK licenses and set ANDROID_HOME before building. CMake downloads a checksum-pinned Opus source archive during configuration.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install homeassistant==2026.12.3 pytest pytest-asyncio ruff mypy
+python scripts/check_clean_refs.py
+ruff check custom_components scripts tests
+mypy custom_components/callbridge
+python -m pytest -q
+(cd frontend && npm ci && npm run lint && npm test && npm run build)
+(cd android && ktlint 'app/src/**/*.kt' '*.kts' 'app/*.kts' && ./gradlew testDebugUnitTest lintDebug assembleDebug)
+python scripts/package.py
+```
+
+Install the debug package from android/app/build/outputs/apk/debug only on a test phone. The release key differs from the debug key. For tagged builds, update both app and manifest versions, increment versionCode and push the matching v-prefixed tag. The workflow expects ANDROID_SIGNING_KEY (base64 PKCS12) and ANDROID_SIGNING_PASSWORD as Actions secrets. Back up the key separately. Verify downloaded artifacts with SHA256SUMS.
+
+## Integration test
+
+Run scripts/smoke.py only against a disposable configured HA with a dummy notify.mobile_app_test service. Supply HA_URL and an administrator HA_TOKEN in the environment. The script creates and revokes two simulated devices, redeems a pairing code twice, rings a group, checks first-answer behavior, rejects access by the losing phone, relays PCM in both directions and exercises an action. It changes history and fires real events. Disable physical automations before testing.
+
+## Field matrix
+
+Record phone model, OS, network, codec, timestamps, observed latency and outcome for each run. These are acceptance targets, not measurements.
+
+| Scenario | Expected observation |
+| --- | --- |
+| Locked Android 14, 15 and 16 | Full-screen call with permission, actionable notification otherwise |
+| Doze, persistent service off | Companion wakes the phone and reports visible ringing, target 1–4 s |
+| Persistent service on | Silent status notification and direct socket invitation, target below 1 s |
+| LAN, each codec | Browser and phone hear each other, target below 120 ms acoustic latency |
+| LTE or 5G via tunnel | No inbound phone ports, target 120–280 ms acoustic latency |
+| Two Android phones | Dial from setup, accept, alternate speakers and talk simultaneously |
+| Bluetooth, speaker, earpiece | Route changes, mute, PTT press and release, no residual capture after hangup |
+| Two phones ringing | Decline one and answer the other. In a second run answer immediately and check the other stops |
+| Action while locked | Unlock first. Check event call ID, device, profile and action with a harmless automation |
+| Wi-Fi to LTE | Signaling reconnects or terminates cleanly. Lost media ends the call |
+| Timeout, token revocation and HA restart | No stranded microphone or stale session access |
+| Packet bursts | Buffer bounded, old speech discarded, gaps concealed, RTT and drops observable |
+| Diagnostics | No URLs, credentials, button values, labels, images or voice recordings |
+
+Measure acoustic latency with synchronized capture at both endpoints. The in-app echo probe only measures relay RTT. For a useful wake distribution collect at least 20 attempts per network and tier and report median, 95th percentile and misses separately.

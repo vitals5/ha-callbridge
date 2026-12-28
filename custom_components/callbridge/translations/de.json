@@ -1,0 +1,152 @@
+{
+  "title": "CallBridge",
+  "config": {
+    "step": {
+      "user": {
+        "title": "CallBridge",
+        "description": "Anrufe und Adminbereich aktivieren?"
+      }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CallBridge",
+        "data": {
+          "language": "Sprache des Panels",
+          "codec": "Codec"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_call": {
+      "message": "Anruf, Gerät, Profil und Limits prüfen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Bereit",
+          "ringing": "Klingelt",
+          "active": "Aktiv",
+          "offline": "Offline"
+        }
+      },
+      "wake_ms": {
+        "name": "Weckzeit"
+      },
+      "result": {
+        "name": "Letztes Ergebnis",
+        "state": {
+          "answered": "Angenommen",
+          "declined": "Abgelehnt",
+          "missed": "Verpasst",
+          "error": "Fehler",
+          "busy": "Besetzt",
+          "answered_elsewhere": "Anderweitig angenommen",
+          "action": "Aktion",
+          "remote_hangup": "Aufgelegt"
+        }
+      }
+    },
+    "binary_sensor": {
+      "socket": {
+        "name": "Signalverbindung"
+      }
+    }
+  },
+  "services": {
+    "start_call": {
+      "name": "Anruf starten",
+      "description": "Anruf starten.",
+      "fields": {
+        "target_device": {
+          "name": "Geräte-ID oder all",
+          "description": "Geräte-ID oder all."
+        },
+        "profile": {
+          "name": "Profil-ID",
+          "description": "Profil-ID."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Titel."
+        },
+        "subtitle": {
+          "name": "Untertitel",
+          "description": "Untertitel."
+        },
+        "audio_mode": {
+          "name": "Audiomodus",
+          "description": "Audiomodus."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Kamera."
+        },
+        "actions": {
+          "name": "Tasten",
+          "description": "Tasten."
+        },
+        "timeout_s": {
+          "name": "Klingeldauer in Sekunden",
+          "description": "Klingeldauer in Sekunden."
+        },
+        "wake_tier_override": {
+          "name": "Weckstufe",
+          "description": "Weckstufe."
+        },
+        "tts_message": {
+          "name": "Sprachtext",
+          "description": "Sprachtext."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Anruf beenden",
+      "description": "Anruf beenden.",
+      "fields": {
+        "call_id": {
+          "name": "Anruf-ID",
+          "description": "Anruf-ID."
+        },
+        "target_device": {
+          "name": "Geräte-ID oder all",
+          "description": "Geräte-ID oder all."
+        }
+      }
+    },
+    "send_call_update": {
+      "name": "Anruf aktualisieren",
+      "description": "Anruf aktualisieren.",
+      "fields": {
+        "call_id": {
+          "name": "Anruf-ID",
+          "description": "Anruf-ID."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Titel."
+        },
+        "subtitle": {
+          "name": "Untertitel",
+          "description": "Untertitel."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Kamera."
+        },
+        "actions": {
+          "name": "Tasten",
+          "description": "Tasten."
+        }
+      }
+    }
+  }
+}

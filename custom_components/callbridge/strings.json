@@ -1,0 +1,152 @@
+{
+  "title": "CallBridge",
+  "config": {
+    "step": {
+      "user": {
+        "title": "CallBridge",
+        "description": "Enable calls and the admin panel?"
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CallBridge",
+        "data": {
+          "language": "Panel language",
+          "codec": "Codec"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_call": {
+      "message": "Check the call, device, profile and limits."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "ringing": "Ringing",
+          "active": "Active",
+          "offline": "Offline"
+        }
+      },
+      "wake_ms": {
+        "name": "Wake latency"
+      },
+      "result": {
+        "name": "Last result",
+        "state": {
+          "answered": "Answered",
+          "declined": "Declined",
+          "missed": "Missed",
+          "error": "Error",
+          "busy": "Busy",
+          "answered_elsewhere": "Answered elsewhere",
+          "action": "Action",
+          "remote_hangup": "Remote hangup"
+        }
+      }
+    },
+    "binary_sensor": {
+      "socket": {
+        "name": "Signal connection"
+      }
+    }
+  },
+  "services": {
+    "start_call": {
+      "name": "Start a call",
+      "description": "Start a call.",
+      "fields": {
+        "target_device": {
+          "name": "Device ID or all",
+          "description": "Device ID or all."
+        },
+        "profile": {
+          "name": "Profile ID",
+          "description": "Profile ID."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Title."
+        },
+        "subtitle": {
+          "name": "Subtitle",
+          "description": "Subtitle."
+        },
+        "audio_mode": {
+          "name": "Audio mode",
+          "description": "Audio mode."
+        },
+        "camera_entity": {
+          "name": "Camera",
+          "description": "Camera."
+        },
+        "actions": {
+          "name": "Buttons",
+          "description": "Buttons."
+        },
+        "timeout_s": {
+          "name": "Ring time in seconds",
+          "description": "Ring time in seconds."
+        },
+        "wake_tier_override": {
+          "name": "Wake tier",
+          "description": "Wake tier."
+        },
+        "tts_message": {
+          "name": "Speech text",
+          "description": "Speech text."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "End a call",
+      "description": "End a call.",
+      "fields": {
+        "call_id": {
+          "name": "Call ID",
+          "description": "Call ID."
+        },
+        "target_device": {
+          "name": "Device ID or all",
+          "description": "Device ID or all."
+        }
+      }
+    },
+    "send_call_update": {
+      "name": "Update a call",
+      "description": "Update a call.",
+      "fields": {
+        "call_id": {
+          "name": "Call ID",
+          "description": "Call ID."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Title."
+        },
+        "subtitle": {
+          "name": "Subtitle",
+          "description": "Subtitle."
+        },
+        "camera_entity": {
+          "name": "Camera",
+          "description": "Camera."
+        },
+        "actions": {
+          "name": "Buttons",
+          "description": "Buttons."
+        }
+      }
+    }
+  }
+}

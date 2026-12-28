@@ -1,0 +1,160 @@
+package uk.vsnet.callbridge.telecom
+import android.app.*
+import android.content.*
+import android.media.AudioAttributes
+import android.media.RingtoneManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.telecom.*
+import androidx.core.app.NotificationCompat
+import androidx.core.app.Person
+import uk.vsnet.callbridge.BridgeApp
+import uk.vsnet.callbridge.R
+import uk.vsnet.callbridge.ui.IncomingCallActivity
+import uk.vsnet.callbridge.wake.DeclineReceiver
+
+var connection: Connection? = null
+val Context.account get() = PhoneAccountHandle(ComponentName(this, Connections::class.java), "callbridge")
+fun BridgeApp.registerAccount() {
+    runCatching {
+        val phone = PhoneAccount.builder(account, text(R.string.app_name)).setCapabilities(PhoneAccount.CAPABILITY_SELF_MANAGED).build()
+        getSystemService(TelecomManager::class.java).registerPhoneAccount(phone)
+    }
+}
+fun BridgeApp.incoming() {
+    if (call?.optString("audio_mode") != "two_way") {
+        notifyCall()
+        return
+    }
+    runCatching {
+        getSystemService(TelecomManager::class.java).addNewIncomingCall(account, Bundle().apply { putString("id", id) })
+    }.onFailure { notifyCall() }
+    val cid = id
+    main.postDelayed({ if (cid == id && !active && connection == null) notifyCall() }, 650)
+}
+class Connections : ConnectionService() {
+    override fun onCreateIncomingConnection(connectionManagerPhoneAccount: PhoneAccountHandle?, request: ConnectionRequest): Connection {
+        val app = application as BridgeApp
+        val call = app.call ?: return Connection.createFailedConnection(DisconnectCause(DisconnectCause.CANCELED))
+        return object : Connection() {
+            init {
+                connectionProperties = PROPERTY_SELF_MANAGED
+                setAudioModeIsVoip(true)
+                setCallerDisplayName(app.label(call, "title"), TelecomManager.PRESENTATION_ALLOWED)
+                setRinging()
+            }
+            override fun onShowIncomingCallUi() {
+                app.notifyCall()
+            }
+            override fun onAnswer() {
+                app.showCall(true)
+            }
+            override fun onReject() {
+                app.end()
+            }
+            override fun onDisconnect() {
+                app.end()
+            }
+            override fun onCallAudioStateChanged(state: CallAudioState) {
+                app.engine?.mute = state.isMuted
+            }
+        }.also { connection = it }
+    }
+    override fun onCreateIncomingConnectionFailed(manager: PhoneAccountHandle?, request: ConnectionRequest) {
+        (application as BridgeApp).notifyCall()
+    }
+}
+
+const val RING = 41
+private const val FLAGS = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+fun BridgeApp.notifyCall() {
+    val m = call ?: return
+    if (active || m.optBoolean("outgoing")) return
+    val notifications = getSystemService(NotificationManager::class.java)
+    val tone = m.optString("ringtone")
+    val pattern = m.optJSONArray("vibration")
+    val vibration = if (pattern != null && pattern.length() > 0) {
+        LongArray(pattern.length()) {
+            pattern.getLong(it)
+        }
+    } else {
+        longArrayOf(0, 600, 400, 600)
+    }
+    val channel = "ring-" + listOf(m.optString("profile"), tone, vibration.toList(), m.optBoolean("dnd")).hashCode()
+    val uri = when {
+        tone == "silent" -> null
+        tone.startsWith("content://media/") -> Uri.parse(tone)
+        else -> RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
+    }
+    notifications.createNotificationChannel(
+        NotificationChannel(channel, text(R.string.incoming), NotificationManager.IMPORTANCE_HIGH).apply {
+            setSound(uri, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE).build())
+            enableVibration(true)
+            vibrationPattern = vibration
+            if (m.optBoolean("dnd") && notifications.isNotificationPolicyAccessGranted) setBypassDnd(true)
+        }
+    )
+    fun open(answer: Boolean) = PendingIntent.getActivity(
+        this,
+        if (answer) 1 else 0,
+        Intent(this, IncomingCallActivity::class.java).putExtra("answer", answer).putExtra("id", id),
+        FLAGS
+    )
+    val decline = PendingIntent.getBroadcast(this, 2, Intent(this, DeclineReceiver::class.java).putExtra("id", id), FLAGS)
+    val title = label(m, "title").ifBlank { text(R.string.app_name) }
+    val builder = NotificationCompat.Builder(
+        this,
+        channel
+    ).setSmallIcon(R.drawable.phone).setContentTitle(title).setContentText(label(m, "subtitle"))
+        .setCategory(NotificationCompat.CATEGORY_CALL).setPriority(NotificationCompat.PRIORITY_MAX)
+        .setOngoing(true).setOnlyAlertOnce(true).setTimeoutAfter(m.getLong("timeout_s") * 1000)
+        .setContentIntent(open(false)).setFullScreenIntent(open(false), true)
+    if (m.getString("audio_mode") == "two_way") {
+        builder.setStyle(
+            NotificationCompat.CallStyle.forIncomingCall(Person.Builder().setName(title).setImportant(true).build(), decline, open(true))
+        )
+    } else {
+        builder.addAction(R.drawable.phone, text(R.string.reject), decline)
+    }
+    if (!notifications.areNotificationsEnabled() && !visible && connection == null) return
+    val note = builder.build()
+    note.flags = note.flags or Notification.FLAG_INSISTENT
+    runCatching { notifications.notify(RING, note) }.onFailure { if (!visible) return }
+    if (visible) showCall(false)
+    send("call.ringing")
+}
+fun BridgeApp.stopRinging() {
+    getSystemService(NotificationManager::class.java).cancel(RING)
+    if (!active) {
+        connection?.setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
+        connection?.destroy()
+        connection = null
+    }
+}
+fun Service.foreground(id: Int, key: Int, screen: Class<*>, type: Int) {
+    val app = application as BridgeApp
+    val channel = "service-$id"
+    getSystemService(
+        NotificationManager::class.java
+    ).createNotificationChannel(NotificationChannel(channel, app.text(key), NotificationManager.IMPORTANCE_LOW))
+    val tap = PendingIntent.getActivity(this, id, Intent(this, screen), FLAGS)
+    val notification = NotificationCompat.Builder(
+        this,
+        channel
+    ).setSmallIcon(R.drawable.phone).setContentTitle(app.text(key)).setContentIntent(tap).setOngoing(true).setSilent(true).build()
+    if (Build.VERSION.SDK_INT >= 29) startForeground(id, notification, type) else startForeground(id, notification)
+}
+class CallService : Service() {
+    override fun onBind(intent: Intent?) = null
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        foreground(
+            42,
+            R.string.active,
+            IncomingCallActivity::class.java,
+            android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+        )
+        return START_NOT_STICKY
+    }
+}

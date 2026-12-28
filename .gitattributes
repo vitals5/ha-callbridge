@@ -1,0 +1,3 @@
+android/gradlew.bat text eol=crlf
+android/gradlew text eol=lf
+custom_components/callbridge/frontend/panel.js linguist-generated=true -whitespace

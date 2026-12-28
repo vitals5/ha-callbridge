@@ -1,0 +1,46 @@
+blueprint:
+  name: Doorbell to phone with unlock confirmation
+  description: Ring a trusted phone and unlock only for the matching call and device.
+  domain: automation
+  input:
+    bell:
+      name: Doorbell
+      selector:
+        entity:
+          domain: binary_sensor
+    phone:
+      name: CallBridge device ID
+      selector:
+        text: {}
+    lock:
+      name: Door lock
+      selector:
+        entity:
+          domain: lock
+mode: single
+triggers:
+  - trigger: state
+    entity_id: !input bell
+    from: "off"
+    to: "on"
+actions:
+  - action: callbridge.start_call
+    data:
+      target_device: !input phone
+      profile: door
+      timeout_s: 30
+    response_variable: started
+  - wait_for_trigger:
+      - trigger: event
+        event_type: callbridge_action_pressed
+        event_data:
+          device_id: !input phone
+          profile: door
+          action_id: unlock
+    timeout: "00:00:30"
+    continue_on_timeout: false
+  - condition: template
+    value_template: "{{ wait.trigger.event.data.call_id == started.call_id }}"
+  - action: lock.unlock
+    target:
+      entity_id: !input lock

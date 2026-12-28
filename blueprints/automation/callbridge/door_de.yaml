@@ -1,0 +1,46 @@
+blueprint:
+  name: Türklingel mit Anruf und bestätigter Entriegelung
+  description: Ruft ein vertrauenswürdiges Telefon an und entriegelt nur bei passendem Anruf und Gerät.
+  domain: automation
+  input:
+    bell:
+      name: Türklingel
+      selector:
+        entity:
+          domain: binary_sensor
+    phone:
+      name: CallBridge-Geräte-ID
+      selector:
+        text: {}
+    lock:
+      name: Türschloss
+      selector:
+        entity:
+          domain: lock
+mode: single
+triggers:
+  - trigger: state
+    entity_id: !input bell
+    from: "off"
+    to: "on"
+actions:
+  - action: callbridge.start_call
+    data:
+      target_device: !input phone
+      profile: door
+      timeout_s: 30
+    response_variable: started
+  - wait_for_trigger:
+      - trigger: event
+        event_type: callbridge_action_pressed
+        event_data:
+          device_id: !input phone
+          profile: door
+          action_id: unlock
+    timeout: "00:00:30"
+    continue_on_timeout: false
+  - condition: template
+    value_template: "{{ wait.trigger.event.data.call_id == started.call_id }}"
+  - action: lock.unlock
+    target:
+      entity_id: !input lock

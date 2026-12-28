@@ -1,0 +1,14 @@
+{
+  "domain": "callbridge",
+  "name": "CallBridge",
+  "codeowners": ["@vitals5"],
+  "config_flow": true,
+  "dependencies": ["camera", "panel_custom"],
+  "documentation": "https://github.com/vitals5/ha-callbridge",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/vitals5/ha-callbridge/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

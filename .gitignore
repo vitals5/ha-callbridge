@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.*_cache/
+.venv/
+.gradle/
+.idea/
+.cxx/
+.kotlin/
+build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.zip
+.env

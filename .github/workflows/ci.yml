@@ -1,0 +1,65 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/check_clean_refs.py
+  integration:
+    needs: references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: astral-sh/setup-uv@v6
+      - run: uv pip install --system homeassistant==2026.12.3 pytest pytest-asyncio ruff mypy
+      - run: ruff check custom_components scripts tests
+      - run: mypy custom_components/callbridge
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci && npm run lint && npm test && npm run build
+        working-directory: frontend
+      - run: git diff --exit-code custom_components/callbridge/frontend && python scripts/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hacs
+          path: callbridge.zip
+  android:
+    needs: references
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          curl -fsSL https://github.com/pinterest/ktlint/releases/download/1.7.1/ktlint -o "$RUNNER_TEMP/ktlint"
+          chmod +x "$RUNNER_TEMP/ktlint"
+          "$RUNNER_TEMP/ktlint" 'app/src/**/*.kt' '*.kts' 'app/*.kts'
+      - run: ./gradlew testDebugUnitTest lintDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: android/app/build/outputs/apk/release/*-unsigned.apk
