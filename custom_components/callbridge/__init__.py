@@ -24,6 +24,7 @@ async def async_setup(hass, config):
         api.Snapshot,
         api.Signal,
         api.Audio,
+        api.Video,
     ):
         hass.http.register_view(view())
     await hass.http.async_register_static_paths(
@@ -62,7 +63,7 @@ async def async_setup_entry(hass, entry):
         "callbridge-panel",
         sidebar_title="CallBridge",
         sidebar_icon="mdi:phone-in-talk",
-        module_url="/callbridge-assets/panel.js?v=0.1.2",
+        module_url="/callbridge-assets/panel.js?v=0.1.3",
         require_admin=True,
     )
     return True

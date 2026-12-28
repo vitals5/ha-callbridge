@@ -27,6 +27,8 @@ FIELDS = {
     "color": vol.Match(r"^#[0-9a-fA-F]{6}$"),
     "timeout_s": vol.All(int, vol.Range(min=10, max=120)),
     "audio_mode": MODE,
+    "audio_peer": vol.In(["camera", "panel"]),
+    "output": vol.In(["auto", "speaker", "earpiece", "headset"]),
     "camera_entity": vol.Match(r"^(camera\.[a-z0-9_]+)?$"),
     "ringtone": TEXT,
     "vibration": vol.All([vol.All(int, vol.Range(min=0, max=5000))], vol.Length(max=16)),

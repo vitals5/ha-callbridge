@@ -131,3 +131,7 @@ https://datatracker.ietf.org/ipr/1914/
 
 Broadcom Corporation:
 https://datatracker.ietf.org/ipr/1526/
+
+The local icon search index uses the names of Material Design Icons from
+@mdi/svg by Pictogrammers (https://pictogrammers.com/). Home Assistant
+provides the icon artwork at runtime.

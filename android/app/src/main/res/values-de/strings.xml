@@ -53,4 +53,18 @@
     <string name="next">Weiter</string>
     <string name="back">Zurück</string>
     <string name="unlock">Für diese Aktion entsperren</string>
+    <string name="action_pending">Aktion wird gesendet…</string>
+    <string name="action_sent">Home Assistant hat die Aktion angenommen.</string>
+    <string name="action_event">Ereignis gesendet. Keine direkte Aktion hinterlegt.</string>
+    <string name="action_failed">Aktion fehlgeschlagen. Ziel und Skript in Home Assistant prüfen.</string>
+    <string name="action_duplicate">Aktion für diesen Anruf bereits angefordert.</string>
+    <string name="action_unknown">Keine Bestätigung. Vor erneutem Drücken Home Assistant prüfen.</string>
+    <string name="camera_connecting">Kameraton wird verbunden…</string>
+    <string name="camera_duplex">Kamera zum Gegensprechen verbunden</string>
+    <string name="camera_listen">Nur Kameraton. Kein Rückkanal zum Kameralautsprecher.</string>
+    <string name="camera_unavailable">Kein Kameraton. Kamerastream prüfen.</string>
+    <string name="choose_tone">Klingelton auswählen</string>
+    <string name="tone_hint">Gilt für Profile mit der Auswahl „Auf dem Telefon gewählt“.</string>
+    <string name="tone_saved">Klingelton gespeichert</string>
+    <string name="tone_unavailable">Die Klingeltonauswahl ist auf diesem Gerät nicht verfügbar.</string>
 </resources>

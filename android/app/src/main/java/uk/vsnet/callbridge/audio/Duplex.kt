@@ -3,7 +3,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.media.*
 import android.media.audiofx.*
-import android.os.Build
 import android.os.SystemClock.elapsedRealtime
 import java.nio.ByteBuffer
 import kotlin.concurrent.thread
@@ -18,22 +17,21 @@ class Duplex(context: Context, private val call: JSONObject, url: String, privat
     private val codec = if (call.getString("codec") == "opus") 1 else 2
     private val jitter = Jitter(call.getInt("jitter_ms"))
     private val start = elapsedRealtime()
-    private val oldMode = manager.mode
-    private val socket = Transport.client.newWebSocket(
-        Transport.request(url + "/api/callbridge/ws/audio/" + call.getString("call_id"), call.getString("audio_token")),
-        this
-    )
 
     @Volatile private var running = true
 
     @Volatile var mute = false
 
-    @Volatile var ptt = false
-
-    @Volatile var held = false
+    val initialRoute = preferredRoute(call)
+    private val output = CallOutput(manager)
 
     @Volatile private var rtt = 0
     private var probe = 0
+    private val socket = Transport.client.newWebSocket(
+        Transport.request(url + "/api/callbridge/ws/audio/" + call.getString("call_id"), call.getString("audio_token")),
+        this
+    )
+
     fun stats(): JSONObject {
         socket.send(packet(3, codec, 0, probe++, elapsedRealtime() - start).toByteString())
         return JSONObject().put(
@@ -42,30 +40,11 @@ class Duplex(context: Context, private val call: JSONObject, url: String, privat
         ).put("dropped_frames", jitter.dropped).put("buffer_ms", jitter.size()).put("jitter_ms", jitter.variation.toInt())
     }
 
-    @Suppress("DEPRECATION")
-    fun route(index: Int): Boolean {
-        if (Build.VERSION.SDK_INT >= 31) {
-            val types = when (index) {
-                0 -> listOf(AudioDeviceInfo.TYPE_BUILTIN_EARPIECE)
-                1 -> listOf(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
-                else -> listOf(
-                    AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
-                    AudioDeviceInfo.TYPE_BLE_HEADSET,
-                    AudioDeviceInfo.TYPE_WIRED_HEADSET,
-                    AudioDeviceInfo.TYPE_USB_HEADSET
-                )
-            }
-            val device = manager.availableCommunicationDevices.firstOrNull { it.type in types } ?: return false
-            return manager.setCommunicationDevice(device)
-        }
-        manager.isSpeakerphoneOn = index == 1
-        if (index == 2) manager.startBluetoothSco() else manager.stopBluetoothSco()
-        return true
-    }
+    fun route(index: Int): Boolean = output.route(index)
 
     override fun onOpen(webSocket: WebSocket, response: Response) {
         if (!running) return
-        manager.mode = AudioManager.MODE_IN_COMMUNICATION
+        output.start(initialRoute)
         thread(name = "capture") { runCatching { capture(webSocket) }.onFailure { if (running) failure() } }
         thread(name = "playback") { runCatching { play() }.onFailure { if (running) failure() } }
     }
@@ -100,9 +79,9 @@ class Duplex(context: Context, private val call: JSONObject, url: String, privat
             val data = ByteArray(640)
             while (running) {
                 check(mic.read(data, 0, 640, AudioRecord.READ_BLOCKING) == 640)
-                val silence = mute || (ptt && !held)
+                val silence = mute
                 if (silence) data.fill(0)
-                val flags = (if (ptt) 1 else 0) or (if (silence) 2 else 0) or (if (mute) 4 else 0)
+                val flags = if (silence) 6 else 0
                 val payload = if (codec == 1) checkNotNull(Opus.process(enc, true, data)) else data
                 if (ws.queueSize() < (if (codec == 1) 512L else 4096L)) {
                     check(ws.send(packet(1, codec, flags, seq, elapsedRealtime() - start, payload).toByteString()))
@@ -171,12 +150,6 @@ class Duplex(context: Context, private val call: JSONObject, url: String, privat
     fun close() {
         running = false
         socket.close(1000, null)
-        if (Build.VERSION.SDK_INT >= 31) {
-            manager.clearCommunicationDevice()
-        } else {
-            manager.stopBluetoothSco()
-            manager.isSpeakerphoneOn = false
-        }
-        manager.mode = oldMode
+        output.close()
     }
 }

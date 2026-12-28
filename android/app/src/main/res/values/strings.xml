@@ -53,4 +53,18 @@
     <string name="next">Continue</string>
     <string name="back">Back</string>
     <string name="unlock">Unlock to use this action</string>
+    <string name="action_pending">Sending action…</string>
+    <string name="action_sent">Home Assistant accepted the action.</string>
+    <string name="action_event">Event sent. No direct action configured.</string>
+    <string name="action_failed">Action failed. Check the target and script in Home Assistant.</string>
+    <string name="action_duplicate">Action already requested for this call.</string>
+    <string name="action_unknown">No confirmation. Check Home Assistant before trying again.</string>
+    <string name="camera_connecting">Connecting camera audio…</string>
+    <string name="camera_duplex">Camera audio connected</string>
+    <string name="camera_listen">Camera audio only. Microphone return unavailable.</string>
+    <string name="camera_unavailable">Camera audio unavailable. Check the camera stream.</string>
+    <string name="choose_tone">Choose ringtone</string>
+    <string name="tone_hint">Used by profiles set to “Selected on phone”.</string>
+    <string name="tone_saved">Ringtone saved</string>
+    <string name="tone_unavailable">The ringtone picker is unavailable on this device.</string>
 </resources>

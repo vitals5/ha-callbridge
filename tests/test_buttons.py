@@ -113,3 +113,40 @@ async def test_execution_failure_is_redacted(bridge):
         dict(call_id=cid, device_id="A", profile="intercom", action_id="chime"),
     )
     b.end(b.calls[cid])
+
+
+async def test_script_feedback_before_hangup(bridge):
+    b = bridge
+    b.data["profiles"]["intercom"]["actions"][0]["hangup"] = True
+    cid = b.start({"target_device": "A"})
+    b.signal("A", message("call.action", cid, action_id="chime"))
+    await asyncio.sleep(0)
+    b.send.assert_any_call("A", "action.result", cid, action_id="chime", status="sent")
+    assert cid not in b.calls
+
+
+async def test_missing_script_keeps_call_open(bridge):
+    b = bridge
+    b.hass.states.get.return_value = None
+    cid = b.start({"target_device": "A"})
+    b.signal("A", message("call.action", cid, action_id="chime", hangup=True))
+    await asyncio.sleep(0)
+    b.send.assert_any_call("A", "action.result", cid, action_id="chime", status="failed")
+    b.hass.services.async_call.assert_not_called()
+    b.end(b.calls[cid])
+
+
+async def test_camera_is_default_and_browser_opt_in(bridge):
+    b = bridge
+    cid = b.start({"target_device": "A"})
+    c = b.calls[cid]
+    assert c.camera_audio
+    with pytest.raises(ValueError):
+        b.signal("panel:1", message("call.join", cid))
+    b.end(c)
+    cid = b.start({"target_device": "A", "audio_peer": "panel"})
+    c = b.calls[cid]
+    assert not c.camera_audio
+    b.signal("panel:1", message("call.join", cid))
+    assert c.caller == "panel:1"
+    b.end(c)

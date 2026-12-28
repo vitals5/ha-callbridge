@@ -32,3 +32,10 @@ test("lookup filters by domain and searches names and IDs", () => {
   );
   assert.equal(search(catalog, "services", "light").length, 0);
 });
+
+test("icon results include IDs and support exact names", () => {
+  assert.equal(search({}, "icons", "mdi:doorbell")[0].id, "mdi:doorbell");
+  assert.ok(
+    search({}, "icons", "bell").some((x) => x.id === "mdi:doorbell-video"),
+  );
+});

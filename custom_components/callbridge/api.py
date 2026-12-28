@@ -11,6 +11,7 @@ from aiohttp import WSMsgType, web
 from homeassistant.components.http import KEY_HASS, KEY_HASS_USER, HomeAssistantView
 
 from .audio_bridge import parse
+from .camera_peer import CameraSession
 from .const import BASE, DOMAIN
 from .history import diagnostics, prune
 from .profiles import IDENT, PROFILE, SETTINGS, TEXT, origin
@@ -109,7 +110,9 @@ class Control(HomeAssistantView):
                                 call_id=c.id,
                                 profile=c.profile,
                                 active=bool(c.winner),
-                                available=not c.caller and c.fields["audio_mode"] == "two_way",
+                                available=not c.caller
+                                and not c.camera_audio
+                                and c.fields["audio_mode"] == "two_way",
                             )
                             for c in b.calls.values()
                         ],
@@ -284,6 +287,66 @@ class Signal(HomeAssistantView):
         return ws
 
 
+class Video(HomeAssistantView):
+    """Serve only the newest camera image to authorized participants."""
+
+    url = BASE + "/ws/video/{call_id}"
+    name = "api:callbridge:video"
+    requires_auth = False
+
+    async def get(self, request, call_id):
+        b = bridge(request)
+        ws = web.WebSocketResponse(heartbeat=22, max_msg_size=1500, compress=False)
+        await ws.prepare(request)
+        token = await credential(ws, request)
+        c = b.calls.get(call_id)
+        if not participant(c, token) or not c.fields.get("camera_entity"):
+            await ws.close(code=4003)
+            return ws
+        camera = c.fields["camera_entity"]
+
+        async def frames():
+            last = None
+            while (
+                not ws.closed
+                and participant(b.calls.get(call_id), token)
+                and c.fields.get("camera_entity") == camera
+            ):
+                live = c.camera_session and c.camera_session.latest
+                if live:
+                    if live is last:
+                        await asyncio.sleep(0.05)
+                        continue
+                    image = live
+                    last = live
+                else:
+                    try:
+                        _, image = await b.camera.snapshot(camera)
+                    except Exception:
+                        await asyncio.sleep(1)
+                        continue
+                if (
+                    not participant(b.calls.get(call_id), token)
+                    or c.fields.get("camera_entity") != camera
+                ):
+                    return
+                if 0 < len(image) <= 3000000:
+                    async with asyncio.timeout(2):
+                        await ws.send_bytes(image)
+                await asyncio.sleep(0.08 if live else 1)
+
+        task = asyncio.create_task(frames())
+        reader = asyncio.create_task(ws.receive())
+        try:
+            await asyncio.wait((reader, task), return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            reader.cancel()
+            task.cancel()
+            await asyncio.gather(reader, task, return_exceptions=True)
+            await ws.close()
+        return ws
+
+
 class Audio(HomeAssistantView):
     url = BASE + "/ws/audio/{call_id}"
     name = "api:callbridge:audio"
@@ -296,11 +359,20 @@ class Audio(HomeAssistantView):
         token = await credential(ws, request)
         c = b.calls.get(call_id)
         key = participant(c, token)
-        if not key or not c.winner or key in c.media:
+        if not key or not c.winner or key in c.media or (c.camera_audio and key != c.winner):
             await ws.close(code=4003)
             return ws
         c.media[key] = ws
         try:
+            if c.camera_audio:
+                c.camera_session = CameraSession(
+                    b.hass,
+                    c.fields["camera_entity"],
+                    c.codec,
+                    ws.send_bytes,
+                    lambda status: b.send(key, "camera.status", c.id, status=status),
+                )
+                c.camera_session.start()
             async for msg in ws:
                 if msg.type != WSMsgType.BINARY or call_id not in b.calls:
                     break
@@ -308,7 +380,9 @@ class Audio(HomeAssistantView):
                 kind = parse(packet, c.codec)
                 if kind == 3:
                     await ws.send_bytes(packet[:1] + b"\x04" + packet[2:])
-                if kind == 1:
+                if kind == 1 and c.camera_session:
+                    c.camera_session.send(packet)
+                elif kind == 1:
                     for peer, other in list(c.media.items()):
                         if peer != key:
                             async with asyncio.timeout(0.15):

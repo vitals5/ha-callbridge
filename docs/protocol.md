@@ -24,3 +24,9 @@ Use the participant's short-lived audio_token as bearer for GET snapshot/{call_i
 |12|variable|One 20 ms mono packet at 16 kHz, 640 bytes for PCM|
 
 Control frames have no payload. The relay answers probes with the original sequence and timestamp. RTT therefore measures the path to HA, not acoustic latency.
+
+## Camera sessions and action results
+
+An invite with `camera_audio=true` reserves audio for the winning phone and the HA camera. The panel retains call control. The microphone cannot be redirected to another camera mid-call. `camera.status` reports `duplex`, `listen` or `unavailable`. The client opens `video_url` at `ws/video/{call_id}` using the same scoped authentication as audio. Each binary message contains one image. Video and audio use separate sockets so late images do not queue ahead of speech.
+
+For `call.action`, the server returns `action.result` with the original action ID and a status of `sent`, `event`, `duplicate` or `failed`. Direct actions with hangup wait for HA dispatch before ending the call. A dispatch error leaves controls available and emits a redacted failure event. Action data and provider errors stay off the signaling channel.

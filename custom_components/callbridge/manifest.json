@@ -8,7 +8,7 @@
   "integration_type": "hub",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/vitals5/ha-callbridge/issues",
-  "requirements": [],
+  "requirements": ["aiortc==1.18.0"],
   "single_config_entry": true,
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

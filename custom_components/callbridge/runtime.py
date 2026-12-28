@@ -40,6 +40,16 @@ class Call:
     codec: str = ""
     timer: asyncio.TimerHandle | None = None
 
+    camera_session: object | None = None
+
+    @property
+    def camera_audio(self):
+        return bool(
+            self.fields.get("camera_entity")
+            and self.fields["audio_mode"] == "two_way"
+            and self.fields.get("audio_peer", "camera") == "camera"
+        )
+
     def members(self):
         return self.targets | ({self.caller} if self.caller else set())
 
@@ -171,6 +181,8 @@ class Bridge:
             profile=c.profile,
             **c.fields,
             wake_test=c.wake_test,
+            camera_audio=c.camera_audio,
+            video_url=f"{BASE}/ws/video/{c.id}" if c.fields.get("camera_entity") else "",
             audio_token=token,
             codec=c.codec or s["codec"],
             codecs=[s["codec"]] + (["pcm16"] if s["codec"] == "opus" else []),
@@ -211,6 +223,8 @@ class Bridge:
                 )
                 if reason == "missed":
                     self.emit(c, "call_missed", key)
+        if c.camera_session:
+            c.camera_session.stop()
         for ws in c.media.values():
             self.hass.async_create_task(ws.close())
         self.emit(c, "call_ended", c.winner, reason=reason)
@@ -227,22 +241,39 @@ class Bridge:
         self.changed()
 
     def update(self, c, fields):
+        if c.winner and fields.get("camera_entity", c.fields.get("camera_entity")) != c.fields.get(
+            "camera_entity"
+        ):
+            raise ValueError
         if "actions" in fields:
             c.executions.clear()
         c.fields.update(fields)
         for key in c.members():
             self.invite(c, key, update=True)
 
-    async def execute(self, c, key, action_id, execution):
+    def action_result(self, c: Call, key, action_id, status):
+        if self.calls.get(c.id) is c and key in c.targets:
+            self.send(key, "action.result", c.id, action_id=action_id, status=status)
+
+    async def execute(self, c, key, action_id, execution, hangup):
         domain, service = execution["service"].split(".")
         target = {"entity_id": execution["entity_id"]} if "entity_id" in execution else None
         try:
-            await self.hass.services.async_call(
-                domain, service, execution.get("data", {}).copy(), target=target, blocking=True
-            )
+            data = execution.get("data", {}).copy()
+            if domain == "script" and service == "turn_on" and target:
+                if self.hass.states.get(target["entity_id"]) is None:
+                    raise ValueError
+                if data and "variables" not in data:
+                    data = {"variables": data}
+            await self.hass.services.async_call(domain, service, data, target=target, blocking=True)
         except Exception:
             # Service exceptions may include private parameters.
             self.emit(c, "action_failed", key, action_id=action_id)
+            self.action_result(c, key, action_id, "failed")
+            return
+        self.action_result(c, key, action_id, "sent")
+        if hangup:
+            self.end(c, "action")
 
     def signal(self, key, m):
         kind = m["type"]
@@ -273,6 +304,7 @@ class Bridge:
             kind == "call.join"
             and key.startswith("panel:")
             and not c.caller
+            and not c.camera_audio
             and c.fields["audio_mode"] == "two_way"
         ):
             if c.winner:
@@ -295,13 +327,17 @@ class Bridge:
             if not action:
                 raise ValueError
             c.action = action["id"]
+            hangup = action.get("hangup") or m.get("hangup") is True
             if execution := c.executions.get(c.action):
                 if c.action in c.pressed:
+                    self.action_result(c, key, c.action, "duplicate")
                     return
                 c.pressed.add(c.action)
-                self.hass.async_create_task(self.execute(c, key, c.action, execution))
+                self.hass.async_create_task(self.execute(c, key, c.action, execution, hangup))
+            else:
+                self.action_result(c, key, c.action, "event")
             self.emit(c, "action_pressed", key, action_id=c.action)
-            if action.get("hangup") or m.get("hangup"):
+            if hangup and not execution:
                 self.end(c, "action")
         elif c.winner:
             raise ValueError
@@ -342,6 +378,8 @@ class Bridge:
             raise ValueError
 
     def check_audio(self, c, key):
+        if c.camera_audio and key == c.caller:
+            return
         if c.id in self.calls and key not in c.media:
             self.end(c, "error")
 

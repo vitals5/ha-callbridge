@@ -8,7 +8,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,8 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import uk.vsnet.callbridge.BridgeApp
@@ -56,14 +54,14 @@ class IncomingCallActivity : ComponentActivity() {
                 LaunchedEffect(Unit) { finish() }
                 return@setContent
             }
-            Screen {
+            Screen(compact = true) {
                 val outgoing = call.optBoolean("outgoing")
                 val test = call.optBoolean("wake_test")
                 val tint = runCatching {
                     Color(android.graphics.Color.parseColor(call.optString("color")))
                 }.getOrDefault(MaterialTheme.colorScheme.primary)
                 val center = Modifier.align(Alignment.CenterHorizontally)
-                Spacer(Modifier.height(18.dp))
+
                 Text(
                     app.text(
                         if (test) {
@@ -78,24 +76,65 @@ class IncomingCallActivity : ComponentActivity() {
                     ),
                     center
                 )
-                val symbol = when (call.optString("icon")) {
-                    "mdi:doorbell" -> "🔔"
-                    "mdi:alarm-light" -> "🚨"
-                    else -> "☎"
+                Text(app.label(call, "title"), center, style = MaterialTheme.typography.headlineMedium)
+                HorizontalDivider(center.width(56.dp), thickness = 3.dp, color = tint)
+                val subtitle = if (test) app.text(R.string.test_success) else app.label(call, "subtitle")
+                if (subtitle.isNotBlank()) Text(subtitle, center)
+                app.image?.let {
+                    Image(
+                        it.asImageBitmap(),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(it.width.toFloat() / it.height),
+                        contentScale = ContentScale.FillWidth
+                    )
                 }
-                if (test) {
-                    Image(painterResource(R.drawable.callbridge_icon), null, center.height(88.dp))
-                } else {
-                    Text(symbol, center, color = tint, style = MaterialTheme.typography.displayLarge)
+                if (app.active && call.optBoolean("camera_audio")) {
+                    val status = when (app.cameraStatus) {
+                        "duplex" -> R.string.camera_duplex
+                        "listen" -> R.string.camera_listen
+                        "unavailable" -> R.string.camera_unavailable
+                        else -> R.string.camera_connecting
+                    }
+                    Text(app.text(status), center, style = MaterialTheme.typography.bodyMedium)
                 }
-                Text(app.label(call, "title"), center, style = MaterialTheme.typography.headlineLarge)
-                Text(if (test) app.text(R.string.test_success) else app.label(call, "subtitle"), center)
-                app.image?.let { Image(it.asImageBitmap(), null, center.heightIn(max = 220.dp)) }
                 if (app.active) {
                     Controls(call)
                 } else if (!outgoing && call.optString("audio_mode") == "two_way") {
                     Button({ answer() }, Modifier.fillMaxWidth().height(64.dp)) { Text(app.text(R.string.answer)) }
                 }
+                val actions = call.optJSONArray("actions")
+                if (!outgoing && actions != null) {
+                    repeat(actions.length()) {
+                        val action = actions.getJSONObject(it)
+                        val lock = getSystemService(KeyguardManager::class.java)
+                        OutlinedButton({
+                            val cid = call.getString("call_id")
+                            val actionId = action.getString("id")
+                            if (lock.isDeviceLocked) {
+                                lock.requestDismissKeyguard(
+                                    this@IncomingCallActivity,
+                                    object : KeyguardManager.KeyguardDismissCallback() {
+                                        override fun onDismissSucceeded() {
+                                            if (app.id == cid && !lock.isDeviceLocked) app.press(cid, actionId)
+                                        }
+                                    }
+                                )
+                            } else {
+                                app.press(cid, actionId)
+                            }
+                        }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = app.connected && app.pendingAction.isEmpty()) {
+                            val glyph = when (action.optString("icon")) {
+                                "mdi:lock-open" -> "🔓 "
+                                "mdi:check" -> "✓ "
+                                "mdi:bell-off" -> "🔕 "
+                                else -> ""
+                            }
+                            Text(glyph + app.label(action, "label"))
+                        }
+                        if (lock.isDeviceLocked) Text(app.text(R.string.unlock))
+                    }
+                }
+                if (app.actionFeedback != 0) Text(app.text(app.actionFeedback), center)
                 Button(
                     {
                         app.end()
@@ -123,29 +162,6 @@ class IncomingCallActivity : ComponentActivity() {
                         )
                     )
                 }
-                val actions = call.optJSONArray("actions")
-                if (!outgoing && actions != null) {
-                    repeat(actions.length()) {
-                        val action = actions.getJSONObject(it)
-                        val lock = getSystemService(KeyguardManager::class.java)
-                        OutlinedButton({
-                            if (lock.isDeviceLocked) {
-                                lock.requestDismissKeyguard(this@IncomingCallActivity, null)
-                            } else {
-                                app.send("call.action", JSONObject().put("action_id", action.getString("id")))
-                            }
-                        }, Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
-                            val glyph = when (action.optString("icon")) {
-                                "mdi:lock-open" -> "🔓 "
-                                "mdi:check" -> "✓ "
-                                "mdi:bell-off" -> "🔕 "
-                                else -> ""
-                            }
-                            Text(glyph + app.label(action, "label"))
-                        }
-                        if (lock.isDeviceLocked) Text(app.text(R.string.unlock))
-                    }
-                }
             }
         }
     }
@@ -153,42 +169,29 @@ class IncomingCallActivity : ComponentActivity() {
     @Composable private fun Controls(call: JSONObject) {
         val engine = app.engine ?: return
         var mute by remember { mutableStateOf(engine.mute) }
-        var ptt by remember { mutableStateOf(engine.ptt) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        var route by remember(engine) { mutableIntStateOf(engine.initialRoute) }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
             Switch(mute, {
                 mute = it
                 engine.mute = it
             })
-            Text(app.text(R.string.mute), Modifier.padding(8.dp))
-            Switch(ptt, {
-                ptt = it
-                engine.ptt = it
-                engine.held = false
-            })
-            Text(app.text(R.string.ptt), Modifier.padding(8.dp))
-        }
-        if (ptt) {
-            Surface(
-                Modifier.fillMaxWidth().pointerInput(engine) {
-                    detectTapGestures(onPress = {
-                        engine.held = true
-                        try {
-                            tryAwaitRelease()
-                        } finally {
-                            engine.held =
-                                false
-                        }
-                    })
-                },
-                color = MaterialTheme.colorScheme.primary,
-                shape = MaterialTheme.shapes.large
-            ) {
-                Text(app.text(R.string.hold), Modifier.padding(24.dp))
-            }
-        }
-        Row {
-            listOf(R.string.ear, R.string.speaker, R.string.headset).forEachIndexed { i, title ->
-                TextButton({ if (!runCatching { engine.route(i) }.getOrDefault(false)) app.problem = true }) { Text(app.text(title)) }
+            Text(app.text(R.string.mute))
+            var expanded by remember { mutableStateOf(false) }
+            val outputs = listOf(R.string.ear, R.string.speaker, R.string.headset)
+            Box {
+                OutlinedButton({ expanded = true }) { Text(app.text(outputs[route])) }
+                DropdownMenu(expanded, { expanded = false }) {
+                    outputs.forEachIndexed { index, label ->
+                        DropdownMenuItem(text = { Text(app.text(label)) }, onClick = {
+                            expanded = false
+                            if (runCatching { engine.route(index) }.getOrDefault(false)) {
+                                route = index
+                            } else {
+                                app.problem = true
+                            }
+                        })
+                    }
+                }
             }
         }
         val s = app.stats
@@ -199,7 +202,8 @@ class IncomingCallActivity : ComponentActivity() {
                 s.optInt("rtt_ms"),
                 s.optInt("buffer_ms"),
                 s.optInt("dropped_frames")
-            )
+            ),
+            style = MaterialTheme.typography.bodySmall
         )
         if (app.problem) Text(app.text(R.string.failed))
     }

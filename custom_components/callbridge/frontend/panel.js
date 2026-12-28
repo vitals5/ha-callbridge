@@ -1,15 +1,15 @@
-const JA = globalThis, ht = JA.ShadowRoot && (JA.ShadyCSS === void 0 || JA.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ct = /* @__PURE__ */ Symbol(), Ft = /* @__PURE__ */ new WeakMap();
-let $r = class {
-  constructor(A, r, t) {
-    if (this._$cssResult$ = !0, t !== Ct) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
-    this.cssText = A, this.t = r;
+const HA = globalThis, he = HA.ShadowRoot && (HA.ShadyCSS === void 0 || HA.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, me = /* @__PURE__ */ Symbol(), $e = /* @__PURE__ */ new WeakMap();
+let bt = class {
+  constructor(A, e, t) {
+    if (this._$cssResult$ = !0, t !== me) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    this.cssText = A, this.t = e;
   }
   get styleSheet() {
     let A = this.o;
-    const r = this.t;
-    if (ht && A === void 0) {
-      const t = r !== void 0 && r.length === 1;
-      t && (A = Ft.get(r)), A === void 0 && ((this.o = A = new CSSStyleSheet()).replaceSync(this.cssText), t && Ft.set(r, A));
+    const e = this.t;
+    if (he && A === void 0) {
+      const t = e !== void 0 && e.length === 1;
+      t && (A = $e.get(e)), A === void 0 && ((this.o = A = new CSSStyleSheet()).replaceSync(this.cssText), t && $e.set(e, A));
     }
     return A;
   }
@@ -17,28 +17,28 @@ let $r = class {
     return this.cssText;
   }
 };
-const Vr = (n) => new $r(typeof n == "string" ? n : n + "", void 0, Ct), Wr = (n, ...A) => {
-  const r = n.length === 1 ? n[0] : A.reduce((t, j, e) => t + ((s) => {
-    if (s._$cssResult$ === !0) return s.cssText;
-    if (typeof s == "number") return s;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(j) + n[e + 1], n[0]);
-  return new $r(r, n, Ct);
-}, Xr = (n, A) => {
-  if (ht) n.adoptedStyleSheets = A.map((r) => r instanceof CSSStyleSheet ? r : r.styleSheet);
-  else for (const r of A) {
-    const t = document.createElement("style"), j = JA.litNonce;
-    j !== void 0 && t.setAttribute("nonce", j), t.textContent = r.cssText, n.appendChild(t);
+const Wt = (n) => new bt(typeof n == "string" ? n : n + "", void 0, me), Xt = (n, ...A) => {
+  const e = n.length === 1 ? n[0] : A.reduce((t, r, o) => t + ((i) => {
+    if (i._$cssResult$ === !0) return i.cssText;
+    if (typeof i == "number") return i;
+    throw Error("Value passed to 'css' function must be a 'css' function result: " + i + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+  })(r) + n[o + 1], n[0]);
+  return new bt(e, n, me);
+}, Zt = (n, A) => {
+  if (he) n.adoptedStyleSheets = A.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+  else for (const e of A) {
+    const t = document.createElement("style"), r = HA.litNonce;
+    r !== void 0 && t.setAttribute("nonce", r), t.textContent = e.cssText, n.appendChild(t);
   }
-}, vt = ht ? (n) => n : (n) => n instanceof CSSStyleSheet ? ((A) => {
-  let r = "";
-  for (const t of A.cssRules) r += t.cssText;
-  return Vr(r);
+}, ye = he ? (n) => n : (n) => n instanceof CSSStyleSheet ? ((A) => {
+  let e = "";
+  for (const t of A.cssRules) e += t.cssText;
+  return Wt(e);
 })(n) : n;
-const { is: Zr, defineProperty: Qr, getOwnPropertyDescriptor: Yr, getOwnPropertyNames: Aj, getOwnPropertySymbols: tj, getPrototypeOf: rj } = Object, OA = globalThis, _t = OA.trustedTypes, jj = _t ? _t.emptyScript : "", nj = OA.reactiveElementPolyfillSupport, qA = (n, A) => n, kt = { toAttribute(n, A) {
+const { is: Qt, defineProperty: Yt, getOwnPropertyDescriptor: Ar, getOwnPropertyNames: er, getOwnPropertySymbols: tr, getPrototypeOf: rr } = Object, IA = globalThis, Ge = IA.trustedTypes, nr = Ge ? Ge.emptyScript : "", or = IA.reactiveElementPolyfillSupport, bA = (n, A) => n, de = { toAttribute(n, A) {
   switch (A) {
     case Boolean:
-      n = n ? jj : null;
+      n = n ? nr : null;
       break;
     case Object:
     case Array:
@@ -46,85 +46,85 @@ const { is: Zr, defineProperty: Qr, getOwnPropertyDescriptor: Yr, getOwnProperty
   }
   return n;
 }, fromAttribute(n, A) {
-  let r = n;
+  let e = n;
   switch (A) {
     case Boolean:
-      r = n !== null;
+      e = n !== null;
       break;
     case Number:
-      r = n === null ? null : Number(n);
+      e = n === null ? null : Number(n);
       break;
     case Object:
     case Array:
       try {
-        r = JSON.parse(n);
+        e = JSON.parse(n);
       } catch {
-        r = null;
+        e = null;
       }
   }
-  return r;
-} }, qr = (n, A) => !Zr(n, A), Lt = { attribute: !0, type: String, converter: kt, reflect: !1, useDefault: !1, hasChanged: qr };
-Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), OA.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let cA = class extends HTMLElement {
+  return e;
+} }, vt = (n, A) => !Qt(n, A), Ee = { attribute: !0, type: String, converter: de, reflect: !1, useDefault: !1, hasChanged: vt };
+Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), IA.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let uA = class extends HTMLElement {
   static addInitializer(A) {
     this._$Ei(), (this.l ??= []).push(A);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(A, r = Lt) {
-    if (r.state && (r.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(A) && ((r = Object.create(r)).wrapped = !0), this.elementProperties.set(A, r), !r.noAccessor) {
-      const t = /* @__PURE__ */ Symbol(), j = this.getPropertyDescriptor(A, t, r);
-      j !== void 0 && Qr(this.prototype, A, j);
+  static createProperty(A, e = Ee) {
+    if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(A) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(A, e), !e.noAccessor) {
+      const t = /* @__PURE__ */ Symbol(), r = this.getPropertyDescriptor(A, t, e);
+      r !== void 0 && Yt(this.prototype, A, r);
     }
   }
-  static getPropertyDescriptor(A, r, t) {
-    const { get: j, set: e } = Yr(this.prototype, A) ?? { get() {
-      return this[r];
-    }, set(s) {
-      this[r] = s;
+  static getPropertyDescriptor(A, e, t) {
+    const { get: r, set: o } = Ar(this.prototype, A) ?? { get() {
+      return this[e];
+    }, set(i) {
+      this[e] = i;
     } };
-    return { get: j, set(s) {
-      const i = j?.call(this);
-      e?.call(this, s), this.requestUpdate(A, i, t);
+    return { get: r, set(i) {
+      const l = r?.call(this);
+      o?.call(this, i), this.requestUpdate(A, l, t);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(A) {
-    return this.elementProperties.get(A) ?? Lt;
+    return this.elementProperties.get(A) ?? Ee;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(qA("elementProperties"))) return;
-    const A = rj(this);
+    if (this.hasOwnProperty(bA("elementProperties"))) return;
+    const A = rr(this);
     A.finalize(), A.l !== void 0 && (this.l = [...A.l]), this.elementProperties = new Map(A.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(qA("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(qA("properties"))) {
-      const r = this.properties, t = [...Aj(r), ...tj(r)];
-      for (const j of t) this.createProperty(j, r[j]);
+    if (this.hasOwnProperty(bA("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(bA("properties"))) {
+      const e = this.properties, t = [...er(e), ...tr(e)];
+      for (const r of t) this.createProperty(r, e[r]);
     }
     const A = this[Symbol.metadata];
     if (A !== null) {
-      const r = litPropertyMetadata.get(A);
-      if (r !== void 0) for (const [t, j] of r) this.elementProperties.set(t, j);
+      const e = litPropertyMetadata.get(A);
+      if (e !== void 0) for (const [t, r] of e) this.elementProperties.set(t, r);
     }
     this._$Eh = /* @__PURE__ */ new Map();
-    for (const [r, t] of this.elementProperties) {
-      const j = this._$Eu(r, t);
-      j !== void 0 && this._$Eh.set(j, r);
+    for (const [e, t] of this.elementProperties) {
+      const r = this._$Eu(e, t);
+      r !== void 0 && this._$Eh.set(r, e);
     }
     this.elementStyles = this.finalizeStyles(this.styles);
   }
   static finalizeStyles(A) {
-    const r = [];
+    const e = [];
     if (Array.isArray(A)) {
       const t = new Set(A.flat(1 / 0).reverse());
-      for (const j of t) r.unshift(vt(j));
-    } else A !== void 0 && r.push(vt(A));
-    return r;
+      for (const r of t) e.unshift(ye(r));
+    } else A !== void 0 && e.push(ye(A));
+    return e;
   }
-  static _$Eu(A, r) {
-    const t = r.attribute;
+  static _$Eu(A, e) {
+    const t = e.attribute;
     return t === !1 ? void 0 : typeof t == "string" ? t : typeof A == "string" ? A.toLowerCase() : void 0;
   }
   constructor() {
@@ -140,13 +140,13 @@ let cA = class extends HTMLElement {
     this._$EO?.delete(A);
   }
   _$E_() {
-    const A = /* @__PURE__ */ new Map(), r = this.constructor.elementProperties;
-    for (const t of r.keys()) this.hasOwnProperty(t) && (A.set(t, this[t]), delete this[t]);
+    const A = /* @__PURE__ */ new Map(), e = this.constructor.elementProperties;
+    for (const t of e.keys()) this.hasOwnProperty(t) && (A.set(t, this[t]), delete this[t]);
     A.size > 0 && (this._$Ep = A);
   }
   createRenderRoot() {
     const A = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Xr(A, this.constructor.elementStyles), A;
+    return Zt(A, this.constructor.elementStyles), A;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((A) => A.hostConnected?.());
@@ -156,42 +156,42 @@ let cA = class extends HTMLElement {
   disconnectedCallback() {
     this._$EO?.forEach((A) => A.hostDisconnected?.());
   }
-  attributeChangedCallback(A, r, t) {
+  attributeChangedCallback(A, e, t) {
     this._$AK(A, t);
   }
-  _$ET(A, r) {
-    const t = this.constructor.elementProperties.get(A), j = this.constructor._$Eu(A, t);
-    if (j !== void 0 && t.reflect === !0) {
-      const e = (t.converter?.toAttribute !== void 0 ? t.converter : kt).toAttribute(r, t.type);
-      this._$Em = A, e == null ? this.removeAttribute(j) : this.setAttribute(j, e), this._$Em = null;
+  _$ET(A, e) {
+    const t = this.constructor.elementProperties.get(A), r = this.constructor._$Eu(A, t);
+    if (r !== void 0 && t.reflect === !0) {
+      const o = (t.converter?.toAttribute !== void 0 ? t.converter : de).toAttribute(e, t.type);
+      this._$Em = A, o == null ? this.removeAttribute(r) : this.setAttribute(r, o), this._$Em = null;
     }
   }
-  _$AK(A, r) {
-    const t = this.constructor, j = t._$Eh.get(A);
-    if (j !== void 0 && this._$Em !== j) {
-      const e = t.getPropertyOptions(j), s = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute !== void 0 ? e.converter : kt;
-      this._$Em = j;
-      const i = s.fromAttribute(r, e.type);
-      this[j] = i ?? this._$Ej?.get(j) ?? i, this._$Em = null;
+  _$AK(A, e) {
+    const t = this.constructor, r = t._$Eh.get(A);
+    if (r !== void 0 && this._$Em !== r) {
+      const o = t.getPropertyOptions(r), i = typeof o.converter == "function" ? { fromAttribute: o.converter } : o.converter?.fromAttribute !== void 0 ? o.converter : de;
+      this._$Em = r;
+      const l = i.fromAttribute(e, o.type);
+      this[r] = l ?? this._$Ej?.get(r) ?? l, this._$Em = null;
     }
   }
-  requestUpdate(A, r, t, j = !1, e) {
+  requestUpdate(A, e, t, r = !1, o) {
     if (A !== void 0) {
-      const s = this.constructor;
-      if (j === !1 && (e = this[A]), t ??= s.getPropertyOptions(A), !((t.hasChanged ?? qr)(e, r) || t.useDefault && t.reflect && e === this._$Ej?.get(A) && !this.hasAttribute(s._$Eu(A, t)))) return;
-      this.C(A, r, t);
+      const i = this.constructor;
+      if (r === !1 && (o = this[A]), t ??= i.getPropertyOptions(A), !((t.hasChanged ?? vt)(o, e) || t.useDefault && t.reflect && o === this._$Ej?.get(A) && !this.hasAttribute(i._$Eu(A, t)))) return;
+      this.C(A, e, t);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(A, r, { useDefault: t, reflect: j, wrapped: e }, s) {
-    t && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(A) && (this._$Ej.set(A, s ?? r ?? this[A]), e !== !0 || s !== void 0) || (this._$AL.has(A) || (this.hasUpdated || t || (r = void 0), this._$AL.set(A, r)), j === !0 && this._$Em !== A && (this._$Eq ??= /* @__PURE__ */ new Set()).add(A));
+  C(A, e, { useDefault: t, reflect: r, wrapped: o }, i) {
+    t && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(A) && (this._$Ej.set(A, i ?? e ?? this[A]), o !== !0 || i !== void 0) || (this._$AL.has(A) || (this.hasUpdated || t || (e = void 0), this._$AL.set(A, e)), r === !0 && this._$Em !== A && (this._$Eq ??= /* @__PURE__ */ new Set()).add(A));
   }
   async _$EP() {
     this.isUpdatePending = !0;
     try {
       await this._$ES;
-    } catch (r) {
-      Promise.reject(r);
+    } catch (e) {
+      Promise.reject(e);
     }
     const A = this.scheduleUpdate();
     return A != null && await A, !this.isUpdatePending;
@@ -203,28 +203,28 @@ let cA = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
-        for (const [j, e] of this._$Ep) this[j] = e;
+        for (const [r, o] of this._$Ep) this[r] = o;
         this._$Ep = void 0;
       }
       const t = this.constructor.elementProperties;
-      if (t.size > 0) for (const [j, e] of t) {
-        const { wrapped: s } = e, i = this[j];
-        s !== !0 || this._$AL.has(j) || i === void 0 || this.C(j, void 0, e, i);
+      if (t.size > 0) for (const [r, o] of t) {
+        const { wrapped: i } = o, l = this[r];
+        i !== !0 || this._$AL.has(r) || l === void 0 || this.C(r, void 0, o, l);
       }
     }
     let A = !1;
-    const r = this._$AL;
+    const e = this._$AL;
     try {
-      A = this.shouldUpdate(r), A ? (this.willUpdate(r), this._$EO?.forEach((t) => t.hostUpdate?.()), this.update(r)) : this._$EM();
+      A = this.shouldUpdate(e), A ? (this.willUpdate(e), this._$EO?.forEach((t) => t.hostUpdate?.()), this.update(e)) : this._$EM();
     } catch (t) {
       throw A = !1, this._$EM(), t;
     }
-    A && this._$AE(r);
+    A && this._$AE(e);
   }
   willUpdate(A) {
   }
   _$AE(A) {
-    this._$EO?.forEach((r) => r.hostUpdated?.()), this.hasUpdated || (this.hasUpdated = !0, this.firstUpdated(A)), this.updated(A);
+    this._$EO?.forEach((e) => e.hostUpdated?.()), this.hasUpdated || (this.hasUpdated = !0, this.firstUpdated(A)), this.updated(A);
   }
   _$EM() {
     this._$AL = /* @__PURE__ */ new Map(), this.isUpdatePending = !1;
@@ -239,79 +239,79 @@ let cA = class extends HTMLElement {
     return !0;
   }
   update(A) {
-    this._$Eq &&= this._$Eq.forEach((r) => this._$ET(r, this[r])), this._$EM();
+    this._$Eq &&= this._$Eq.forEach((e) => this._$ET(e, this[e])), this._$EM();
   }
   updated(A) {
   }
   firstUpdated(A) {
   }
 };
-cA.elementStyles = [], cA.shadowRootOptions = { mode: "open" }, cA[qA("elementProperties")] = /* @__PURE__ */ new Map(), cA[qA("finalized")] = /* @__PURE__ */ new Map(), nj?.({ ReactiveElement: cA }), (OA.reactiveElementVersions ??= []).push("2.1.2");
-const pt = globalThis, bt = (n) => n, DA = pt.trustedTypes, Ht = DA ? DA.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, mr = "$lit$", AA = `lit$${Math.random().toFixed(9).slice(2)}$`, Gr = "?" + AA, ej = `<${Gr}>`, nA = document, GA = () => nA.createComment(""), EA = (n) => n === null || typeof n != "object" && typeof n != "function", ft = Array.isArray, sj = (n) => ft(n) || typeof n?.[Symbol.iterator] == "function", TA = `[ 	
-\f\r]`, fA = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, wt = /-->/g, Bt = />/g, rA = RegExp(`>|${TA}(?:([^\\s"'>=/]+)(${TA}*=${TA}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Jt = /'/g, yt = /"/g, Er = /^(?:script|style|textarea|title)$/i, ij = (n) => (A, ...r) => ({ _$litType$: n, strings: A, values: r }), g = ij(1), kA = /* @__PURE__ */ Symbol.for("lit-noChange"), J = /* @__PURE__ */ Symbol.for("lit-nothing"), Nt = /* @__PURE__ */ new WeakMap(), jA = nA.createTreeWalker(nA, 129);
-function gr(n, A) {
-  if (!ft(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return Ht !== void 0 ? Ht.createHTML(A) : A;
+uA.elementStyles = [], uA.shadowRootOptions = { mode: "open" }, uA[bA("elementProperties")] = /* @__PURE__ */ new Map(), uA[bA("finalized")] = /* @__PURE__ */ new Map(), or?.({ ReactiveElement: uA }), (IA.reactiveElementVersions ??= []).push("2.1.2");
+const fe = globalThis, xe = (n) => n, NA = fe.trustedTypes, Fe = NA ? NA.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, wt = "$lit$", AA = `lit$${Math.random().toFixed(9).slice(2)}$`, Ct = "?" + AA, ir = `<${Ct}>`, nA = document, wA = () => nA.createComment(""), CA = (n) => n === null || typeof n != "object" && typeof n != "function", ke = Array.isArray, lr = (n) => ke(n) || typeof n?.[Symbol.iterator] == "function", zA = `[ 	
+\f\r]`, kA = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _e = /-->/g, Le = />/g, tA = RegExp(`>|${zA}(?:([^\\s"'>=/]+)(${zA}*=${zA}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), He = /'/g, Be = /"/g, qt = /^(?:script|style|textarea|title)$/i, ar = (n) => (A, ...e) => ({ _$litType$: n, strings: A, values: e }), w = ar(1), dA = /* @__PURE__ */ Symbol.for("lit-noChange"), L = /* @__PURE__ */ Symbol.for("lit-nothing"), Je = /* @__PURE__ */ new WeakMap(), rA = nA.createTreeWalker(nA, 129);
+function $t(n, A) {
+  if (!ke(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return Fe !== void 0 ? Fe.createHTML(A) : A;
 }
-const lj = (n, A) => {
-  const r = n.length - 1, t = [];
-  let j, e = A === 2 ? "<svg>" : A === 3 ? "<math>" : "", s = fA;
-  for (let i = 0; i < r; i++) {
-    const l = n[i];
-    let u, c, d = -1, C = 0;
-    for (; C < l.length && (s.lastIndex = C, c = s.exec(l), c !== null); ) C = s.lastIndex, s === fA ? c[1] === "!--" ? s = wt : c[1] !== void 0 ? s = Bt : c[2] !== void 0 ? (Er.test(c[2]) && (j = RegExp("</" + c[2], "g")), s = rA) : c[3] !== void 0 && (s = rA) : s === rA ? c[0] === ">" ? (s = j ?? fA, d = -1) : c[1] === void 0 ? d = -2 : (d = s.lastIndex - c[2].length, u = c[1], s = c[3] === void 0 ? rA : c[3] === '"' ? yt : Jt) : s === yt || s === Jt ? s = rA : s === wt || s === Bt ? s = fA : (s = rA, j = void 0);
-    const k = s === rA && n[i + 1].startsWith("/>") ? " " : "";
-    e += s === fA ? l + ej : d >= 0 ? (t.push(u), l.slice(0, d) + mr + l.slice(d) + AA + k) : l + AA + (d === -2 ? i : k);
+const sr = (n, A) => {
+  const e = n.length - 1, t = [];
+  let r, o = A === 2 ? "<svg>" : A === 3 ? "<math>" : "", i = kA;
+  for (let l = 0; l < e; l++) {
+    const a = n[l];
+    let c, u, d = -1, f = 0;
+    for (; f < a.length && (i.lastIndex = f, u = i.exec(a), u !== null); ) f = i.lastIndex, i === kA ? u[1] === "!--" ? i = _e : u[1] !== void 0 ? i = Le : u[2] !== void 0 ? (qt.test(u[2]) && (r = RegExp("</" + u[2], "g")), i = tA) : u[3] !== void 0 && (i = tA) : i === tA ? u[0] === ">" ? (i = r ?? kA, d = -1) : u[1] === void 0 ? d = -2 : (d = i.lastIndex - u[2].length, c = u[1], i = u[3] === void 0 ? tA : u[3] === '"' ? Be : He) : i === Be || i === He ? i = tA : i === _e || i === Le ? i = kA : (i = tA, r = void 0);
+    const m = i === tA && n[l + 1].startsWith("/>") ? " " : "";
+    o += i === kA ? a + ir : d >= 0 ? (t.push(c), a.slice(0, d) + wt + a.slice(d) + AA + m) : a + AA + (d === -2 ? l : m);
   }
-  return [gr(n, e + (n[r] || "<?>") + (A === 2 ? "</svg>" : A === 3 ? "</math>" : "")), t];
+  return [$t(n, o + (n[e] || "<?>") + (A === 2 ? "</svg>" : A === 3 ? "</math>" : "")), t];
 };
-class gA {
-  constructor({ strings: A, _$litType$: r }, t) {
-    let j;
+class qA {
+  constructor({ strings: A, _$litType$: e }, t) {
+    let r;
     this.parts = [];
-    let e = 0, s = 0;
-    const i = A.length - 1, l = this.parts, [u, c] = lj(A, r);
-    if (this.el = gA.createElement(u, t), jA.currentNode = this.el.content, r === 2 || r === 3) {
+    let o = 0, i = 0;
+    const l = A.length - 1, a = this.parts, [c, u] = sr(A, e);
+    if (this.el = qA.createElement(c, t), rA.currentNode = this.el.content, e === 2 || e === 3) {
       const d = this.el.content.firstChild;
       d.replaceWith(...d.childNodes);
     }
-    for (; (j = jA.nextNode()) !== null && l.length < i; ) {
-      if (j.nodeType === 1) {
-        if (j.hasAttributes()) for (const d of j.getAttributeNames()) if (d.endsWith(mr)) {
-          const C = c[s++], k = j.getAttribute(d).split(AA), $ = /([.?@])?(.*)/.exec(C);
-          l.push({ type: 1, index: e, name: $[2], strings: k, ctor: $[1] === "." ? aj : $[1] === "?" ? uj : $[1] === "@" ? cj : SA }), j.removeAttribute(d);
-        } else d.startsWith(AA) && (l.push({ type: 6, index: e }), j.removeAttribute(d));
-        if (Er.test(j.tagName)) {
-          const d = j.textContent.split(AA), C = d.length - 1;
-          if (C > 0) {
-            j.textContent = DA ? DA.emptyScript : "";
-            for (let k = 0; k < C; k++) j.append(d[k], GA()), jA.nextNode(), l.push({ type: 2, index: ++e });
-            j.append(d[C], GA());
+    for (; (r = rA.nextNode()) !== null && a.length < l; ) {
+      if (r.nodeType === 1) {
+        if (r.hasAttributes()) for (const d of r.getAttributeNames()) if (d.endsWith(wt)) {
+          const f = u[i++], m = r.getAttribute(d).split(AA), b = /([.?@])?(.*)/.exec(f);
+          a.push({ type: 1, index: o, name: b[2], strings: m, ctor: b[1] === "." ? cr : b[1] === "?" ? ur : b[1] === "@" ? dr : SA }), r.removeAttribute(d);
+        } else d.startsWith(AA) && (a.push({ type: 6, index: o }), r.removeAttribute(d));
+        if (qt.test(r.tagName)) {
+          const d = r.textContent.split(AA), f = d.length - 1;
+          if (f > 0) {
+            r.textContent = NA ? NA.emptyScript : "";
+            for (let m = 0; m < f; m++) r.append(d[m], wA()), rA.nextNode(), a.push({ type: 2, index: ++o });
+            r.append(d[f], wA());
           }
         }
-      } else if (j.nodeType === 8) if (j.data === Gr) l.push({ type: 2, index: e });
+      } else if (r.nodeType === 8) if (r.data === Ct) a.push({ type: 2, index: o });
       else {
         let d = -1;
-        for (; (d = j.data.indexOf(AA, d + 1)) !== -1; ) l.push({ type: 7, index: e }), d += AA.length - 1;
+        for (; (d = r.data.indexOf(AA, d + 1)) !== -1; ) a.push({ type: 7, index: o }), d += AA.length - 1;
       }
-      e++;
+      o++;
     }
   }
-  static createElement(A, r) {
+  static createElement(A, e) {
     const t = nA.createElement("template");
     return t.innerHTML = A, t;
   }
 }
-function dA(n, A, r = n, t) {
-  if (A === kA) return A;
-  let j = t !== void 0 ? r._$Co?.[t] : r._$Cl;
-  const e = EA(A) ? void 0 : A._$litDirective$;
-  return j?.constructor !== e && (j?._$AO?.(!1), e === void 0 ? j = void 0 : (j = new e(n), j._$AT(n, r, t)), t !== void 0 ? (r._$Co ??= [])[t] = j : r._$Cl = j), j !== void 0 && (A = dA(n, j._$AS(n, A.values), j, t)), A;
+function pA(n, A, e = n, t) {
+  if (A === dA) return A;
+  let r = t !== void 0 ? e._$Co?.[t] : e._$Cl;
+  const o = CA(A) ? void 0 : A._$litDirective$;
+  return r?.constructor !== o && (r?._$AO?.(!1), o === void 0 ? r = void 0 : (r = new o(n), r._$AT(n, e, t)), t !== void 0 ? (e._$Co ??= [])[t] = r : e._$Cl = r), r !== void 0 && (A = pA(n, r._$AS(n, A.values), r, t)), A;
 }
-class oj {
-  constructor(A, r) {
-    this._$AV = [], this._$AN = void 0, this._$AD = A, this._$AM = r;
+class jr {
+  constructor(A, e) {
+    this._$AV = [], this._$AN = void 0, this._$AD = A, this._$AM = e;
   }
   get parentNode() {
     return this._$AM.parentNode;
@@ -320,34 +320,34 @@ class oj {
     return this._$AM._$AU;
   }
   u(A) {
-    const { el: { content: r }, parts: t } = this._$AD, j = (A?.creationScope ?? nA).importNode(r, !0);
-    jA.currentNode = j;
-    let e = jA.nextNode(), s = 0, i = 0, l = t[0];
-    for (; l !== void 0; ) {
-      if (s === l.index) {
-        let u;
-        l.type === 2 ? u = new FA(e, e.nextSibling, this, A) : l.type === 1 ? u = new l.ctor(e, l.name, l.strings, this, A) : l.type === 6 && (u = new kj(e, this, A)), this._$AV.push(u), l = t[++i];
+    const { el: { content: e }, parts: t } = this._$AD, r = (A?.creationScope ?? nA).importNode(e, !0);
+    rA.currentNode = r;
+    let o = rA.nextNode(), i = 0, l = 0, a = t[0];
+    for (; a !== void 0; ) {
+      if (i === a.index) {
+        let c;
+        a.type === 2 ? c = new $A(o, o.nextSibling, this, A) : a.type === 1 ? c = new a.ctor(o, a.name, a.strings, this, A) : a.type === 6 && (c = new pr(o, this, A)), this._$AV.push(c), a = t[++l];
       }
-      s !== l?.index && (e = jA.nextNode(), s++);
+      i !== a?.index && (o = rA.nextNode(), i++);
     }
-    return jA.currentNode = nA, j;
+    return rA.currentNode = nA, r;
   }
   p(A) {
-    let r = 0;
-    for (const t of this._$AV) t !== void 0 && (t.strings !== void 0 ? (t._$AI(A, t, r), r += t.strings.length - 2) : t._$AI(A[r])), r++;
+    let e = 0;
+    for (const t of this._$AV) t !== void 0 && (t.strings !== void 0 ? (t._$AI(A, t, e), e += t.strings.length - 2) : t._$AI(A[e])), e++;
   }
 }
-class FA {
+class $A {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
-  constructor(A, r, t, j) {
-    this.type = 2, this._$AH = J, this._$AN = void 0, this._$AA = A, this._$AB = r, this._$AM = t, this.options = j, this._$Cv = j?.isConnected ?? !0;
+  constructor(A, e, t, r) {
+    this.type = 2, this._$AH = L, this._$AN = void 0, this._$AA = A, this._$AB = e, this._$AM = t, this.options = r, this._$Cv = r?.isConnected ?? !0;
   }
   get parentNode() {
     let A = this._$AA.parentNode;
-    const r = this._$AM;
-    return r !== void 0 && A?.nodeType === 11 && (A = r.parentNode), A;
+    const e = this._$AM;
+    return e !== void 0 && A?.nodeType === 11 && (A = e.parentNode), A;
   }
   get startNode() {
     return this._$AA;
@@ -355,8 +355,8 @@ class FA {
   get endNode() {
     return this._$AB;
   }
-  _$AI(A, r = this) {
-    A = dA(this, A, r), EA(A) ? A === J || A == null || A === "" ? (this._$AH !== J && this._$AR(), this._$AH = J) : A !== this._$AH && A !== kA && this._(A) : A._$litType$ !== void 0 ? this.$(A) : A.nodeType !== void 0 ? this.T(A) : sj(A) ? this.k(A) : this._(A);
+  _$AI(A, e = this) {
+    A = pA(this, A, e), CA(A) ? A === L || A == null || A === "" ? (this._$AH !== L && this._$AR(), this._$AH = L) : A !== this._$AH && A !== dA && this._(A) : A._$litType$ !== void 0 ? this.$(A) : A.nodeType !== void 0 ? this.T(A) : lr(A) ? this.k(A) : this._(A);
   }
   O(A) {
     return this._$AA.parentNode.insertBefore(A, this._$AB);
@@ -365,31 +365,31 @@ class FA {
     this._$AH !== A && (this._$AR(), this._$AH = this.O(A));
   }
   _(A) {
-    this._$AH !== J && EA(this._$AH) ? this._$AA.nextSibling.data = A : this.T(nA.createTextNode(A)), this._$AH = A;
+    this._$AH !== L && CA(this._$AH) ? this._$AA.nextSibling.data = A : this.T(nA.createTextNode(A)), this._$AH = A;
   }
   $(A) {
-    const { values: r, _$litType$: t } = A, j = typeof t == "number" ? this._$AC(A) : (t.el === void 0 && (t.el = gA.createElement(gr(t.h, t.h[0]), this.options)), t);
-    if (this._$AH?._$AD === j) this._$AH.p(r);
+    const { values: e, _$litType$: t } = A, r = typeof t == "number" ? this._$AC(A) : (t.el === void 0 && (t.el = qA.createElement($t(t.h, t.h[0]), this.options)), t);
+    if (this._$AH?._$AD === r) this._$AH.p(e);
     else {
-      const e = new oj(j, this), s = e.u(this.options);
-      e.p(r), this.T(s), this._$AH = e;
+      const o = new jr(r, this), i = o.u(this.options);
+      o.p(e), this.T(i), this._$AH = o;
     }
   }
   _$AC(A) {
-    let r = Nt.get(A.strings);
-    return r === void 0 && Nt.set(A.strings, r = new gA(A)), r;
+    let e = Je.get(A.strings);
+    return e === void 0 && Je.set(A.strings, e = new qA(A)), e;
   }
   k(A) {
-    ft(this._$AH) || (this._$AH = [], this._$AR());
-    const r = this._$AH;
-    let t, j = 0;
-    for (const e of A) j === r.length ? r.push(t = new FA(this.O(GA()), this.O(GA()), this, this.options)) : t = r[j], t._$AI(e), j++;
-    j < r.length && (this._$AR(t && t._$AB.nextSibling, j), r.length = j);
+    ke(this._$AH) || (this._$AH = [], this._$AR());
+    const e = this._$AH;
+    let t, r = 0;
+    for (const o of A) r === e.length ? e.push(t = new $A(this.O(wA()), this.O(wA()), this, this.options)) : t = e[r], t._$AI(o), r++;
+    r < e.length && (this._$AR(t && t._$AB.nextSibling, r), e.length = r);
   }
-  _$AR(A = this._$AA.nextSibling, r) {
-    for (this._$AP?.(!1, !0, r); A !== this._$AB; ) {
-      const t = bt(A).nextSibling;
-      bt(A).remove(), A = t;
+  _$AR(A = this._$AA.nextSibling, e) {
+    for (this._$AP?.(!1, !0, e); A !== this._$AB; ) {
+      const t = xe(A).nextSibling;
+      xe(A).remove(), A = t;
     }
   }
   setConnected(A) {
@@ -403,77 +403,77 @@ class SA {
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(A, r, t, j, e) {
-    this.type = 1, this._$AH = J, this._$AN = void 0, this.element = A, this.name = r, this._$AM = j, this.options = e, t.length > 2 || t[0] !== "" || t[1] !== "" ? (this._$AH = Array(t.length - 1).fill(new String()), this.strings = t) : this._$AH = J;
+  constructor(A, e, t, r, o) {
+    this.type = 1, this._$AH = L, this._$AN = void 0, this.element = A, this.name = e, this._$AM = r, this.options = o, t.length > 2 || t[0] !== "" || t[1] !== "" ? (this._$AH = Array(t.length - 1).fill(new String()), this.strings = t) : this._$AH = L;
   }
-  _$AI(A, r = this, t, j) {
-    const e = this.strings;
-    let s = !1;
-    if (e === void 0) A = dA(this, A, r, 0), s = !EA(A) || A !== this._$AH && A !== kA, s && (this._$AH = A);
+  _$AI(A, e = this, t, r) {
+    const o = this.strings;
+    let i = !1;
+    if (o === void 0) A = pA(this, A, e, 0), i = !CA(A) || A !== this._$AH && A !== dA, i && (this._$AH = A);
     else {
-      const i = A;
-      let l, u;
-      for (A = e[0], l = 0; l < e.length - 1; l++) u = dA(this, i[t + l], r, l), u === kA && (u = this._$AH[l]), s ||= !EA(u) || u !== this._$AH[l], u === J ? A = J : A !== J && (A += (u ?? "") + e[l + 1]), this._$AH[l] = u;
+      const l = A;
+      let a, c;
+      for (A = o[0], a = 0; a < o.length - 1; a++) c = pA(this, l[t + a], e, a), c === dA && (c = this._$AH[a]), i ||= !CA(c) || c !== this._$AH[a], c === L ? A = L : A !== L && (A += (c ?? "") + o[a + 1]), this._$AH[a] = c;
     }
-    s && !j && this.j(A);
+    i && !r && this.j(A);
   }
   j(A) {
-    A === J ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, A ?? "");
+    A === L ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, A ?? "");
   }
 }
-class aj extends SA {
+class cr extends SA {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(A) {
-    this.element[this.name] = A === J ? void 0 : A;
+    this.element[this.name] = A === L ? void 0 : A;
   }
 }
-class uj extends SA {
+class ur extends SA {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(A) {
-    this.element.toggleAttribute(this.name, !!A && A !== J);
+    this.element.toggleAttribute(this.name, !!A && A !== L);
   }
 }
-class cj extends SA {
-  constructor(A, r, t, j, e) {
-    super(A, r, t, j, e), this.type = 5;
+class dr extends SA {
+  constructor(A, e, t, r, o) {
+    super(A, e, t, r, o), this.type = 5;
   }
-  _$AI(A, r = this) {
-    if ((A = dA(this, A, r, 0) ?? J) === kA) return;
-    const t = this._$AH, j = A === J && t !== J || A.capture !== t.capture || A.once !== t.once || A.passive !== t.passive, e = A !== J && (t === J || j);
-    j && this.element.removeEventListener(this.name, this, t), e && this.element.addEventListener(this.name, this, A), this._$AH = A;
+  _$AI(A, e = this) {
+    if ((A = pA(this, A, e, 0) ?? L) === dA) return;
+    const t = this._$AH, r = A === L && t !== L || A.capture !== t.capture || A.once !== t.once || A.passive !== t.passive, o = A !== L && (t === L || r);
+    r && this.element.removeEventListener(this.name, this, t), o && this.element.addEventListener(this.name, this, A), this._$AH = A;
   }
   handleEvent(A) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, A) : this._$AH.handleEvent(A);
   }
 }
-class kj {
-  constructor(A, r, t) {
-    this.element = A, this.type = 6, this._$AN = void 0, this._$AM = r, this.options = t;
+class pr {
+  constructor(A, e, t) {
+    this.element = A, this.type = 6, this._$AN = void 0, this._$AM = e, this.options = t;
   }
   get _$AU() {
     return this._$AM._$AU;
   }
   _$AI(A) {
-    dA(this, A);
+    pA(this, A);
   }
 }
-const dj = pt.litHtmlPolyfillSupport;
-dj?.(gA, FA), (pt.litHtmlVersions ??= []).push("3.3.3");
-const hj = (n, A, r) => {
-  const t = r?.renderBefore ?? A;
-  let j = t._$litPart$;
-  if (j === void 0) {
-    const e = r?.renderBefore ?? null;
-    t._$litPart$ = j = new FA(A.insertBefore(GA(), e), e, void 0, r ?? {});
+const hr = fe.litHtmlPolyfillSupport;
+hr?.(qA, $A), (fe.litHtmlVersions ??= []).push("3.3.3");
+const mr = (n, A, e) => {
+  const t = e?.renderBefore ?? A;
+  let r = t._$litPart$;
+  if (r === void 0) {
+    const o = e?.renderBefore ?? null;
+    t._$litPart$ = r = new $A(A.insertBefore(wA(), o), o, void 0, e ?? {});
   }
-  return j._$AI(n), j;
+  return r._$AI(n), r;
 };
-const $t = globalThis;
-let mA = class extends cA {
+const ge = globalThis;
+let vA = class extends uA {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -482,8 +482,8 @@ let mA = class extends cA {
     return this.renderOptions.renderBefore ??= A.firstChild, A;
   }
   update(A) {
-    const r = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(A), this._$Do = hj(r, this.renderRoot, this.renderOptions);
+    const e = this.render();
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(A), this._$Do = mr(e, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -492,42 +492,68 @@ let mA = class extends cA {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return kA;
+    return dA;
   }
 };
-mA._$litElement$ = !0, mA.finalized = !0, $t.litElementHydrateSupport?.({ LitElement: mA });
-const Cj = $t.litElementPolyfillSupport;
-Cj?.({ LitElement: mA });
-($t.litElementVersions ??= []).push("4.2.2");
-const pj = (n) => (...A) => ({ _$litDirective$: n, values: A });
-let fj = class {
+vA._$litElement$ = !0, vA.finalized = !0, ge.litElementHydrateSupport?.({ LitElement: vA });
+const fr = ge.litElementPolyfillSupport;
+fr?.({ LitElement: vA });
+(ge.litElementVersions ??= []).push("4.2.2");
+const kr = (n) => (...A) => ({ _$litDirective$: n, values: A });
+let gr = class {
   constructor(A) {
   }
   get _$AU() {
     return this._$AM._$AU;
   }
-  _$AT(A, r, t) {
-    this._$Ct = A, this._$AM = r, this._$Ci = t;
+  _$AT(A, e, t) {
+    this._$Ct = A, this._$AM = e, this._$Ci = t;
   }
-  _$AS(A, r) {
-    return this.update(A, r);
+  _$AS(A, e) {
+    return this.update(A, e);
   }
-  update(A, r) {
-    return this.render(...r);
+  update(A, e) {
+    return this.render(...e);
   }
 };
-const $j = {}, qj = (n, A = $j) => n._$AH = A;
-const Dt = pj(class extends fj {
+const br = {}, vr = (n, A = br) => n._$AH = A;
+const Ne = kr(class extends gr {
   constructor() {
-    super(...arguments), this.key = J;
+    super(...arguments), this.key = L;
   }
   render(n, A) {
     return this.key = n, A;
   }
-  update(n, [A, r]) {
-    return A !== this.key && (qj(n), this.key = A), r;
+  update(n, [A, e]) {
+    return A !== this.key && (vr(n), this.key = A), e;
   }
-}), K = (n, A) => typeof n == "string" ? n : n?.[A] ?? n?.en ?? "", yA = [
+});
+var De = ["ab-testing", "abacus", "abjad-arabic", "abjad-hebrew", "abugida-devanagari", "abugida-thai", "access-point", "access-point-check", "access-point-minus", "access-point-network", "access-point-network-off", "access-point-off", "access-point-plus", "access-point-remove", "account", "account-alert", "account-alert-outline", "account-arrow-down", "account-arrow-down-outline", "account-arrow-left", "account-arrow-left-outline", "account-arrow-right", "account-arrow-right-outline", "account-arrow-up", "account-arrow-up-outline", "account-badge", "account-badge-outline", "account-box", "account-box-edit-outline", "account-box-minus-outline", "account-box-multiple", "account-box-multiple-outline", "account-box-outline", "account-box-plus-outline", "account-cancel", "account-cancel-outline", "account-card", "account-card-outline", "account-cash", "account-cash-outline", "account-check", "account-check-outline", "account-child", "account-child-circle", "account-child-outline", "account-circle", "account-circle-outline", "account-clock", "account-clock-outline", "account-cog", "account-cog-outline", "account-convert", "account-convert-outline", "account-cowboy-hat", "account-cowboy-hat-outline", "account-credit-card", "account-credit-card-outline", "account-details", "account-details-outline", "account-edit", "account-edit-outline", "account-eye", "account-eye-outline", "account-file", "account-file-outline", "account-file-text", "account-file-text-outline", "account-filter", "account-filter-outline", "account-group", "account-group-outline", "account-hard-hat", "account-hard-hat-outline", "account-heart", "account-heart-outline", "account-injury", "account-injury-outline", "account-key", "account-key-outline", "account-lock", "account-lock-open", "account-lock-open-outline", "account-lock-outline", "account-minus", "account-minus-outline", "account-multiple", "account-multiple-check", "account-multiple-check-outline", "account-multiple-minus", "account-multiple-minus-outline", "account-multiple-outline", "account-multiple-plus", "account-multiple-plus-outline", "account-multiple-remove", "account-multiple-remove-outline", "account-music", "account-music-outline", "account-network", "account-network-off", "account-network-off-outline", "account-network-outline", "account-off", "account-off-outline", "account-outline", "account-plus", "account-plus-outline", "account-question", "account-question-outline", "account-reactivate", "account-reactivate-outline", "account-remove", "account-remove-outline", "account-school", "account-school-outline", "account-search", "account-search-outline", "account-settings", "account-settings-outline", "account-star", "account-star-outline", "account-supervisor", "account-supervisor-circle", "account-supervisor-circle-outline", "account-supervisor-outline", "account-switch", "account-switch-outline", "account-sync", "account-sync-outline", "account-tag", "account-tag-outline", "account-tie", "account-tie-hat", "account-tie-hat-outline", "account-tie-outline", "account-tie-voice", "account-tie-voice-off", "account-tie-voice-off-outline", "account-tie-voice-outline", "account-tie-woman", "account-voice", "account-voice-off", "account-wrench", "account-wrench-outline", "adjust", "advertisements", "advertisements-off", "air-conditioner", "air-filter", "air-horn", "air-humidifier", "air-humidifier-off", "air-purifier", "air-purifier-off", "airbag", "airballoon", "airballoon-outline", "airplane", "airplane-alert", "airplane-check", "airplane-clock", "airplane-cog", "airplane-edit", "airplane-landing", "airplane-marker", "airplane-minus", "airplane-off", "airplane-plus", "airplane-remove", "airplane-search", "airplane-settings", "airplane-takeoff", "airport", "alarm", "alarm-bell", "alarm-check", "alarm-light", "alarm-light-off", "alarm-light-off-outline", "alarm-light-outline", "alarm-multiple", "alarm-note", "alarm-note-off", "alarm-off", "alarm-panel", "alarm-panel-outline", "alarm-plus", "alarm-snooze", "album", "alert", "alert-box", "alert-box-outline", "alert-circle", "alert-circle-check", "alert-circle-check-outline", "alert-circle-outline", "alert-decagram", "alert-decagram-outline", "alert-minus", "alert-minus-outline", "alert-octagon", "alert-octagon-outline", "alert-octagram", "alert-octagram-outline", "alert-outline", "alert-plus", "alert-plus-outline", "alert-remove", "alert-remove-outline", "alert-rhombus", "alert-rhombus-outline", "alien", "alien-outline", "align-horizontal-center", "align-horizontal-distribute", "align-horizontal-left", "align-horizontal-right", "align-vertical-bottom", "align-vertical-center", "align-vertical-distribute", "align-vertical-top", "all-inclusive", "all-inclusive-box", "all-inclusive-box-outline", "allergy", "alpha", "alpha-a", "alpha-a-box", "alpha-a-box-outline", "alpha-a-circle", "alpha-a-circle-outline", "alpha-b", "alpha-b-box", "alpha-b-box-outline", "alpha-b-circle", "alpha-b-circle-outline", "alpha-c", "alpha-c-box", "alpha-c-box-outline", "alpha-c-circle", "alpha-c-circle-outline", "alpha-d", "alpha-d-box", "alpha-d-box-outline", "alpha-d-circle", "alpha-d-circle-outline", "alpha-e", "alpha-e-box", "alpha-e-box-outline", "alpha-e-circle", "alpha-e-circle-outline", "alpha-f", "alpha-f-box", "alpha-f-box-outline", "alpha-f-circle", "alpha-f-circle-outline", "alpha-g", "alpha-g-box", "alpha-g-box-outline", "alpha-g-circle", "alpha-g-circle-outline", "alpha-h", "alpha-h-box", "alpha-h-box-outline", "alpha-h-circle", "alpha-h-circle-outline", "alpha-i", "alpha-i-box", "alpha-i-box-outline", "alpha-i-circle", "alpha-i-circle-outline", "alpha-j", "alpha-j-box", "alpha-j-box-outline", "alpha-j-circle", "alpha-j-circle-outline", "alpha-k", "alpha-k-box", "alpha-k-box-outline", "alpha-k-circle", "alpha-k-circle-outline", "alpha-l", "alpha-l-box", "alpha-l-box-outline", "alpha-l-circle", "alpha-l-circle-outline", "alpha-m", "alpha-m-box", "alpha-m-box-outline", "alpha-m-circle", "alpha-m-circle-outline", "alpha-n", "alpha-n-box", "alpha-n-box-outline", "alpha-n-circle", "alpha-n-circle-outline", "alpha-o", "alpha-o-box", "alpha-o-box-outline", "alpha-o-circle", "alpha-o-circle-outline", "alpha-p", "alpha-p-box", "alpha-p-box-outline", "alpha-p-circle", "alpha-p-circle-outline", "alpha-q", "alpha-q-box", "alpha-q-box-outline", "alpha-q-circle", "alpha-q-circle-outline", "alpha-r", "alpha-r-box", "alpha-r-box-outline", "alpha-r-circle", "alpha-r-circle-outline", "alpha-s", "alpha-s-box", "alpha-s-box-outline", "alpha-s-circle", "alpha-s-circle-outline", "alpha-t", "alpha-t-box", "alpha-t-box-outline", "alpha-t-circle", "alpha-t-circle-outline", "alpha-u", "alpha-u-box", "alpha-u-box-outline", "alpha-u-circle", "alpha-u-circle-outline", "alpha-v", "alpha-v-box", "alpha-v-box-outline", "alpha-v-circle", "alpha-v-circle-outline", "alpha-w", "alpha-w-box", "alpha-w-box-outline", "alpha-w-circle", "alpha-w-circle-outline", "alpha-x", "alpha-x-box", "alpha-x-box-outline", "alpha-x-circle", "alpha-x-circle-outline", "alpha-y", "alpha-y-box", "alpha-y-box-outline", "alpha-y-circle", "alpha-y-circle-outline", "alpha-z", "alpha-z-box", "alpha-z-box-outline", "alpha-z-circle", "alpha-z-circle-outline", "alphabet-aurebesh", "alphabet-cyrillic", "alphabet-greek", "alphabet-latin", "alphabet-piqad", "alphabet-tengwar", "alphabetical", "alphabetical-off", "alphabetical-variant", "alphabetical-variant-off", "altimeter", "ambulance", "ammunition", "ampersand", "amplifier", "amplifier-off", "anchor", "android", "android-studio", "angle-acute", "angle-obtuse", "angle-right", "angular", "angularjs", "animation", "animation-outline", "animation-play", "animation-play-outline", "ansible", "antenna", "anvil", "apache-kafka", "api", "api-off", "apple", "apple-finder", "apple-icloud", "apple-ios", "apple-keyboard-caps", "apple-keyboard-command", "apple-keyboard-control", "apple-keyboard-option", "apple-keyboard-shift", "apple-safari", "application", "application-array", "application-array-outline", "application-braces", "application-braces-outline", "application-brackets", "application-brackets-outline", "application-cog", "application-cog-outline", "application-edit", "application-edit-outline", "application-export", "application-import", "application-outline", "application-parentheses", "application-parentheses-outline", "application-settings", "application-settings-outline", "application-variable", "application-variable-outline", "approximately-equal", "approximately-equal-box", "apps", "apps-box", "arch", "archive", "archive-alert", "archive-alert-outline", "archive-arrow-down", "archive-arrow-down-outline", "archive-arrow-up", "archive-arrow-up-outline", "archive-cancel", "archive-cancel-outline", "archive-check", "archive-check-outline", "archive-clock", "archive-clock-outline", "archive-cog", "archive-cog-outline", "archive-edit", "archive-edit-outline", "archive-eye", "archive-eye-outline", "archive-lock", "archive-lock-open", "archive-lock-open-outline", "archive-lock-outline", "archive-marker", "archive-marker-outline", "archive-minus", "archive-minus-outline", "archive-music", "archive-music-outline", "archive-off", "archive-off-outline", "archive-outline", "archive-plus", "archive-plus-outline", "archive-refresh", "archive-refresh-outline", "archive-remove", "archive-remove-outline", "archive-search", "archive-search-outline", "archive-settings", "archive-settings-outline", "archive-star", "archive-star-outline", "archive-sync", "archive-sync-outline", "arm-flex", "arm-flex-outline", "arrange-bring-forward", "arrange-bring-to-front", "arrange-send-backward", "arrange-send-to-back", "arrow-all", "arrow-bottom-left", "arrow-bottom-left-bold-box", "arrow-bottom-left-bold-box-outline", "arrow-bottom-left-bold-outline", "arrow-bottom-left-thick", "arrow-bottom-left-thin", "arrow-bottom-left-thin-circle-outline", "arrow-bottom-right", "arrow-bottom-right-bold-box", "arrow-bottom-right-bold-box-outline", "arrow-bottom-right-bold-outline", "arrow-bottom-right-thick", "arrow-bottom-right-thin", "arrow-bottom-right-thin-circle-outline", "arrow-collapse", "arrow-collapse-all", "arrow-collapse-down", "arrow-collapse-horizontal", "arrow-collapse-left", "arrow-collapse-right", "arrow-collapse-up", "arrow-collapse-vertical", "arrow-decision", "arrow-decision-auto", "arrow-decision-auto-outline", "arrow-decision-outline", "arrow-down", "arrow-down-bold", "arrow-down-bold-box", "arrow-down-bold-box-outline", "arrow-down-bold-circle", "arrow-down-bold-circle-outline", "arrow-down-bold-hexagon-outline", "arrow-down-bold-outline", "arrow-down-box", "arrow-down-circle", "arrow-down-circle-outline", "arrow-down-drop-circle", "arrow-down-drop-circle-outline", "arrow-down-left", "arrow-down-left-bold", "arrow-down-right", "arrow-down-right-bold", "arrow-down-thick", "arrow-down-thin", "arrow-down-thin-circle-outline", "arrow-expand", "arrow-expand-all", "arrow-expand-down", "arrow-expand-horizontal", "arrow-expand-left", "arrow-expand-right", "arrow-expand-up", "arrow-expand-vertical", "arrow-horizontal-lock", "arrow-left", "arrow-left-bold", "arrow-left-bold-box", "arrow-left-bold-box-outline", "arrow-left-bold-circle", "arrow-left-bold-circle-outline", "arrow-left-bold-hexagon-outline", "arrow-left-bold-outline", "arrow-left-bottom", "arrow-left-bottom-bold", "arrow-left-box", "arrow-left-circle", "arrow-left-circle-outline", "arrow-left-drop-circle", "arrow-left-drop-circle-outline", "arrow-left-right", "arrow-left-right-bold", "arrow-left-right-bold-outline", "arrow-left-thick", "arrow-left-thin", "arrow-left-thin-circle-outline", "arrow-left-top", "arrow-left-top-bold", "arrow-oscillating", "arrow-oscillating-off", "arrow-projectile", "arrow-projectile-multiple", "arrow-right", "arrow-right-bold", "arrow-right-bold-box", "arrow-right-bold-box-outline", "arrow-right-bold-circle", "arrow-right-bold-circle-outline", "arrow-right-bold-hexagon-outline", "arrow-right-bold-outline", "arrow-right-bottom", "arrow-right-bottom-bold", "arrow-right-box", "arrow-right-circle", "arrow-right-circle-outline", "arrow-right-drop-circle", "arrow-right-drop-circle-outline", "arrow-right-thick", "arrow-right-thin", "arrow-right-thin-circle-outline", "arrow-right-top", "arrow-right-top-bold", "arrow-split-horizontal", "arrow-split-vertical", "arrow-top-left", "arrow-top-left-bold-box", "arrow-top-left-bold-box-outline", "arrow-top-left-bold-outline", "arrow-top-left-bottom-right", "arrow-top-left-bottom-right-bold", "arrow-top-left-thick", "arrow-top-left-thin", "arrow-top-left-thin-circle-outline", "arrow-top-right", "arrow-top-right-bold-box", "arrow-top-right-bold-box-outline", "arrow-top-right-bold-outline", "arrow-top-right-bottom-left", "arrow-top-right-bottom-left-bold", "arrow-top-right-thick", "arrow-top-right-thin", "arrow-top-right-thin-circle-outline", "arrow-u-down-left", "arrow-u-down-left-bold", "arrow-u-down-right", "arrow-u-down-right-bold", "arrow-u-left-bottom", "arrow-u-left-bottom-bold", "arrow-u-left-top", "arrow-u-left-top-bold", "arrow-u-right-bottom", "arrow-u-right-bottom-bold", "arrow-u-right-top", "arrow-u-right-top-bold", "arrow-u-up-left", "arrow-u-up-left-bold", "arrow-u-up-right", "arrow-u-up-right-bold", "arrow-up", "arrow-up-bold", "arrow-up-bold-box", "arrow-up-bold-box-outline", "arrow-up-bold-circle", "arrow-up-bold-circle-outline", "arrow-up-bold-hexagon-outline", "arrow-up-bold-outline", "arrow-up-box", "arrow-up-circle", "arrow-up-circle-outline", "arrow-up-down", "arrow-up-down-bold", "arrow-up-down-bold-outline", "arrow-up-drop-circle", "arrow-up-drop-circle-outline", "arrow-up-left", "arrow-up-left-bold", "arrow-up-right", "arrow-up-right-bold", "arrow-up-thick", "arrow-up-thin", "arrow-up-thin-circle-outline", "arrow-vertical-lock", "artboard", "artstation", "aspect-ratio", "assistant", "asterisk", "asterisk-circle-outline", "at", "atlassian", "atm", "atom", "atom-variant", "attachment", "attachment-check", "attachment-lock", "attachment-minus", "attachment-off", "attachment-plus", "attachment-remove", "atv", "audio-input-rca", "audio-input-stereo-minijack", "audio-input-xlr", "audio-video", "audio-video-off", "augmented-reality", "aurora", "auto-download", "auto-fix", "auto-mode", "auto-upload", "autorenew", "autorenew-off", "av-timer", "awning", "awning-outline", "aws", "axe", "axe-battle", "axis", "axis-arrow", "axis-arrow-info", "axis-arrow-lock", "axis-lock", "axis-x-arrow", "axis-x-arrow-lock", "axis-x-rotate-clockwise", "axis-x-rotate-counterclockwise", "axis-x-y-arrow-lock", "axis-y-arrow", "axis-y-arrow-lock", "axis-y-rotate-clockwise", "axis-y-rotate-counterclockwise", "axis-z-arrow", "axis-z-arrow-lock", "axis-z-rotate-clockwise", "axis-z-rotate-counterclockwise", "babel", "baby", "baby-bottle", "baby-bottle-outline", "baby-buggy", "baby-buggy-off", "baby-carriage", "baby-carriage-off", "baby-face", "baby-face-outline", "backburger", "backspace", "backspace-outline", "backspace-reverse", "backspace-reverse-outline", "backup-restore", "bacteria", "bacteria-outline", "badge-account", "badge-account-alert", "badge-account-alert-outline", "badge-account-horizontal", "badge-account-horizontal-outline", "badge-account-outline", "badminton", "bag-carry-on", "bag-carry-on-check", "bag-carry-on-off", "bag-checked", "bag-personal", "bag-personal-off", "bag-personal-off-outline", "bag-personal-outline", "bag-personal-plus", "bag-personal-plus-outline", "bag-personal-tag", "bag-personal-tag-outline", "bag-suitcase", "bag-suitcase-off", "bag-suitcase-off-outline", "bag-suitcase-outline", "baguette", "balcony", "balloon", "ballot", "ballot-outline", "ballot-recount", "ballot-recount-outline", "bandage", "bank", "bank-check", "bank-circle", "bank-circle-outline", "bank-minus", "bank-off", "bank-off-outline", "bank-outline", "bank-plus", "bank-remove", "bank-transfer", "bank-transfer-in", "bank-transfer-out", "barcode", "barcode-off", "barcode-scan", "barley", "barley-off", "barn", "barrel", "barrel-outline", "baseball", "baseball-bat", "baseball-diamond", "baseball-diamond-outline", "baseball-outline", "bash", "basket", "basket-check", "basket-check-outline", "basket-fill", "basket-minus", "basket-minus-outline", "basket-off", "basket-off-outline", "basket-outline", "basket-plus", "basket-plus-outline", "basket-remove", "basket-remove-outline", "basket-unfill", "basketball", "basketball-hoop", "basketball-hoop-outline", "bat", "bathtub", "bathtub-outline", "battery", "battery-10", "battery-10-bluetooth", "battery-20", "battery-20-bluetooth", "battery-30", "battery-30-bluetooth", "battery-40", "battery-40-bluetooth", "battery-50", "battery-50-bluetooth", "battery-60", "battery-60-bluetooth", "battery-70", "battery-70-bluetooth", "battery-80", "battery-80-bluetooth", "battery-90", "battery-90-bluetooth", "battery-alert", "battery-alert-bluetooth", "battery-alert-variant", "battery-alert-variant-outline", "battery-arrow-down", "battery-arrow-down-outline", "battery-arrow-up", "battery-arrow-up-outline", "battery-bluetooth", "battery-bluetooth-variant", "battery-charging", "battery-charging-10", "battery-charging-100", "battery-charging-20", "battery-charging-30", "battery-charging-40", "battery-charging-50", "battery-charging-60", "battery-charging-70", "battery-charging-80", "battery-charging-90", "battery-charging-high", "battery-charging-low", "battery-charging-medium", "battery-charging-outline", "battery-charging-wireless", "battery-charging-wireless-10", "battery-charging-wireless-20", "battery-charging-wireless-30", "battery-charging-wireless-40", "battery-charging-wireless-50", "battery-charging-wireless-60", "battery-charging-wireless-70", "battery-charging-wireless-80", "battery-charging-wireless-90", "battery-charging-wireless-alert", "battery-charging-wireless-outline", "battery-check", "battery-check-outline", "battery-clock", "battery-clock-outline", "battery-heart", "battery-heart-outline", "battery-heart-variant", "battery-high", "battery-lock", "battery-lock-open", "battery-low", "battery-medium", "battery-minus", "battery-minus-outline", "battery-minus-variant", "battery-negative", "battery-off", "battery-off-outline", "battery-outline", "battery-plus", "battery-plus-outline", "battery-plus-variant", "battery-positive", "battery-remove", "battery-remove-outline", "battery-sync", "battery-sync-outline", "battery-unknown", "battery-unknown-bluetooth", "beach", "beaker", "beaker-alert", "beaker-alert-outline", "beaker-check", "beaker-check-outline", "beaker-minus", "beaker-minus-outline", "beaker-outline", "beaker-plus", "beaker-plus-outline", "beaker-question", "beaker-question-outline", "beaker-remove", "beaker-remove-outline", "bed", "bed-clock", "bed-double", "bed-double-outline", "bed-empty", "bed-king", "bed-king-outline", "bed-outline", "bed-queen", "bed-queen-outline", "bed-single", "bed-single-outline", "bee", "bee-flower", "beehive-off-outline", "beehive-outline", "beekeeper", "beer", "beer-outline", "bell", "bell-alert", "bell-alert-outline", "bell-badge", "bell-badge-outline", "bell-cancel", "bell-cancel-outline", "bell-check", "bell-check-outline", "bell-circle", "bell-circle-outline", "bell-cog", "bell-cog-outline", "bell-minus", "bell-minus-outline", "bell-off", "bell-off-outline", "bell-outline", "bell-plus", "bell-plus-outline", "bell-remove", "bell-remove-outline", "bell-ring", "bell-ring-outline", "bell-sleep", "bell-sleep-outline", "bench", "bench-back", "beta", "betamax", "biathlon", "bicycle", "bicycle-basket", "bicycle-cargo", "bicycle-electric", "bicycle-penny-farthing", "bike", "bike-fast", "bike-pedal", "bike-pedal-clipless", "bike-pedal-mountain", "billboard", "billiards", "billiards-rack", "binoculars", "bio", "biohazard", "bird", "bitbucket", "bitcoin", "black-mesa", "blender", "blender-outline", "blender-software", "blinds", "blinds-horizontal", "blinds-horizontal-closed", "blinds-open", "blinds-vertical", "blinds-vertical-closed", "block-helper", "blood-bag", "bluetooth", "bluetooth-audio", "bluetooth-connect", "bluetooth-off", "bluetooth-settings", "bluetooth-transfer", "blur", "blur-linear", "blur-off", "blur-radial", "bolt", "bomb", "bomb-off", "bone", "bone-off", "book", "book-account", "book-account-outline", "book-alert", "book-alert-outline", "book-alphabet", "book-arrow-down", "book-arrow-down-outline", "book-arrow-left", "book-arrow-left-outline", "book-arrow-right", "book-arrow-right-outline", "book-arrow-up", "book-arrow-up-outline", "book-cancel", "book-cancel-outline", "book-check", "book-check-outline", "book-clock", "book-clock-outline", "book-cog", "book-cog-outline", "book-cross", "book-edit", "book-edit-outline", "book-education", "book-education-outline", "book-heart", "book-heart-outline", "book-information-variant", "book-lock", "book-lock-open", "book-lock-open-outline", "book-lock-outline", "book-marker", "book-marker-outline", "book-minus", "book-minus-multiple", "book-minus-multiple-outline", "book-minus-outline", "book-multiple", "book-multiple-outline", "book-music", "book-music-outline", "book-off", "book-off-outline", "book-open", "book-open-blank-variant", "book-open-blank-variant-outline", "book-open-outline", "book-open-page-variant", "book-open-page-variant-outline", "book-open-variant", "book-open-variant-outline", "book-outline", "book-play", "book-play-outline", "book-plus", "book-plus-multiple", "book-plus-multiple-outline", "book-plus-outline", "book-refresh", "book-refresh-outline", "book-remove", "book-remove-multiple", "book-remove-multiple-outline", "book-remove-outline", "book-search", "book-search-outline", "book-settings", "book-settings-outline", "book-sync", "book-sync-outline", "book-variant", "bookmark", "bookmark-box", "bookmark-box-multiple", "bookmark-box-multiple-outline", "bookmark-box-outline", "bookmark-check", "bookmark-check-outline", "bookmark-minus", "bookmark-minus-outline", "bookmark-multiple", "bookmark-multiple-outline", "bookmark-music", "bookmark-music-outline", "bookmark-off", "bookmark-off-outline", "bookmark-outline", "bookmark-plus", "bookmark-plus-outline", "bookmark-remove", "bookmark-remove-outline", "bookshelf", "boom-gate", "boom-gate-alert", "boom-gate-alert-outline", "boom-gate-arrow-down", "boom-gate-arrow-down-outline", "boom-gate-arrow-up", "boom-gate-arrow-up-outline", "boom-gate-outline", "boom-gate-up", "boom-gate-up-outline", "boombox", "boomerang", "bootstrap", "border-all", "border-all-variant", "border-bottom", "border-bottom-variant", "border-color", "border-horizontal", "border-inside", "border-left", "border-left-variant", "border-none", "border-none-variant", "border-outside", "border-radius", "border-right", "border-right-variant", "border-style", "border-top", "border-top-variant", "border-vertical", "bottle-soda", "bottle-soda-classic", "bottle-soda-classic-outline", "bottle-soda-outline", "bottle-tonic", "bottle-tonic-outline", "bottle-tonic-plus", "bottle-tonic-plus-outline", "bottle-tonic-skull", "bottle-tonic-skull-outline", "bottle-wine", "bottle-wine-outline", "bow-arrow", "bow-tie", "bowl", "bowl-mix", "bowl-mix-outline", "bowl-outline", "bowling", "box", "box-cutter", "box-cutter-off", "box-shadow", "boxing-glove", "braille", "brain", "bread-slice", "bread-slice-outline", "bridge", "briefcase", "briefcase-account", "briefcase-account-outline", "briefcase-arrow-left-right", "briefcase-arrow-left-right-outline", "briefcase-arrow-up-down", "briefcase-arrow-up-down-outline", "briefcase-check", "briefcase-check-outline", "briefcase-clock", "briefcase-clock-outline", "briefcase-download", "briefcase-download-outline", "briefcase-edit", "briefcase-edit-outline", "briefcase-eye", "briefcase-eye-outline", "briefcase-minus", "briefcase-minus-outline", "briefcase-off", "briefcase-off-outline", "briefcase-outline", "briefcase-plus", "briefcase-plus-outline", "briefcase-remove", "briefcase-remove-outline", "briefcase-search", "briefcase-search-outline", "briefcase-upload", "briefcase-upload-outline", "briefcase-variant", "briefcase-variant-off", "briefcase-variant-off-outline", "briefcase-variant-outline", "brightness-1", "brightness-2", "brightness-3", "brightness-4", "brightness-5", "brightness-6", "brightness-7", "brightness-auto", "brightness-percent", "broadcast", "broadcast-off", "broom", "brush", "brush-off", "brush-outline", "brush-variant", "bucket", "bucket-outline", "buffet", "bug", "bug-check", "bug-check-outline", "bug-outline", "bug-pause", "bug-pause-outline", "bug-play", "bug-play-outline", "bug-stop", "bug-stop-outline", "bugle", "bulkhead-light", "bulldozer", "bullet", "bulletin-board", "bullhorn", "bullhorn-outline", "bullhorn-variant", "bullhorn-variant-outline", "bullseye", "bullseye-arrow", "bulma", "bunk-bed", "bunk-bed-outline", "bus", "bus-alert", "bus-articulated-end", "bus-articulated-front", "bus-clock", "bus-double-decker", "bus-electric", "bus-marker", "bus-multiple", "bus-school", "bus-side", "bus-sign", "bus-stop", "bus-stop-covered", "bus-stop-uncovered", "bus-wrench", "butterfly", "butterfly-outline", "button-cursor", "button-pointer", "cabin-a-frame", "cable-data", "cached", "cactus", "cake", "cake-layered", "cake-variant", "cake-variant-outline", "calculator", "calculator-variant", "calculator-variant-outline", "calendar", "calendar-account", "calendar-account-outline", "calendar-alert", "calendar-alert-outline", "calendar-arrow-left", "calendar-arrow-right", "calendar-badge", "calendar-badge-outline", "calendar-blank", "calendar-blank-multiple", "calendar-blank-outline", "calendar-check", "calendar-check-outline", "calendar-clock", "calendar-clock-outline", "calendar-collapse-horizontal", "calendar-collapse-horizontal-outline", "calendar-cursor", "calendar-cursor-outline", "calendar-edit", "calendar-edit-outline", "calendar-end", "calendar-end-outline", "calendar-expand-horizontal", "calendar-expand-horizontal-outline", "calendar-export", "calendar-export-outline", "calendar-filter", "calendar-filter-outline", "calendar-heart", "calendar-heart-outline", "calendar-import", "calendar-import-outline", "calendar-lock", "calendar-lock-open", "calendar-lock-open-outline", "calendar-lock-outline", "calendar-minus", "calendar-minus-outline", "calendar-month", "calendar-month-outline", "calendar-multiple", "calendar-multiple-check", "calendar-multiselect", "calendar-multiselect-outline", "calendar-outline", "calendar-plus", "calendar-plus-outline", "calendar-question", "calendar-question-outline", "calendar-range", "calendar-range-outline", "calendar-refresh", "calendar-refresh-outline", "calendar-remove", "calendar-remove-outline", "calendar-search", "calendar-search-outline", "calendar-star", "calendar-star-four-points", "calendar-star-outline", "calendar-start", "calendar-start-outline", "calendar-sync", "calendar-sync-outline", "calendar-text", "calendar-text-outline", "calendar-today", "calendar-today-outline", "calendar-week", "calendar-week-begin", "calendar-week-begin-outline", "calendar-week-outline", "calendar-weekend", "calendar-weekend-outline", "call-made", "call-merge", "call-missed", "call-received", "call-split", "camcorder", "camcorder-off", "camera", "camera-account", "camera-burst", "camera-control", "camera-document", "camera-document-off", "camera-enhance", "camera-enhance-outline", "camera-flip", "camera-flip-outline", "camera-front", "camera-front-variant", "camera-gopro", "camera-image", "camera-iris", "camera-lock", "camera-lock-open", "camera-lock-open-outline", "camera-lock-outline", "camera-marker", "camera-marker-outline", "camera-metering-center", "camera-metering-matrix", "camera-metering-partial", "camera-metering-spot", "camera-off", "camera-off-outline", "camera-outline", "camera-party-mode", "camera-plus", "camera-plus-outline", "camera-rear", "camera-rear-variant", "camera-retake", "camera-retake-outline", "camera-switch", "camera-switch-outline", "camera-timer", "camera-wireless", "camera-wireless-outline", "campfire", "cancel", "candelabra", "candelabra-fire", "candle", "candy", "candy-off", "candy-off-outline", "candy-outline", "candycane", "cannabis", "cannabis-off", "caps-lock", "car", "car-2-plus", "car-3-plus", "car-arrow-left", "car-arrow-right", "car-back", "car-battery", "car-brake-abs", "car-brake-alert", "car-brake-fluid-level", "car-brake-hold", "car-brake-low-pressure", "car-brake-parking", "car-brake-retarder", "car-brake-temperature", "car-brake-worn-linings", "car-child-seat", "car-clock", "car-clutch", "car-cog", "car-connected", "car-convertible", "car-coolant-level", "car-cruise-control", "car-defrost-front", "car-defrost-rear", "car-door", "car-door-lock", "car-door-lock-open", "car-electric", "car-electric-outline", "car-emergency", "car-esp", "car-estate", "car-hatchback", "car-info", "car-key", "car-lifted-pickup", "car-light-alert", "car-light-dimmed", "car-light-fog", "car-light-high", "car-limousine", "car-multiple", "car-off", "car-outline", "car-parking-lights", "car-pickup", "car-search", "car-search-outline", "car-seat", "car-seat-cooler", "car-seat-heater", "car-select", "car-settings", "car-shift-pattern", "car-side", "car-speed-limiter", "car-sports", "car-tire-alert", "car-traction-control", "car-turbocharger", "car-wash", "car-windshield", "car-windshield-outline", "car-wireless", "car-wrench", "carabiner", "caravan", "card", "card-account-details", "card-account-details-outline", "card-account-details-star", "card-account-details-star-outline", "card-account-mail", "card-account-mail-outline", "card-account-phone", "card-account-phone-outline", "card-bulleted", "card-bulleted-off", "card-bulleted-off-outline", "card-bulleted-outline", "card-bulleted-settings", "card-bulleted-settings-outline", "card-minus", "card-minus-outline", "card-multiple", "card-multiple-outline", "card-off", "card-off-outline", "card-outline", "card-plus", "card-plus-outline", "card-remove", "card-remove-outline", "card-search", "card-search-outline", "card-text", "card-text-outline", "cards", "cards-club", "cards-club-outline", "cards-diamond", "cards-diamond-outline", "cards-heart", "cards-heart-outline", "cards-outline", "cards-playing", "cards-playing-club", "cards-playing-club-multiple", "cards-playing-club-multiple-outline", "cards-playing-club-outline", "cards-playing-diamond", "cards-playing-diamond-multiple", "cards-playing-diamond-multiple-outline", "cards-playing-diamond-outline", "cards-playing-heart", "cards-playing-heart-multiple", "cards-playing-heart-multiple-outline", "cards-playing-heart-outline", "cards-playing-outline", "cards-playing-spade", "cards-playing-spade-multiple", "cards-playing-spade-multiple-outline", "cards-playing-spade-outline", "cards-spade", "cards-spade-outline", "cards-variant", "carrot", "cart", "cart-arrow-down", "cart-arrow-right", "cart-arrow-up", "cart-check", "cart-heart", "cart-minus", "cart-off", "cart-outline", "cart-percent", "cart-plus", "cart-remove", "cart-variant", "case-sensitive-alt", "cash", "cash-100", "cash-check", "cash-clock", "cash-edit", "cash-fast", "cash-lock", "cash-lock-open", "cash-marker", "cash-minus", "cash-multiple", "cash-off", "cash-plus", "cash-refund", "cash-register", "cash-remove", "cash-sync", "cassette", "cast", "cast-audio", "cast-audio-variant", "cast-connected", "cast-education", "cast-off", "cast-variant", "castle", "cat", "cctv", "cctv-off", "ceiling-fan", "ceiling-fan-light", "ceiling-light", "ceiling-light-multiple", "ceiling-light-multiple-outline", "ceiling-light-outline", "cellphone", "cellphone-arrow-down", "cellphone-arrow-down-variant", "cellphone-basic", "cellphone-charging", "cellphone-check", "cellphone-cog", "cellphone-dock", "cellphone-information", "cellphone-key", "cellphone-link", "cellphone-link-off", "cellphone-lock", "cellphone-marker", "cellphone-message", "cellphone-message-off", "cellphone-nfc", "cellphone-nfc-off", "cellphone-off", "cellphone-play", "cellphone-remove", "cellphone-screenshot", "cellphone-settings", "cellphone-sound", "cellphone-text", "cellphone-wireless", "centos", "certificate", "certificate-outline", "chair-rolling", "chair-school", "chandelier", "charity", "charity-search", "chart-arc", "chart-areaspline", "chart-areaspline-variant", "chart-bar", "chart-bar-stacked", "chart-bell-curve", "chart-bell-curve-cumulative", "chart-box", "chart-box-multiple", "chart-box-multiple-outline", "chart-box-outline", "chart-box-plus-outline", "chart-bubble", "chart-donut", "chart-donut-variant", "chart-gantt", "chart-histogram", "chart-line", "chart-line-stacked", "chart-line-variant", "chart-multiline", "chart-multiple", "chart-pie", "chart-pie-outline", "chart-ppf", "chart-sankey", "chart-sankey-variant", "chart-scatter-plot", "chart-scatter-plot-hexbin", "chart-timeline", "chart-timeline-variant", "chart-timeline-variant-shimmer", "chart-tree", "chart-waterfall", "chat", "chat-alert", "chat-alert-outline", "chat-minus", "chat-minus-outline", "chat-outline", "chat-plus", "chat-plus-outline", "chat-processing", "chat-processing-outline", "chat-question", "chat-question-outline", "chat-remove", "chat-remove-outline", "chat-sleep", "chat-sleep-outline", "check", "check-all", "check-bold", "check-circle", "check-circle-outline", "check-decagram", "check-decagram-outline", "check-network", "check-network-outline", "check-outline", "check-underline", "check-underline-circle", "check-underline-circle-outline", "checkbook", "checkbook-arrow-left", "checkbook-arrow-right", "checkbox-blank", "checkbox-blank-badge", "checkbox-blank-badge-outline", "checkbox-blank-circle", "checkbox-blank-circle-outline", "checkbox-blank-off", "checkbox-blank-off-outline", "checkbox-blank-outline", "checkbox-intermediate", "checkbox-intermediate-variant", "checkbox-marked", "checkbox-marked-circle", "checkbox-marked-circle-auto-outline", "checkbox-marked-circle-minus-outline", "checkbox-marked-circle-outline", "checkbox-marked-circle-plus-outline", "checkbox-marked-outline", "checkbox-multiple-blank", "checkbox-multiple-blank-circle", "checkbox-multiple-blank-circle-outline", "checkbox-multiple-blank-outline", "checkbox-multiple-marked", "checkbox-multiple-marked-circle", "checkbox-multiple-marked-circle-outline", "checkbox-multiple-marked-outline", "checkbox-multiple-outline", "checkbox-outline", "checkerboard", "checkerboard-minus", "checkerboard-plus", "checkerboard-remove", "cheese", "cheese-off", "chef-hat", "chemical-weapon", "chess-bishop", "chess-king", "chess-knight", "chess-pawn", "chess-queen", "chess-rook", "chevron-double-down", "chevron-double-left", "chevron-double-right", "chevron-double-up", "chevron-down", "chevron-down-box", "chevron-down-box-outline", "chevron-down-circle", "chevron-down-circle-outline", "chevron-left", "chevron-left-box", "chevron-left-box-outline", "chevron-left-circle", "chevron-left-circle-outline", "chevron-right", "chevron-right-box", "chevron-right-box-outline", "chevron-right-circle", "chevron-right-circle-outline", "chevron-triple-down", "chevron-triple-left", "chevron-triple-right", "chevron-triple-up", "chevron-up", "chevron-up-box", "chevron-up-box-outline", "chevron-up-circle", "chevron-up-circle-outline", "chili-alert", "chili-alert-outline", "chili-hot", "chili-hot-outline", "chili-medium", "chili-medium-outline", "chili-mild", "chili-mild-outline", "chili-off", "chili-off-outline", "chip", "church", "church-outline", "cigar", "cigar-off", "circle", "circle-box", "circle-box-outline", "circle-double", "circle-edit-outline", "circle-expand", "circle-half", "circle-half-full", "circle-medium", "circle-multiple", "circle-multiple-outline", "circle-off-outline", "circle-opacity", "circle-outline", "circle-slice-1", "circle-slice-2", "circle-slice-3", "circle-slice-4", "circle-slice-5", "circle-slice-6", "circle-slice-7", "circle-slice-8", "circle-small", "circular-saw", "city", "city-switch", "city-variant", "city-variant-outline", "clipboard", "clipboard-account", "clipboard-account-outline", "clipboard-alert", "clipboard-alert-outline", "clipboard-arrow-down", "clipboard-arrow-down-outline", "clipboard-arrow-left", "clipboard-arrow-left-outline", "clipboard-arrow-right", "clipboard-arrow-right-outline", "clipboard-arrow-up", "clipboard-arrow-up-outline", "clipboard-check", "clipboard-check-multiple", "clipboard-check-multiple-outline", "clipboard-check-outline", "clipboard-clock", "clipboard-clock-outline", "clipboard-edit", "clipboard-edit-outline", "clipboard-file", "clipboard-file-outline", "clipboard-flow", "clipboard-flow-outline", "clipboard-list", "clipboard-list-outline", "clipboard-minus", "clipboard-minus-outline", "clipboard-multiple", "clipboard-multiple-outline", "clipboard-off", "clipboard-off-outline", "clipboard-outline", "clipboard-play", "clipboard-play-multiple", "clipboard-play-multiple-outline", "clipboard-play-outline", "clipboard-plus", "clipboard-plus-outline", "clipboard-pulse", "clipboard-pulse-outline", "clipboard-remove", "clipboard-remove-outline", "clipboard-search", "clipboard-search-outline", "clipboard-text", "clipboard-text-clock", "clipboard-text-clock-outline", "clipboard-text-multiple", "clipboard-text-multiple-outline", "clipboard-text-off", "clipboard-text-off-outline", "clipboard-text-outline", "clipboard-text-play", "clipboard-text-play-outline", "clipboard-text-search", "clipboard-text-search-outline", "clippy", "clock", "clock-alert", "clock-alert-outline", "clock-check", "clock-check-outline", "clock-digital", "clock-edit", "clock-edit-outline", "clock-end", "clock-fast", "clock-in", "clock-minus", "clock-minus-outline", "clock-out", "clock-outline", "clock-plus", "clock-plus-outline", "clock-remove", "clock-remove-outline", "clock-star-four-points", "clock-star-four-points-outline", "clock-start", "clock-time-eight", "clock-time-eight-outline", "clock-time-eleven", "clock-time-eleven-outline", "clock-time-five", "clock-time-five-outline", "clock-time-four", "clock-time-four-outline", "clock-time-nine", "clock-time-nine-outline", "clock-time-one", "clock-time-one-outline", "clock-time-seven", "clock-time-seven-outline", "clock-time-six", "clock-time-six-outline", "clock-time-ten", "clock-time-ten-outline", "clock-time-three", "clock-time-three-outline", "clock-time-twelve", "clock-time-twelve-outline", "clock-time-two", "clock-time-two-outline", "close", "close-box", "close-box-multiple", "close-box-multiple-outline", "close-box-outline", "close-circle", "close-circle-multiple", "close-circle-multiple-outline", "close-circle-outline", "close-network", "close-network-outline", "close-octagon", "close-octagon-outline", "close-outline", "close-thick", "closed-caption", "closed-caption-outline", "cloud", "cloud-alert", "cloud-alert-outline", "cloud-arrow-down", "cloud-arrow-down-outline", "cloud-arrow-left", "cloud-arrow-left-outline", "cloud-arrow-right", "cloud-arrow-right-outline", "cloud-arrow-up", "cloud-arrow-up-outline", "cloud-braces", "cloud-cancel", "cloud-cancel-outline", "cloud-check", "cloud-check-outline", "cloud-check-variant", "cloud-check-variant-outline", "cloud-circle", "cloud-circle-outline", "cloud-clock", "cloud-clock-outline", "cloud-cog", "cloud-cog-outline", "cloud-download", "cloud-download-outline", "cloud-key", "cloud-key-outline", "cloud-lock", "cloud-lock-open", "cloud-lock-open-outline", "cloud-lock-outline", "cloud-minus", "cloud-minus-outline", "cloud-off", "cloud-off-outline", "cloud-outline", "cloud-percent", "cloud-percent-outline", "cloud-plus", "cloud-plus-outline", "cloud-print", "cloud-print-outline", "cloud-question", "cloud-question-outline", "cloud-refresh", "cloud-refresh-outline", "cloud-refresh-variant", "cloud-refresh-variant-outline", "cloud-remove", "cloud-remove-outline", "cloud-search", "cloud-search-outline", "cloud-sync", "cloud-sync-outline", "cloud-tags", "cloud-upload", "cloud-upload-outline", "clouds", "clover", "clover-outline", "coach-lamp", "coach-lamp-variant", "coat-rack", "code-array", "code-block-braces", "code-block-brackets", "code-block-parentheses", "code-block-tags", "code-braces", "code-braces-box", "code-brackets", "code-equal", "code-greater-than", "code-greater-than-or-equal", "code-json", "code-less-than", "code-less-than-or-equal", "code-not-equal", "code-not-equal-variant", "code-parentheses", "code-parentheses-box", "code-string", "code-tags", "code-tags-check", "codepen", "coffee", "coffee-maker", "coffee-maker-check", "coffee-maker-check-outline", "coffee-maker-outline", "coffee-off", "coffee-off-outline", "coffee-outline", "coffee-to-go", "coffee-to-go-outline", "coffin", "cog", "cog-box", "cog-clockwise", "cog-counterclockwise", "cog-off", "cog-off-outline", "cog-outline", "cog-pause", "cog-pause-outline", "cog-play", "cog-play-outline", "cog-refresh", "cog-refresh-outline", "cog-stop", "cog-stop-outline", "cog-sync", "cog-sync-outline", "cog-transfer", "cog-transfer-outline", "cogs", "collage", "collapse-all", "collapse-all-outline", "color-helper", "comma", "comma-box", "comma-box-outline", "comma-circle", "comma-circle-outline", "comment", "comment-account", "comment-account-outline", "comment-alert", "comment-alert-outline", "comment-arrow-left", "comment-arrow-left-outline", "comment-arrow-right", "comment-arrow-right-outline", "comment-bookmark", "comment-bookmark-outline", "comment-check", "comment-check-outline", "comment-edit", "comment-edit-outline", "comment-eye", "comment-eye-outline", "comment-flash", "comment-flash-outline", "comment-minus", "comment-minus-outline", "comment-multiple", "comment-multiple-outline", "comment-off", "comment-off-outline", "comment-outline", "comment-plus", "comment-plus-outline", "comment-processing", "comment-processing-outline", "comment-question", "comment-question-outline", "comment-quote", "comment-quote-outline", "comment-remove", "comment-remove-outline", "comment-search", "comment-search-outline", "comment-text", "comment-text-multiple", "comment-text-multiple-outline", "comment-text-outline", "compare", "compare-horizontal", "compare-remove", "compare-vertical", "compass", "compass-off", "compass-off-outline", "compass-outline", "compass-rose", "compost", "cone", "cone-off", "connection", "console", "console-line", "console-network", "console-network-outline", "consolidate", "contactless-payment", "contactless-payment-circle", "contactless-payment-circle-outline", "contacts", "contacts-outline", "contain", "contain-end", "contain-start", "content-copy", "content-cut", "content-duplicate", "content-paste", "content-save", "content-save-alert", "content-save-alert-outline", "content-save-all", "content-save-all-outline", "content-save-check", "content-save-check-outline", "content-save-cog", "content-save-cog-outline", "content-save-edit", "content-save-edit-outline", "content-save-minus", "content-save-minus-outline", "content-save-move", "content-save-move-outline", "content-save-off", "content-save-off-outline", "content-save-outline", "content-save-plus", "content-save-plus-outline", "content-save-settings", "content-save-settings-outline", "contrast", "contrast-box", "contrast-circle", "controller", "controller-classic", "controller-classic-outline", "controller-off", "cookie", "cookie-alert", "cookie-alert-outline", "cookie-check", "cookie-check-outline", "cookie-clock", "cookie-clock-outline", "cookie-cog", "cookie-cog-outline", "cookie-edit", "cookie-edit-outline", "cookie-lock", "cookie-lock-outline", "cookie-minus", "cookie-minus-outline", "cookie-off", "cookie-off-outline", "cookie-outline", "cookie-plus", "cookie-plus-outline", "cookie-refresh", "cookie-refresh-outline", "cookie-remove", "cookie-remove-outline", "cookie-settings", "cookie-settings-outline", "coolant-temperature", "copyleft", "copyright", "cordova", "corn", "corn-off", "cosine-wave", "counter", "countertop", "countertop-outline", "cow", "cow-off", "cpu-32-bit", "cpu-64-bit", "cradle", "cradle-outline", "crane", "creation", "creation-outline", "creative-commons", "credit-card", "credit-card-check", "credit-card-check-outline", "credit-card-chip", "credit-card-chip-outline", "credit-card-clock", "credit-card-clock-outline", "credit-card-edit", "credit-card-edit-outline", "credit-card-fast", "credit-card-fast-outline", "credit-card-lock", "credit-card-lock-outline", "credit-card-marker", "credit-card-marker-outline", "credit-card-minus", "credit-card-minus-outline", "credit-card-multiple", "credit-card-multiple-outline", "credit-card-off", "credit-card-off-outline", "credit-card-outline", "credit-card-plus", "credit-card-plus-outline", "credit-card-refresh", "credit-card-refresh-outline", "credit-card-refund", "credit-card-refund-outline", "credit-card-remove", "credit-card-remove-outline", "credit-card-scan", "credit-card-scan-outline", "credit-card-search", "credit-card-search-outline", "credit-card-settings", "credit-card-settings-outline", "credit-card-sync", "credit-card-sync-outline", "credit-card-wireless", "credit-card-wireless-off", "credit-card-wireless-off-outline", "credit-card-wireless-outline", "cricket", "crop", "crop-free", "crop-landscape", "crop-portrait", "crop-rotate", "crop-square", "cross", "cross-bolnisi", "cross-celtic", "cross-outline", "crosshairs", "crosshairs-gps", "crosshairs-off", "crosshairs-question", "crowd", "crown", "crown-circle", "crown-circle-outline", "crown-outline", "cryengine", "crystal-ball", "cube", "cube-off", "cube-off-outline", "cube-outline", "cube-scan", "cube-send", "cube-unfolded", "cup", "cup-off", "cup-off-outline", "cup-outline", "cup-water", "cupboard", "cupboard-outline", "cupcake", "curling", "currency-bdt", "currency-brl", "currency-btc", "currency-cny", "currency-eth", "currency-eur", "currency-eur-off", "currency-fra", "currency-gbp", "currency-ils", "currency-inr", "currency-jpy", "currency-krw", "currency-kzt", "currency-mnt", "currency-ngn", "currency-php", "currency-rial", "currency-rub", "currency-rupee", "currency-sign", "currency-thb", "currency-try", "currency-twd", "currency-uah", "currency-usd", "currency-usd-off", "current-ac", "current-dc", "cursor-default", "cursor-default-click", "cursor-default-click-outline", "cursor-default-gesture", "cursor-default-gesture-outline", "cursor-default-outline", "cursor-move", "cursor-pointer", "cursor-text", "curtains", "curtains-closed", "cylinder", "cylinder-off", "dance-ballroom", "dance-pole", "data-matrix", "data-matrix-edit", "data-matrix-minus", "data-matrix-plus", "data-matrix-remove", "data-matrix-scan", "database", "database-alert", "database-alert-outline", "database-arrow-down", "database-arrow-down-outline", "database-arrow-left", "database-arrow-left-outline", "database-arrow-right", "database-arrow-right-outline", "database-arrow-up", "database-arrow-up-outline", "database-check", "database-check-outline", "database-clock", "database-clock-outline", "database-cog", "database-cog-outline", "database-edit", "database-edit-outline", "database-export", "database-export-outline", "database-eye", "database-eye-off", "database-eye-off-outline", "database-eye-outline", "database-import", "database-import-outline", "database-lock", "database-lock-outline", "database-marker", "database-marker-outline", "database-minus", "database-minus-outline", "database-off", "database-off-outline", "database-outline", "database-plus", "database-plus-outline", "database-refresh", "database-refresh-outline", "database-remove", "database-remove-outline", "database-search", "database-search-outline", "database-settings", "database-settings-outline", "database-sync", "database-sync-outline", "death-star", "death-star-variant", "deathly-hallows", "debian", "debug-step-into", "debug-step-out", "debug-step-over", "decagram", "decagram-outline", "decimal", "decimal-comma", "decimal-comma-decrease", "decimal-comma-increase", "decimal-decrease", "decimal-increase", "delete", "delete-alert", "delete-alert-outline", "delete-circle", "delete-circle-outline", "delete-clock", "delete-clock-outline", "delete-empty", "delete-empty-outline", "delete-forever", "delete-forever-outline", "delete-off", "delete-off-outline", "delete-outline", "delete-restore", "delete-sweep", "delete-sweep-outline", "delete-variant", "delta", "desk", "desk-lamp", "desk-lamp-off", "desk-lamp-on", "deskphone", "desktop-classic", "desktop-tower", "desktop-tower-monitor", "details", "dev-to", "developer-board", "deviantart", "devices", "dharmachakra", "diabetes", "dialpad", "diameter", "diameter-outline", "diameter-variant", "diamond", "diamond-outline", "diamond-stone", "diaper-outline", "dice-1", "dice-1-outline", "dice-2", "dice-2-outline", "dice-3", "dice-3-outline", "dice-4", "dice-4-outline", "dice-5", "dice-5-outline", "dice-6", "dice-6-outline", "dice-d10", "dice-d10-outline", "dice-d12", "dice-d12-outline", "dice-d20", "dice-d20-outline", "dice-d4", "dice-d4-outline", "dice-d6", "dice-d6-outline", "dice-d8", "dice-d8-outline", "dice-multiple", "dice-multiple-outline", "digital-ocean", "dip-switch", "directions", "directions-fork", "disc", "disc-alert", "disc-player", "dishwasher", "dishwasher-alert", "dishwasher-off", "disqus", "distribute-horizontal-center", "distribute-horizontal-left", "distribute-horizontal-right", "distribute-vertical-bottom", "distribute-vertical-center", "distribute-vertical-top", "diversify", "diving", "diving-flippers", "diving-helmet", "diving-scuba", "diving-scuba-flag", "diving-scuba-mask", "diving-scuba-tank", "diving-scuba-tank-multiple", "diving-snorkel", "division", "division-box", "dlna", "dna", "dns", "dns-outline", "dock-bottom", "dock-left", "dock-right", "dock-top", "dock-window", "docker", "doctor", "dog", "dog-service", "dog-side", "dog-side-off", "dolby", "dolly", "dolphin", "domain", "domain-off", "domain-plus", "domain-remove", "domain-switch", "dome-light", "domino-mask", "donkey", "door", "door-closed", "door-closed-cancel", "door-closed-lock", "door-open", "door-sliding", "door-sliding-lock", "door-sliding-open", "doorbell", "doorbell-video", "dot-net", "dots-circle", "dots-grid", "dots-hexagon", "dots-horizontal", "dots-horizontal-circle", "dots-horizontal-circle-outline", "dots-square", "dots-triangle", "dots-vertical", "dots-vertical-circle", "dots-vertical-circle-outline", "download", "download-box", "download-box-outline", "download-circle", "download-circle-outline", "download-lock", "download-lock-outline", "download-multiple", "download-multiple-outline", "download-network", "download-network-outline", "download-off", "download-off-outline", "download-outline", "drag", "drag-horizontal", "drag-horizontal-variant", "drag-variant", "drag-vertical", "drag-vertical-variant", "drama-masks", "draw", "draw-pen", "drawing", "drawing-box", "dresser", "dresser-outline", "drone", "dropbox", "drupal", "duck", "dumbbell", "dump-truck", "ear-hearing", "ear-hearing-loop", "ear-hearing-off", "earbuds", "earbuds-off", "earbuds-off-outline", "earbuds-outline", "earth", "earth-arrow-down", "earth-arrow-left", "earth-arrow-right", "earth-arrow-up", "earth-box", "earth-box-minus", "earth-box-off", "earth-box-plus", "earth-box-remove", "earth-minus", "earth-off", "earth-plus", "earth-remove", "egg", "egg-easter", "egg-fried", "egg-off", "egg-off-outline", "egg-outline", "eiffel-tower", "eight-track", "eject", "eject-circle", "eject-circle-outline", "eject-outline", "electric-switch", "electric-switch-closed", "electron-framework", "elephant", "elevation-decline", "elevation-rise", "elevator", "elevator-down", "elevator-passenger", "elevator-passenger-off", "elevator-passenger-off-outline", "elevator-passenger-outline", "elevator-up", "ellipse", "ellipse-outline", "email", "email-alert", "email-alert-outline", "email-arrow-left", "email-arrow-left-outline", "email-arrow-right", "email-arrow-right-outline", "email-box", "email-check", "email-check-outline", "email-edit", "email-edit-outline", "email-fast", "email-fast-outline", "email-heart-outline", "email-lock", "email-lock-outline", "email-mark-as-unread", "email-minus", "email-minus-outline", "email-multiple", "email-multiple-outline", "email-newsletter", "email-off", "email-off-outline", "email-open", "email-open-heart-outline", "email-open-multiple", "email-open-multiple-outline", "email-open-outline", "email-outline", "email-plus", "email-plus-outline", "email-remove", "email-remove-outline", "email-seal", "email-seal-outline", "email-search", "email-search-outline", "email-sync", "email-sync-outline", "email-variant", "ember", "emby", "emoticon", "emoticon-angry", "emoticon-angry-outline", "emoticon-confused", "emoticon-confused-outline", "emoticon-cool", "emoticon-cool-outline", "emoticon-cry", "emoticon-cry-outline", "emoticon-dead", "emoticon-dead-outline", "emoticon-devil", "emoticon-devil-outline", "emoticon-excited", "emoticon-excited-outline", "emoticon-frown", "emoticon-frown-outline", "emoticon-happy", "emoticon-happy-outline", "emoticon-kiss", "emoticon-kiss-outline", "emoticon-lol", "emoticon-lol-outline", "emoticon-minus", "emoticon-minus-outline", "emoticon-neutral", "emoticon-neutral-outline", "emoticon-outline", "emoticon-plus", "emoticon-plus-outline", "emoticon-poop", "emoticon-poop-outline", "emoticon-remove", "emoticon-remove-outline", "emoticon-sad", "emoticon-sad-outline", "emoticon-sick", "emoticon-sick-outline", "emoticon-tongue", "emoticon-tongue-outline", "emoticon-wink", "emoticon-wink-outline", "engine", "engine-off", "engine-off-outline", "engine-outline", "epsilon", "equal", "equal-box", "equalizer", "equalizer-outline", "eraser", "eraser-variant", "escalator", "escalator-box", "escalator-down", "escalator-up", "eslint", "et", "ethereum", "ethernet", "ethernet-cable", "ethernet-cable-off", "ethernet-off", "ev-plug-ccs1", "ev-plug-ccs2", "ev-plug-chademo", "ev-plug-tesla", "ev-plug-type1", "ev-plug-type2", "ev-station", "evernote", "excavator", "exclamation", "exclamation-thick", "exit-run", "exit-to-app", "expand-all", "expand-all-outline", "expansion-card", "expansion-card-variant", "exponent", "exponent-box", "export", "export-variant", "eye", "eye-arrow-left", "eye-arrow-left-outline", "eye-arrow-right", "eye-arrow-right-outline", "eye-check", "eye-check-outline", "eye-circle", "eye-circle-outline", "eye-closed", "eye-lock", "eye-lock-open", "eye-lock-open-outline", "eye-lock-outline", "eye-minus", "eye-minus-outline", "eye-off", "eye-off-outline", "eye-outline", "eye-plus", "eye-plus-outline", "eye-refresh", "eye-refresh-outline", "eye-remove", "eye-remove-outline", "eye-settings", "eye-settings-outline", "eyedropper", "eyedropper-minus", "eyedropper-off", "eyedropper-plus", "eyedropper-remove", "eyedropper-variant", "face-agent", "face-man", "face-man-outline", "face-man-profile", "face-man-shimmer", "face-man-shimmer-outline", "face-mask", "face-mask-outline", "face-recognition", "face-woman", "face-woman-outline", "face-woman-profile", "face-woman-shimmer", "face-woman-shimmer-outline", "facebook", "facebook-gaming", "facebook-messenger", "facebook-workplace", "factory", "family-tree", "fan", "fan-alert", "fan-auto", "fan-chevron-down", "fan-chevron-up", "fan-clock", "fan-minus", "fan-off", "fan-plus", "fan-remove", "fan-speed-1", "fan-speed-2", "fan-speed-3", "fast-forward", "fast-forward-10", "fast-forward-15", "fast-forward-30", "fast-forward-45", "fast-forward-5", "fast-forward-60", "fast-forward-outline", "faucet", "faucet-variant", "fax", "feather", "feature-search", "feature-search-outline", "fedora", "fence", "fence-electric", "fencing", "ferris-wheel", "ferry", "file", "file-account", "file-account-outline", "file-alert", "file-alert-outline", "file-arrow-left-right", "file-arrow-left-right-outline", "file-arrow-up-down", "file-arrow-up-down-outline", "file-cabinet", "file-cad", "file-cad-box", "file-cancel", "file-cancel-outline", "file-certificate", "file-certificate-outline", "file-chart", "file-chart-check", "file-chart-check-outline", "file-chart-outline", "file-check", "file-check-outline", "file-clock", "file-clock-outline", "file-cloud", "file-cloud-outline", "file-code", "file-code-outline", "file-cog", "file-cog-outline", "file-compare", "file-delimited", "file-delimited-outline", "file-document", "file-document-alert", "file-document-alert-outline", "file-document-arrow-right", "file-document-arrow-right-outline", "file-document-check", "file-document-check-outline", "file-document-edit", "file-document-edit-outline", "file-document-minus", "file-document-minus-outline", "file-document-multiple", "file-document-multiple-outline", "file-document-outline", "file-document-plus", "file-document-plus-outline", "file-document-refresh", "file-document-refresh-outline", "file-document-remove", "file-document-remove-outline", "file-download", "file-download-outline", "file-edit", "file-edit-outline", "file-excel", "file-excel-box", "file-excel-box-outline", "file-excel-outline", "file-export", "file-export-outline", "file-eye", "file-eye-outline", "file-find", "file-find-outline", "file-gif-box", "file-hidden", "file-image", "file-image-marker", "file-image-marker-outline", "file-image-minus", "file-image-minus-outline", "file-image-outline", "file-image-plus", "file-image-plus-outline", "file-image-remove", "file-image-remove-outline", "file-import", "file-import-outline", "file-jpg-box", "file-key", "file-key-outline", "file-link", "file-link-outline", "file-lock", "file-lock-open", "file-lock-open-outline", "file-lock-outline", "file-marker", "file-marker-outline", "file-minus", "file-minus-outline", "file-move", "file-move-outline", "file-multiple", "file-multiple-outline", "file-music", "file-music-outline", "file-outline", "file-pdf-box", "file-percent", "file-percent-outline", "file-phone", "file-phone-outline", "file-plus", "file-plus-outline", "file-png-box", "file-powerpoint", "file-powerpoint-box", "file-powerpoint-box-outline", "file-powerpoint-outline", "file-presentation-box", "file-question", "file-question-outline", "file-refresh", "file-refresh-outline", "file-remove", "file-remove-outline", "file-replace", "file-replace-outline", "file-restore", "file-restore-outline", "file-rotate-left", "file-rotate-left-outline", "file-rotate-right", "file-rotate-right-outline", "file-search", "file-search-outline", "file-send", "file-send-outline", "file-settings", "file-settings-outline", "file-sign", "file-star", "file-star-four-points", "file-star-four-points-outline", "file-star-outline", "file-swap", "file-swap-outline", "file-sync", "file-sync-outline", "file-table", "file-table-box", "file-table-box-multiple", "file-table-box-multiple-outline", "file-table-box-outline", "file-table-outline", "file-tree", "file-tree-outline", "file-undo", "file-undo-outline", "file-upload", "file-upload-outline", "file-video", "file-video-outline", "file-word", "file-word-box", "file-word-box-outline", "file-word-outline", "file-xml-box", "film", "filmstrip", "filmstrip-box", "filmstrip-box-multiple", "filmstrip-off", "filter", "filter-check", "filter-check-outline", "filter-cog", "filter-cog-outline", "filter-menu", "filter-menu-outline", "filter-minus", "filter-minus-outline", "filter-multiple", "filter-multiple-outline", "filter-off", "filter-off-outline", "filter-outline", "filter-plus", "filter-plus-outline", "filter-remove", "filter-remove-outline", "filter-settings", "filter-settings-outline", "filter-variant", "filter-variant-minus", "filter-variant-plus", "filter-variant-remove", "finance", "find-replace", "fingerprint", "fingerprint-off", "fire", "fire-alert", "fire-circle", "fire-extinguisher", "fire-hydrant", "fire-hydrant-alert", "fire-hydrant-off", "fire-off", "fire-station", "fire-truck", "firebase", "firefox", "fireplace", "fireplace-off", "firewire", "firework", "firework-off", "fish", "fish-off", "fishbowl", "fishbowl-outline", "fit-to-page", "fit-to-page-outline", "fit-to-screen", "fit-to-screen-outline", "flag", "flag-checkered", "flag-minus", "flag-minus-outline", "flag-off", "flag-off-outline", "flag-outline", "flag-plus", "flag-plus-outline", "flag-remove", "flag-remove-outline", "flag-triangle", "flag-variant", "flag-variant-minus", "flag-variant-minus-outline", "flag-variant-off", "flag-variant-off-outline", "flag-variant-outline", "flag-variant-plus", "flag-variant-plus-outline", "flag-variant-remove", "flag-variant-remove-outline", "flare", "flash", "flash-alert", "flash-alert-outline", "flash-auto", "flash-off", "flash-off-outline", "flash-outline", "flash-red-eye", "flash-triangle", "flash-triangle-outline", "flashlight", "flashlight-off", "flask", "flask-empty", "flask-empty-minus", "flask-empty-minus-outline", "flask-empty-off", "flask-empty-off-outline", "flask-empty-outline", "flask-empty-plus", "flask-empty-plus-outline", "flask-empty-remove", "flask-empty-remove-outline", "flask-minus", "flask-minus-outline", "flask-off", "flask-off-outline", "flask-outline", "flask-plus", "flask-plus-outline", "flask-remove", "flask-remove-outline", "flask-round-bottom", "flask-round-bottom-empty", "flask-round-bottom-empty-outline", "flask-round-bottom-outline", "fleur-de-lis", "flip-horizontal", "flip-to-back", "flip-to-front", "flip-vertical", "floor-lamp", "floor-lamp-dual", "floor-lamp-dual-outline", "floor-lamp-outline", "floor-lamp-torchiere", "floor-lamp-torchiere-outline", "floor-lamp-torchiere-variant", "floor-lamp-torchiere-variant-outline", "floor-plan", "floppy", "floppy-variant", "flower", "flower-outline", "flower-pollen", "flower-pollen-outline", "flower-poppy", "flower-tulip", "flower-tulip-outline", "focus-auto", "focus-field", "focus-field-horizontal", "focus-field-vertical", "folder", "folder-account", "folder-account-outline", "folder-alert", "folder-alert-outline", "folder-arrow-down", "folder-arrow-down-outline", "folder-arrow-left", "folder-arrow-left-outline", "folder-arrow-left-right", "folder-arrow-left-right-outline", "folder-arrow-right", "folder-arrow-right-outline", "folder-arrow-up", "folder-arrow-up-down", "folder-arrow-up-down-outline", "folder-arrow-up-outline", "folder-cancel", "folder-cancel-outline", "folder-check", "folder-check-outline", "folder-clock", "folder-clock-outline", "folder-cog", "folder-cog-outline", "folder-download", "folder-download-outline", "folder-edit", "folder-edit-outline", "folder-eye", "folder-eye-outline", "folder-file", "folder-file-outline", "folder-google-drive", "folder-heart", "folder-heart-outline", "folder-hidden", "folder-home", "folder-home-outline", "folder-image", "folder-information", "folder-information-outline", "folder-key", "folder-key-network", "folder-key-network-outline", "folder-key-outline", "folder-lock", "folder-lock-open", "folder-lock-open-outline", "folder-lock-outline", "folder-marker", "folder-marker-outline", "folder-minus", "folder-minus-outline", "folder-move", "folder-move-outline", "folder-multiple", "folder-multiple-image", "folder-multiple-outline", "folder-multiple-plus", "folder-multiple-plus-outline", "folder-music", "folder-music-outline", "folder-network", "folder-network-outline", "folder-off", "folder-off-outline", "folder-open", "folder-open-outline", "folder-outline", "folder-play", "folder-play-outline", "folder-plus", "folder-plus-outline", "folder-pound", "folder-pound-outline", "folder-question", "folder-question-outline", "folder-refresh", "folder-refresh-outline", "folder-remove", "folder-remove-outline", "folder-search", "folder-search-outline", "folder-settings", "folder-settings-outline", "folder-star", "folder-star-multiple", "folder-star-multiple-outline", "folder-star-outline", "folder-swap", "folder-swap-outline", "folder-sync", "folder-sync-outline", "folder-table", "folder-table-outline", "folder-text", "folder-text-outline", "folder-upload", "folder-upload-outline", "folder-wrench", "folder-wrench-outline", "folder-zip", "folder-zip-outline", "font-awesome", "food", "food-apple", "food-apple-outline", "food-croissant", "food-drumstick", "food-drumstick-off", "food-drumstick-off-outline", "food-drumstick-outline", "food-fork-drink", "food-halal", "food-hot-dog", "food-kosher", "food-off", "food-off-outline", "food-outline", "food-steak", "food-steak-off", "food-takeout-box", "food-takeout-box-outline", "food-turkey", "food-variant", "food-variant-off", "foot-print", "football", "football-australian", "football-helmet", "forest", "forest-outline", "forklift", "form-dropdown", "form-select", "form-textarea", "form-textbox", "form-textbox-lock", "form-textbox-password", "format-align-bottom", "format-align-center", "format-align-justify", "format-align-left", "format-align-middle", "format-align-right", "format-align-top", "format-annotation-minus", "format-annotation-plus", "format-bold", "format-clear", "format-color-fill", "format-color-highlight", "format-color-marker-cancel", "format-color-text", "format-columns", "format-float-center", "format-float-left", "format-float-none", "format-float-right", "format-font", "format-font-size-decrease", "format-font-size-increase", "format-header-1", "format-header-2", "format-header-3", "format-header-4", "format-header-5", "format-header-6", "format-header-decrease", "format-header-equal", "format-header-increase", "format-header-pound", "format-horizontal-align-center", "format-horizontal-align-left", "format-horizontal-align-right", "format-indent-decrease", "format-indent-increase", "format-italic", "format-letter-case", "format-letter-case-lower", "format-letter-case-upper", "format-letter-ends-with", "format-letter-matches", "format-letter-spacing", "format-letter-spacing-variant", "format-letter-starts-with", "format-line-height", "format-line-spacing", "format-line-style", "format-line-weight", "format-list-bulleted", "format-list-bulleted-square", "format-list-bulleted-triangle", "format-list-bulleted-type", "format-list-checkbox", "format-list-checks", "format-list-group", "format-list-group-plus", "format-list-numbered", "format-list-numbered-rtl", "format-list-text", "format-overline", "format-page-break", "format-page-split", "format-paint", "format-paragraph", "format-paragraph-spacing", "format-pilcrow", "format-pilcrow-arrow-left", "format-pilcrow-arrow-right", "format-quote-close", "format-quote-close-outline", "format-quote-open", "format-quote-open-outline", "format-rotate-90", "format-section", "format-size", "format-strikethrough", "format-strikethrough-variant", "format-subscript", "format-superscript", "format-text", "format-text-rotation-angle-down", "format-text-rotation-angle-up", "format-text-rotation-down", "format-text-rotation-down-vertical", "format-text-rotation-none", "format-text-rotation-up", "format-text-rotation-vertical", "format-text-variant", "format-text-variant-outline", "format-text-wrapping-clip", "format-text-wrapping-overflow", "format-text-wrapping-wrap", "format-textbox", "format-title", "format-underline", "format-underline-wavy", "format-vertical-align-bottom", "format-vertical-align-center", "format-vertical-align-top", "format-wrap-inline", "format-wrap-square", "format-wrap-tight", "format-wrap-top-bottom", "forum", "forum-minus", "forum-minus-outline", "forum-outline", "forum-plus", "forum-plus-outline", "forum-remove", "forum-remove-outline", "forward", "forwardburger", "fountain", "fountain-pen", "fountain-pen-tip", "fraction-one-half", "freebsd", "french-fries", "frequently-asked-questions", "fridge", "fridge-alert", "fridge-alert-outline", "fridge-bottom", "fridge-industrial", "fridge-industrial-alert", "fridge-industrial-alert-outline", "fridge-industrial-off", "fridge-industrial-off-outline", "fridge-industrial-outline", "fridge-off", "fridge-off-outline", "fridge-outline", "fridge-top", "fridge-variant", "fridge-variant-alert", "fridge-variant-alert-outline", "fridge-variant-off", "fridge-variant-off-outline", "fridge-variant-outline", "fruit-cherries", "fruit-cherries-off", "fruit-citrus", "fruit-citrus-off", "fruit-grapes", "fruit-grapes-outline", "fruit-pear", "fruit-pineapple", "fruit-watermelon", "fuel", "fuel-cell", "fullscreen", "fullscreen-exit", "function", "function-variant", "furigana-horizontal", "furigana-vertical", "fuse", "fuse-alert", "fuse-blade", "fuse-off", "gamepad", "gamepad-circle", "gamepad-circle-down", "gamepad-circle-left", "gamepad-circle-outline", "gamepad-circle-right", "gamepad-circle-up", "gamepad-down", "gamepad-left", "gamepad-outline", "gamepad-right", "gamepad-round", "gamepad-round-down", "gamepad-round-left", "gamepad-round-outline", "gamepad-round-right", "gamepad-round-up", "gamepad-square", "gamepad-square-outline", "gamepad-up", "gamepad-variant", "gamepad-variant-outline", "gamma", "gantry-crane", "garage", "garage-alert", "garage-alert-variant", "garage-lock", "garage-open", "garage-open-variant", "garage-variant", "garage-variant-lock", "gas-burner", "gas-cylinder", "gas-station", "gas-station-in-use", "gas-station-in-use-outline", "gas-station-off", "gas-station-off-outline", "gas-station-outline", "gate", "gate-alert", "gate-and", "gate-arrow-left", "gate-arrow-right", "gate-buffer", "gate-nand", "gate-nor", "gate-not", "gate-open", "gate-or", "gate-xnor", "gate-xor", "gatsby", "gauge", "gauge-empty", "gauge-full", "gauge-low", "gavel", "gender-female", "gender-male", "gender-male-female", "gender-male-female-variant", "gender-non-binary", "gender-transgender", "generator-mobile", "generator-portable", "generator-stationary", "gentoo", "gesture", "gesture-double-tap", "gesture-pinch", "gesture-spread", "gesture-swipe", "gesture-swipe-down", "gesture-swipe-horizontal", "gesture-swipe-left", "gesture-swipe-right", "gesture-swipe-up", "gesture-swipe-vertical", "gesture-tap", "gesture-tap-box", "gesture-tap-button", "gesture-tap-hold", "gesture-two-double-tap", "gesture-two-tap", "ghost", "ghost-off", "ghost-off-outline", "ghost-outline", "gift", "gift-off", "gift-off-outline", "gift-open", "gift-open-outline", "gift-outline", "git", "github", "gitlab", "glass-cocktail", "glass-cocktail-off", "glass-flute", "glass-fragile", "glass-mug", "glass-mug-off", "glass-mug-variant", "glass-mug-variant-off", "glass-pint-outline", "glass-stange", "glass-tulip", "glass-wine", "glasses", "globe-light", "globe-light-outline", "globe-model", "gmail", "gnome", "go-kart", "go-kart-track", "gog", "gold", "golf", "golf-cart", "golf-tee", "gondola", "goodreads", "google", "google-ads", "google-analytics", "google-assistant", "google-cardboard", "google-chrome", "google-circles", "google-circles-communities", "google-circles-extended", "google-circles-group", "google-classroom", "google-cloud", "google-downasaur", "google-drive", "google-earth", "google-fit", "google-glass", "google-hangouts", "google-keep", "google-lens", "google-maps", "google-my-business", "google-nearby", "google-play", "google-plus", "google-podcast", "google-spreadsheet", "google-street-view", "google-translate", "gradient-horizontal", "gradient-vertical", "grain", "graph", "graph-outline", "graphql", "grass", "grave-stone", "grease-pencil", "greater-than", "greater-than-or-equal", "greenhouse", "grid", "grid-large", "grid-off", "grill", "grill-outline", "group", "guitar-acoustic", "guitar-electric", "guitar-pick", "guitar-pick-outline", "guy-fawkes-mask", "gymnastics", "hail", "hair-dryer", "hair-dryer-outline", "halloween", "hamburger", "hamburger-check", "hamburger-minus", "hamburger-off", "hamburger-plus", "hamburger-remove", "hammer", "hammer-screwdriver", "hammer-sickle", "hammer-wrench", "hand-back-left", "hand-back-left-off", "hand-back-left-off-outline", "hand-back-left-outline", "hand-back-right", "hand-back-right-off", "hand-back-right-off-outline", "hand-back-right-outline", "hand-clap", "hand-clap-off", "hand-coin", "hand-coin-outline", "hand-cycle", "hand-extended", "hand-extended-outline", "hand-front-left", "hand-front-left-outline", "hand-front-right", "hand-front-right-outline", "hand-heart", "hand-heart-outline", "hand-okay", "hand-peace", "hand-peace-variant", "hand-pointing-down", "hand-pointing-left", "hand-pointing-right", "hand-pointing-up", "hand-saw", "hand-wash", "hand-wash-outline", "hand-water", "hand-wave", "hand-wave-outline", "handball", "handcuffs", "hands-pray", "handshake", "handshake-outline", "hanger", "hard-hat", "harddisk", "harddisk-plus", "harddisk-remove", "hat-fedora", "hazard-lights", "hdmi-port", "hdr", "hdr-off", "head", "head-alert", "head-alert-outline", "head-check", "head-check-outline", "head-cog", "head-cog-outline", "head-dots-horizontal", "head-dots-horizontal-outline", "head-flash", "head-flash-outline", "head-heart", "head-heart-outline", "head-lightbulb", "head-lightbulb-outline", "head-minus", "head-minus-outline", "head-outline", "head-plus", "head-plus-outline", "head-question", "head-question-outline", "head-remove", "head-remove-outline", "head-snowflake", "head-snowflake-outline", "head-sync", "head-sync-outline", "headphones", "headphones-bluetooth", "headphones-box", "headphones-off", "headphones-settings", "headset", "headset-dock", "headset-off", "heart", "heart-box", "heart-box-outline", "heart-broken", "heart-broken-outline", "heart-circle", "heart-circle-outline", "heart-cog", "heart-cog-outline", "heart-flash", "heart-half", "heart-half-full", "heart-half-outline", "heart-minus", "heart-minus-outline", "heart-multiple", "heart-multiple-outline", "heart-off", "heart-off-outline", "heart-outline", "heart-plus", "heart-plus-outline", "heart-pulse", "heart-remove", "heart-remove-outline", "heart-search", "heart-settings", "heart-settings-outline", "heat-pump", "heat-pump-outline", "heat-wave", "heating-coil", "helicopter", "help", "help-box", "help-box-multiple", "help-box-multiple-outline", "help-box-outline", "help-circle", "help-circle-outline", "help-network", "help-network-outline", "help-rhombus", "help-rhombus-outline", "hexadecimal", "hexagon", "hexagon-multiple", "hexagon-multiple-outline", "hexagon-outline", "hexagon-slice-1", "hexagon-slice-2", "hexagon-slice-3", "hexagon-slice-4", "hexagon-slice-5", "hexagon-slice-6", "hexagram", "hexagram-outline", "high-definition", "high-definition-box", "highway", "hiking", "history", "hockey-puck", "hockey-sticks", "hololens", "home", "home-account", "home-alert", "home-alert-outline", "home-analytics", "home-assistant", "home-automation", "home-battery", "home-battery-outline", "home-circle", "home-circle-outline", "home-city", "home-city-outline", "home-clock", "home-clock-outline", "home-edit", "home-edit-outline", "home-export-outline", "home-flood", "home-floor-0", "home-floor-1", "home-floor-2", "home-floor-3", "home-floor-a", "home-floor-b", "home-floor-g", "home-floor-l", "home-floor-negative-1", "home-group", "home-group-minus", "home-group-plus", "home-group-remove", "home-heart", "home-import-outline", "home-lightbulb", "home-lightbulb-outline", "home-lightning-bolt", "home-lightning-bolt-outline", "home-lock", "home-lock-open", "home-map-marker", "home-minus", "home-minus-outline", "home-modern", "home-off", "home-off-outline", "home-outline", "home-percent", "home-percent-outline", "home-plus", "home-plus-outline", "home-remove", "home-remove-outline", "home-roof", "home-search", "home-search-outline", "home-silo", "home-silo-outline", "home-sound-in", "home-sound-in-outline", "home-sound-out", "home-sound-out-outline", "home-switch", "home-switch-outline", "home-thermometer", "home-thermometer-outline", "home-variant", "home-variant-outline", "hook", "hook-off", "hoop-house", "hops", "horizontal-rotate-clockwise", "horizontal-rotate-counterclockwise", "horse", "horse-human", "horse-variant", "horse-variant-fast", "horseshoe", "hospital", "hospital-box", "hospital-box-outline", "hospital-building", "hospital-marker", "hot-tub", "hours-12", "hours-24", "hub", "hub-outline", "hubspot", "hulu", "human", "human-baby-changing-table", "human-cane", "human-capacity-decrease", "human-capacity-increase", "human-child", "human-dolly", "human-edit", "human-female", "human-female-boy", "human-female-dance", "human-female-female", "human-female-female-child", "human-female-girl", "human-greeting", "human-greeting-proximity", "human-greeting-variant", "human-handsdown", "human-handsup", "human-male", "human-male-board", "human-male-board-poll", "human-male-boy", "human-male-child", "human-male-female", "human-male-female-child", "human-male-girl", "human-male-height", "human-male-height-variant", "human-male-male", "human-male-male-child", "human-non-binary", "human-pregnant", "human-queue", "human-scooter", "human-walker", "human-wheelchair", "human-white-cane", "humble-bundle", "hvac", "hvac-off", "hydraulic-oil-level", "hydraulic-oil-temperature", "hydro-power", "hydrogen-station", "ice-cream", "ice-cream-off", "ice-pop", "id-card", "identifier", "ideogram-cjk", "ideogram-cjk-variant", "image", "image-album", "image-area", "image-area-close", "image-auto-adjust", "image-broken", "image-broken-variant", "image-check", "image-check-outline", "image-edit", "image-edit-outline", "image-filter-black-white", "image-filter-center-focus", "image-filter-center-focus-strong", "image-filter-center-focus-strong-outline", "image-filter-center-focus-weak", "image-filter-drama", "image-filter-drama-outline", "image-filter-frames", "image-filter-hdr", "image-filter-hdr-outline", "image-filter-none", "image-filter-tilt-shift", "image-filter-vintage", "image-frame", "image-lock", "image-lock-outline", "image-marker", "image-marker-outline", "image-minus", "image-minus-outline", "image-move", "image-multiple", "image-multiple-outline", "image-off", "image-off-outline", "image-outline", "image-plus", "image-plus-outline", "image-refresh", "image-refresh-outline", "image-remove", "image-remove-outline", "image-search", "image-search-outline", "image-size-select-actual", "image-size-select-large", "image-size-select-small", "image-sync", "image-sync-outline", "image-text", "import", "inbox", "inbox-arrow-down", "inbox-arrow-down-outline", "inbox-arrow-up", "inbox-arrow-up-outline", "inbox-full", "inbox-full-outline", "inbox-multiple", "inbox-multiple-outline", "inbox-outline", "inbox-remove", "inbox-remove-outline", "incognito", "incognito-circle", "incognito-circle-off", "incognito-off", "induction", "infinity", "information", "information-box", "information-box-outline", "information-off", "information-off-outline", "information-outline", "information-slab-box", "information-slab-box-outline", "information-slab-circle", "information-slab-circle-outline", "information-slab-symbol", "information-symbol", "information-variant", "information-variant-box", "information-variant-box-outline", "information-variant-circle", "information-variant-circle-outline", "instagram", "instrument-triangle", "integrated-circuit-chip", "invert-colors", "invert-colors-off", "invoice", "invoice-arrow-left", "invoice-arrow-left-outline", "invoice-arrow-right", "invoice-arrow-right-outline", "invoice-check", "invoice-check-outline", "invoice-clock", "invoice-clock-outline", "invoice-edit", "invoice-edit-outline", "invoice-export-outline", "invoice-fast", "invoice-fast-outline", "invoice-import", "invoice-import-outline", "invoice-list", "invoice-list-outline", "invoice-minus", "invoice-minus-outline", "invoice-multiple", "invoice-multiple-outline", "invoice-outline", "invoice-plus", "invoice-plus-outline", "invoice-remove", "invoice-remove-outline", "invoice-send", "invoice-send-outline", "invoice-text", "invoice-text-arrow-left", "invoice-text-arrow-left-outline", "invoice-text-arrow-right", "invoice-text-arrow-right-outline", "invoice-text-check", "invoice-text-check-outline", "invoice-text-clock", "invoice-text-clock-outline", "invoice-text-edit", "invoice-text-edit-outline", "invoice-text-fast", "invoice-text-fast-outline", "invoice-text-minus", "invoice-text-minus-outline", "invoice-text-multiple", "invoice-text-multiple-outline", "invoice-text-outline", "invoice-text-plus", "invoice-text-plus-outline", "invoice-text-remove", "invoice-text-remove-outline", "invoice-text-send", "invoice-text-send-outline", "iobroker", "ip", "ip-network", "ip-network-outline", "ip-outline", "ipod", "iron", "iron-board", "iron-outline", "island", "island-variant", "iv-bag", "jabber", "jeepney", "jellyfish", "jellyfish-outline", "jira", "jquery", "jsfiddle", "jump-rope", "kabaddi", "kangaroo", "karate", "kayaking", "keg", "kettle", "kettle-alert", "kettle-alert-outline", "kettle-off", "kettle-off-outline", "kettle-outline", "kettle-pour-over", "kettle-steam", "kettle-steam-outline", "kettlebell", "key", "key-alert", "key-alert-outline", "key-arrow-right", "key-chain", "key-chain-variant", "key-change", "key-link", "key-minus", "key-outline", "key-plus", "key-remove", "key-star", "key-variant", "key-wireless", "keyboard", "keyboard-backspace", "keyboard-caps", "keyboard-close", "keyboard-close-outline", "keyboard-esc", "keyboard-f1", "keyboard-f10", "keyboard-f11", "keyboard-f12", "keyboard-f2", "keyboard-f3", "keyboard-f4", "keyboard-f5", "keyboard-f6", "keyboard-f7", "keyboard-f8", "keyboard-f9", "keyboard-off", "keyboard-off-outline", "keyboard-outline", "keyboard-return", "keyboard-settings", "keyboard-settings-outline", "keyboard-space", "keyboard-tab", "keyboard-tab-reverse", "keyboard-variant", "khanda", "kickstarter", "kite", "kite-outline", "kitesurfing", "klingon", "knife", "knife-military", "knob", "koala", "kodi", "kubernetes", "label", "label-multiple", "label-multiple-outline", "label-off", "label-off-outline", "label-outline", "label-percent", "label-percent-outline", "label-variant", "label-variant-outline", "ladder", "ladybug", "lambda", "lamp", "lamp-outline", "lamps", "lamps-outline", "lan", "lan-check", "lan-connect", "lan-disconnect", "lan-pending", "land-fields", "land-plots", "land-plots-circle", "land-plots-circle-variant", "land-plots-marker", "land-rows-horizontal", "land-rows-vertical", "landslide", "landslide-outline", "language-c", "language-cpp", "language-csharp", "language-css3", "language-fortran", "language-go", "language-haskell", "language-html5", "language-java", "language-javascript", "language-kotlin", "language-lua", "language-markdown", "language-markdown-outline", "language-php", "language-python", "language-r", "language-ruby", "language-ruby-on-rails", "language-rust", "language-swift", "language-typescript", "language-xaml", "laptop", "laptop-account", "laptop-off", "laravel", "laser-pointer", "lasso", "lastpass", "latitude", "launch", "lava-lamp", "layers", "layers-edit", "layers-minus", "layers-off", "layers-off-outline", "layers-outline", "layers-plus", "layers-remove", "layers-search", "layers-search-outline", "layers-triple", "layers-triple-outline", "lead-pencil", "leaf", "leaf-circle", "leaf-circle-outline", "leaf-maple", "leaf-maple-off", "leaf-off", "leak", "leak-off", "lectern", "led-off", "led-on", "led-outline", "led-strip", "led-strip-variant", "led-strip-variant-off", "led-variant-off", "led-variant-on", "led-variant-outline", "leek", "less-than", "less-than-or-equal", "library", "library-outline", "library-shelves", "license", "lifebuoy", "light-flood-down", "light-flood-up", "light-recessed", "light-switch", "light-switch-off", "lightbulb", "lightbulb-alert", "lightbulb-alert-outline", "lightbulb-auto", "lightbulb-auto-outline", "lightbulb-cfl", "lightbulb-cfl-off", "lightbulb-cfl-spiral", "lightbulb-cfl-spiral-off", "lightbulb-fluorescent-tube", "lightbulb-fluorescent-tube-outline", "lightbulb-group", "lightbulb-group-off", "lightbulb-group-off-outline", "lightbulb-group-outline", "lightbulb-multiple", "lightbulb-multiple-off", "lightbulb-multiple-off-outline", "lightbulb-multiple-outline", "lightbulb-night", "lightbulb-night-outline", "lightbulb-off", "lightbulb-off-outline", "lightbulb-on", "lightbulb-on-10", "lightbulb-on-20", "lightbulb-on-30", "lightbulb-on-40", "lightbulb-on-50", "lightbulb-on-60", "lightbulb-on-70", "lightbulb-on-80", "lightbulb-on-90", "lightbulb-on-outline", "lightbulb-outline", "lightbulb-question", "lightbulb-question-outline", "lightbulb-spot", "lightbulb-spot-off", "lightbulb-variant", "lightbulb-variant-outline", "lighthouse", "lighthouse-on", "lightning-bolt", "lightning-bolt-circle", "lightning-bolt-outline", "line-scan", "lingerie", "link", "link-box", "link-box-outline", "link-box-variant", "link-box-variant-outline", "link-circle", "link-circle-outline", "link-edit", "link-lock", "link-off", "link-plus", "link-variant", "link-variant-minus", "link-variant-off", "link-variant-plus", "link-variant-remove", "linkedin", "linux", "linux-mint", "lipstick", "liquid-spot", "liquor", "list-box", "list-box-outline", "list-status", "litecoin", "loading", "location-enter", "location-exit", "lock", "lock-alert", "lock-alert-outline", "lock-check", "lock-check-outline", "lock-clock", "lock-minus", "lock-minus-outline", "lock-off", "lock-off-outline", "lock-open", "lock-open-alert", "lock-open-alert-outline", "lock-open-check", "lock-open-check-outline", "lock-open-minus", "lock-open-minus-outline", "lock-open-outline", "lock-open-plus", "lock-open-plus-outline", "lock-open-remove", "lock-open-remove-outline", "lock-open-variant", "lock-open-variant-outline", "lock-outline", "lock-pattern", "lock-percent", "lock-percent-open", "lock-percent-open-outline", "lock-percent-open-variant", "lock-percent-open-variant-outline", "lock-percent-outline", "lock-plus", "lock-plus-outline", "lock-question", "lock-remove", "lock-remove-outline", "lock-reset", "lock-smart", "locker", "locker-multiple", "login", "login-variant", "logout", "logout-variant", "longitude", "looks", "lotion", "lotion-outline", "lotion-plus", "lotion-plus-outline", "loupe", "lumx", "lungs", "mace", "magazine-pistol", "magazine-rifle", "magic-staff", "magnet", "magnet-on", "magnify", "magnify-close", "magnify-expand", "magnify-minus", "magnify-minus-cursor", "magnify-minus-outline", "magnify-plus", "magnify-plus-cursor", "magnify-plus-outline", "magnify-remove-cursor", "magnify-remove-outline", "magnify-scan", "mail", "mailbox", "mailbox-open", "mailbox-open-outline", "mailbox-open-up", "mailbox-open-up-outline", "mailbox-outline", "mailbox-up", "mailbox-up-outline", "manjaro", "map", "map-check", "map-check-outline", "map-clock", "map-clock-outline", "map-legend", "map-marker", "map-marker-account", "map-marker-account-outline", "map-marker-alert", "map-marker-alert-outline", "map-marker-check", "map-marker-check-outline", "map-marker-circle", "map-marker-distance", "map-marker-down", "map-marker-left", "map-marker-left-outline", "map-marker-minus", "map-marker-minus-outline", "map-marker-multiple", "map-marker-multiple-outline", "map-marker-off", "map-marker-off-outline", "map-marker-outline", "map-marker-path", "map-marker-plus", "map-marker-plus-outline", "map-marker-question", "map-marker-question-outline", "map-marker-radius", "map-marker-radius-outline", "map-marker-remove", "map-marker-remove-outline", "map-marker-remove-variant", "map-marker-right", "map-marker-right-outline", "map-marker-star", "map-marker-star-outline", "map-marker-up", "map-minus", "map-outline", "map-plus", "map-search", "map-search-outline", "mapbox", "margin", "marker", "marker-cancel", "marker-check", "mastodon", "material-design", "material-ui", "math-compass", "math-cos", "math-integral", "math-integral-box", "math-log", "math-norm", "math-norm-box", "math-sin", "math-tan", "matrix", "medal", "medal-outline", "medical-bag", "medical-cotton-swab", "medication", "medication-outline", "meditation", "memory", "memory-arrow-down", "menorah", "menorah-fire", "menu", "menu-close", "menu-down", "menu-down-outline", "menu-left", "menu-left-outline", "menu-open", "menu-right", "menu-right-outline", "menu-swap", "menu-swap-outline", "menu-up", "menu-up-outline", "merge", "message", "message-alert", "message-alert-outline", "message-arrow-left", "message-arrow-left-outline", "message-arrow-right", "message-arrow-right-outline", "message-badge", "message-badge-outline", "message-bookmark", "message-bookmark-outline", "message-bulleted", "message-bulleted-off", "message-check", "message-check-outline", "message-cog", "message-cog-outline", "message-draw", "message-fast", "message-fast-outline", "message-flash", "message-flash-outline", "message-image", "message-image-outline", "message-lock", "message-lock-outline", "message-minus", "message-minus-outline", "message-off", "message-off-outline", "message-outline", "message-plus", "message-plus-outline", "message-processing", "message-processing-outline", "message-question", "message-question-outline", "message-reply", "message-reply-outline", "message-reply-text", "message-reply-text-outline", "message-settings", "message-settings-outline", "message-star", "message-star-outline", "message-text", "message-text-clock", "message-text-clock-outline", "message-text-fast", "message-text-fast-outline", "message-text-lock", "message-text-lock-outline", "message-text-outline", "message-video", "meteor", "meter-electric", "meter-electric-outline", "meter-gas", "meter-gas-outline", "metronome", "metronome-tick", "micro-sd", "microphone", "microphone-message", "microphone-message-off", "microphone-minus", "microphone-off", "microphone-outline", "microphone-plus", "microphone-question", "microphone-question-outline", "microphone-settings", "microphone-variant", "microphone-variant-off", "microscope", "microsoft", "microsoft-access", "microsoft-azure", "microsoft-azure-devops", "microsoft-bing", "microsoft-dynamics-365", "microsoft-edge", "microsoft-excel", "microsoft-internet-explorer", "microsoft-office", "microsoft-onedrive", "microsoft-onenote", "microsoft-outlook", "microsoft-powerpoint", "microsoft-sharepoint", "microsoft-teams", "microsoft-visual-studio", "microsoft-visual-studio-code", "microsoft-windows", "microsoft-windows-classic", "microsoft-word", "microsoft-xbox", "microsoft-xbox-controller", "microsoft-xbox-controller-battery-alert", "microsoft-xbox-controller-battery-charging", "microsoft-xbox-controller-battery-empty", "microsoft-xbox-controller-battery-full", "microsoft-xbox-controller-battery-low", "microsoft-xbox-controller-battery-medium", "microsoft-xbox-controller-battery-unknown", "microsoft-xbox-controller-menu", "microsoft-xbox-controller-off", "microsoft-xbox-controller-view", "microwave", "microwave-off", "middleware", "middleware-outline", "midi", "midi-port", "mine", "minecraft", "mini-sd", "minidisc", "minus", "minus-box", "minus-box-multiple", "minus-box-multiple-outline", "minus-box-outline", "minus-circle", "minus-circle-multiple", "minus-circle-multiple-outline", "minus-circle-off", "minus-circle-off-outline", "minus-circle-outline", "minus-network", "minus-network-outline", "minus-thick", "mirror", "mirror-rectangle", "mirror-variant", "mixed-martial-arts", "mixed-reality", "molecule", "molecule-co", "molecule-co2", "monitor", "monitor-account", "monitor-arrow-down", "monitor-arrow-down-variant", "monitor-cellphone", "monitor-cellphone-star", "monitor-dashboard", "monitor-edit", "monitor-eye", "monitor-lock", "monitor-multiple", "monitor-off", "monitor-screenshot", "monitor-share", "monitor-shimmer", "monitor-small", "monitor-speaker", "monitor-speaker-off", "monitor-star", "monitor-vertical", "moon-first-quarter", "moon-full", "moon-last-quarter", "moon-new", "moon-waning-crescent", "moon-waning-gibbous", "moon-waxing-crescent", "moon-waxing-gibbous", "moped", "moped-electric", "moped-electric-outline", "moped-outline", "more", "mortar-pestle", "mortar-pestle-plus", "mosque", "mosque-outline", "mother-heart", "mother-nurse", "motion", "motion-outline", "motion-pause", "motion-pause-outline", "motion-play", "motion-play-outline", "motion-sensor", "motion-sensor-off", "motorbike", "motorbike-electric", "motorbike-off", "mouse", "mouse-bluetooth", "mouse-left-click", "mouse-left-click-outline", "mouse-move-down", "mouse-move-up", "mouse-move-vertical", "mouse-off", "mouse-outline", "mouse-right-click", "mouse-right-click-outline", "mouse-scroll-wheel", "mouse-variant", "mouse-variant-off", "move-resize", "move-resize-variant", "movie", "movie-check", "movie-check-outline", "movie-cog", "movie-cog-outline", "movie-edit", "movie-edit-outline", "movie-filter", "movie-filter-outline", "movie-minus", "movie-minus-outline", "movie-off", "movie-off-outline", "movie-open", "movie-open-check", "movie-open-check-outline", "movie-open-cog", "movie-open-cog-outline", "movie-open-edit", "movie-open-edit-outline", "movie-open-minus", "movie-open-minus-outline", "movie-open-off", "movie-open-off-outline", "movie-open-outline", "movie-open-play", "movie-open-play-outline", "movie-open-plus", "movie-open-plus-outline", "movie-open-remove", "movie-open-remove-outline", "movie-open-settings", "movie-open-settings-outline", "movie-open-star", "movie-open-star-outline", "movie-outline", "movie-play", "movie-play-outline", "movie-plus", "movie-plus-outline", "movie-remove", "movie-remove-outline", "movie-roll", "movie-search", "movie-search-outline", "movie-settings", "movie-settings-outline", "movie-star", "movie-star-outline", "mower", "mower-bag", "mower-bag-on", "mower-on", "muffin", "multicast", "multimedia", "multiplication", "multiplication-box", "mushroom", "mushroom-off", "mushroom-off-outline", "mushroom-outline", "music", "music-accidental-double-flat", "music-accidental-double-sharp", "music-accidental-flat", "music-accidental-natural", "music-accidental-sharp", "music-box", "music-box-multiple", "music-box-multiple-outline", "music-box-outline", "music-circle", "music-circle-outline", "music-clef-alto", "music-clef-bass", "music-clef-treble", "music-note", "music-note-bluetooth", "music-note-bluetooth-off", "music-note-eighth", "music-note-eighth-dotted", "music-note-half", "music-note-half-dotted", "music-note-minus", "music-note-off", "music-note-off-outline", "music-note-outline", "music-note-plus", "music-note-quarter", "music-note-quarter-dotted", "music-note-sixteenth", "music-note-sixteenth-dotted", "music-note-whole", "music-note-whole-dotted", "music-off", "music-rest-eighth", "music-rest-half", "music-rest-quarter", "music-rest-sixteenth", "music-rest-whole", "mustache", "nail", "nas", "nativescript", "nature", "nature-outline", "nature-people", "nature-people-outline", "navigation", "navigation-outline", "navigation-variant", "navigation-variant-outline", "near-me", "necklace", "needle", "needle-off", "netflix", "network", "network-off", "network-off-outline", "network-outline", "network-pos", "network-strength-1", "network-strength-1-alert", "network-strength-2", "network-strength-2-alert", "network-strength-3", "network-strength-3-alert", "network-strength-4", "network-strength-4-alert", "network-strength-4-cog", "network-strength-off", "network-strength-off-outline", "network-strength-outline", "new-box", "newspaper", "newspaper-check", "newspaper-minus", "newspaper-plus", "newspaper-remove", "newspaper-variant", "newspaper-variant-multiple", "newspaper-variant-multiple-outline", "newspaper-variant-outline", "nfc", "nfc-search-variant", "nfc-tap", "nfc-variant", "nfc-variant-off", "ninja", "nintendo-game-boy", "nintendo-switch", "nintendo-wii", "nintendo-wiiu", "nix", "nodejs", "noodles", "not-equal", "not-equal-variant", "note", "note-alert", "note-alert-outline", "note-check", "note-check-outline", "note-edit", "note-edit-outline", "note-minus", "note-minus-outline", "note-multiple", "note-multiple-outline", "note-off", "note-off-outline", "note-outline", "note-plus", "note-plus-outline", "note-remove", "note-remove-outline", "note-search", "note-search-outline", "note-text", "note-text-outline", "notebook", "notebook-check", "notebook-check-outline", "notebook-edit", "notebook-edit-outline", "notebook-heart", "notebook-heart-outline", "notebook-minus", "notebook-minus-outline", "notebook-multiple", "notebook-outline", "notebook-plus", "notebook-plus-outline", "notebook-remove", "notebook-remove-outline", "notification-clear-all", "npm", "nuke", "null", "numeric", "numeric-0", "numeric-0-box", "numeric-0-box-multiple", "numeric-0-box-multiple-outline", "numeric-0-box-outline", "numeric-0-circle", "numeric-0-circle-outline", "numeric-1", "numeric-1-box", "numeric-1-box-multiple", "numeric-1-box-multiple-outline", "numeric-1-box-outline", "numeric-1-circle", "numeric-1-circle-outline", "numeric-10", "numeric-10-box", "numeric-10-box-multiple", "numeric-10-box-multiple-outline", "numeric-10-box-outline", "numeric-10-circle", "numeric-10-circle-outline", "numeric-2", "numeric-2-box", "numeric-2-box-multiple", "numeric-2-box-multiple-outline", "numeric-2-box-outline", "numeric-2-circle", "numeric-2-circle-outline", "numeric-3", "numeric-3-box", "numeric-3-box-multiple", "numeric-3-box-multiple-outline", "numeric-3-box-outline", "numeric-3-circle", "numeric-3-circle-outline", "numeric-4", "numeric-4-box", "numeric-4-box-multiple", "numeric-4-box-multiple-outline", "numeric-4-box-outline", "numeric-4-circle", "numeric-4-circle-outline", "numeric-5", "numeric-5-box", "numeric-5-box-multiple", "numeric-5-box-multiple-outline", "numeric-5-box-outline", "numeric-5-circle", "numeric-5-circle-outline", "numeric-6", "numeric-6-box", "numeric-6-box-multiple", "numeric-6-box-multiple-outline", "numeric-6-box-outline", "numeric-6-circle", "numeric-6-circle-outline", "numeric-7", "numeric-7-box", "numeric-7-box-multiple", "numeric-7-box-multiple-outline", "numeric-7-box-outline", "numeric-7-circle", "numeric-7-circle-outline", "numeric-8", "numeric-8-box", "numeric-8-box-multiple", "numeric-8-box-multiple-outline", "numeric-8-box-outline", "numeric-8-circle", "numeric-8-circle-outline", "numeric-9", "numeric-9-box", "numeric-9-box-multiple", "numeric-9-box-multiple-outline", "numeric-9-box-outline", "numeric-9-circle", "numeric-9-circle-outline", "numeric-9-plus", "numeric-9-plus-box", "numeric-9-plus-box-multiple", "numeric-9-plus-box-multiple-outline", "numeric-9-plus-box-outline", "numeric-9-plus-circle", "numeric-9-plus-circle-outline", "numeric-negative-1", "numeric-off", "numeric-positive-1", "nut", "nutrition", "nuxt", "oar", "ocarina", "oci", "ocr", "octagon", "octagon-outline", "octagram", "octagram-edit", "octagram-edit-outline", "octagram-minus", "octagram-minus-outline", "octagram-outline", "octagram-plus", "octagram-plus-outline", "octahedron", "octahedron-off", "odnoklassniki", "offer", "office-building", "office-building-cog", "office-building-cog-outline", "office-building-marker", "office-building-marker-outline", "office-building-minus", "office-building-minus-outline", "office-building-outline", "office-building-plus", "office-building-plus-outline", "office-building-remove", "office-building-remove-outline", "oil", "oil-lamp", "oil-level", "oil-temperature", "om", "omega", "one-up", "onepassword", "opacity", "open-in-app", "open-in-new", "open-source-initiative", "openid", "opera", "orbit", "orbit-variant", "order-alphabetical-ascending", "order-alphabetical-descending", "order-bool-ascending", "order-bool-ascending-variant", "order-bool-descending", "order-bool-descending-variant", "order-numeric-ascending", "order-numeric-descending", "origin", "ornament", "ornament-variant", "outdoor-lamp", "overscan", "owl", "pac-man", "package", "package-check", "package-down", "package-up", "package-variant", "package-variant-closed", "package-variant-closed-check", "package-variant-closed-minus", "package-variant-closed-plus", "package-variant-closed-remove", "package-variant-minus", "package-variant-plus", "package-variant-remove", "page-first", "page-last", "page-layout-body", "page-layout-footer", "page-layout-header", "page-layout-header-footer", "page-layout-sidebar-left", "page-layout-sidebar-right", "page-next", "page-next-outline", "page-previous", "page-previous-outline", "pail", "pail-minus", "pail-minus-outline", "pail-off", "pail-off-outline", "pail-outline", "pail-plus", "pail-plus-outline", "pail-remove", "pail-remove-outline", "palette", "palette-advanced", "palette-outline", "palette-swatch", "palette-swatch-outline", "palette-swatch-variant", "palm-tree", "pan", "pan-bottom-left", "pan-bottom-right", "pan-down", "pan-horizontal", "pan-left", "pan-right", "pan-top-left", "pan-top-right", "pan-up", "pan-vertical", "panda", "pandora", "panorama", "panorama-fisheye", "panorama-horizontal", "panorama-horizontal-outline", "panorama-outline", "panorama-sphere", "panorama-sphere-outline", "panorama-variant", "panorama-variant-outline", "panorama-vertical", "panorama-vertical-outline", "panorama-wide-angle", "panorama-wide-angle-outline", "paper-cut-vertical", "paper-roll", "paper-roll-outline", "paperclip", "paperclip-check", "paperclip-lock", "paperclip-minus", "paperclip-off", "paperclip-plus", "paperclip-remove", "parachute", "parachute-outline", "paragliding", "parking", "party-popper", "passport", "passport-alert", "passport-biometric", "passport-cancel", "passport-check", "passport-minus", "passport-plus", "passport-remove", "pasta", "patio-heater", "patreon", "pause", "pause-box", "pause-box-outline", "pause-circle", "pause-circle-outline", "pause-octagon", "pause-octagon-outline", "paw", "paw-off", "paw-off-outline", "paw-outline", "peace", "peanut", "peanut-off", "peanut-off-outline", "peanut-outline", "pen", "pen-lock", "pen-minus", "pen-off", "pen-plus", "pen-remove", "pencil", "pencil-box", "pencil-box-multiple", "pencil-box-multiple-outline", "pencil-box-outline", "pencil-circle", "pencil-circle-outline", "pencil-lock", "pencil-lock-outline", "pencil-minus", "pencil-minus-outline", "pencil-off", "pencil-off-outline", "pencil-outline", "pencil-plus", "pencil-plus-outline", "pencil-remove", "pencil-remove-outline", "pencil-ruler", "pencil-ruler-outline", "penguin", "pentagon", "pentagon-outline", "pentagram", "percent", "percent-box", "percent-box-outline", "percent-circle", "percent-circle-outline", "percent-outline", "periodic-table", "perspective-less", "perspective-more", "ph", "phone", "phone-alert", "phone-alert-outline", "phone-bluetooth", "phone-bluetooth-outline", "phone-cancel", "phone-cancel-outline", "phone-check", "phone-check-outline", "phone-classic", "phone-classic-off", "phone-clock", "phone-dial", "phone-dial-outline", "phone-forward", "phone-forward-outline", "phone-hangup", "phone-hangup-outline", "phone-in-talk", "phone-in-talk-outline", "phone-incoming", "phone-incoming-outgoing", "phone-incoming-outgoing-outline", "phone-incoming-outline", "phone-lock", "phone-lock-outline", "phone-log", "phone-log-outline", "phone-message", "phone-message-outline", "phone-minus", "phone-minus-outline", "phone-missed", "phone-missed-outline", "phone-off", "phone-off-outline", "phone-outgoing", "phone-outgoing-outline", "phone-outline", "phone-paused", "phone-paused-outline", "phone-plus", "phone-plus-outline", "phone-refresh", "phone-refresh-outline", "phone-remove", "phone-remove-outline", "phone-return", "phone-return-outline", "phone-ring", "phone-ring-outline", "phone-rotate-landscape", "phone-rotate-portrait", "phone-settings", "phone-settings-outline", "phone-sync", "phone-sync-outline", "phone-voip", "pi", "pi-box", "pi-hole", "piano", "piano-off", "pickaxe", "picture-in-picture-bottom-right", "picture-in-picture-bottom-right-outline", "picture-in-picture-top-right", "picture-in-picture-top-right-outline", "pier", "pier-crane", "pig", "pig-variant", "pig-variant-outline", "piggy-bank", "piggy-bank-outline", "pill", "pill-multiple", "pill-off", "pillar", "pin", "pin-off", "pin-off-outline", "pin-outline", "pine-tree", "pine-tree-box", "pine-tree-fire", "pine-tree-variant", "pine-tree-variant-outline", "pinterest", "pinwheel", "pinwheel-outline", "pipe", "pipe-disconnected", "pipe-leak", "pipe-valve", "pipe-wrench", "pirate", "pistol", "piston", "pitchfork", "pizza", "plane-car", "plane-train", "play", "play-box", "play-box-edit-outline", "play-box-lock", "play-box-lock-open", "play-box-lock-open-outline", "play-box-lock-outline", "play-box-multiple", "play-box-multiple-outline", "play-box-outline", "play-circle", "play-circle-outline", "play-network", "play-network-outline", "play-outline", "play-pause", "play-protected-content", "play-speed", "playlist-check", "playlist-edit", "playlist-minus", "playlist-music", "playlist-music-outline", "playlist-play", "playlist-plus", "playlist-remove", "playlist-star", "plex", "pliers", "plus", "plus-box", "plus-box-multiple", "plus-box-multiple-outline", "plus-box-outline", "plus-circle", "plus-circle-multiple", "plus-circle-multiple-outline", "plus-circle-outline", "plus-lock", "plus-lock-open", "plus-minus", "plus-minus-box", "plus-minus-variant", "plus-network", "plus-network-outline", "plus-outline", "plus-thick", "pocket", "podcast", "podium", "podium-bronze", "podium-gold", "podium-silver", "point-of-sale", "pokeball", "pokemon-go", "poker-chip", "polaroid", "police-badge", "police-badge-outline", "police-station", "poll", "polo", "polymer", "pool", "pool-thermometer", "popcorn", "post", "post-lamp", "post-outline", "postage-stamp", "pot", "pot-mix", "pot-mix-outline", "pot-outline", "pot-steam", "pot-steam-outline", "pound", "pound-box", "pound-box-outline", "power", "power-cycle", "power-off", "power-on", "power-plug", "power-plug-battery", "power-plug-battery-outline", "power-plug-off", "power-plug-off-outline", "power-plug-outline", "power-settings", "power-sleep", "power-socket", "power-socket-au", "power-socket-ch", "power-socket-de", "power-socket-eu", "power-socket-fr", "power-socket-it", "power-socket-jp", "power-socket-uk", "power-socket-us", "power-standby", "powershell", "prescription", "presentation", "presentation-play", "pretzel", "printer", "printer-3d", "printer-3d-nozzle", "printer-3d-nozzle-alert", "printer-3d-nozzle-alert-outline", "printer-3d-nozzle-heat", "printer-3d-nozzle-heat-outline", "printer-3d-nozzle-off", "printer-3d-nozzle-off-outline", "printer-3d-nozzle-outline", "printer-3d-off", "printer-alert", "printer-check", "printer-eye", "printer-off", "printer-off-outline", "printer-outline", "printer-pos", "printer-pos-alert", "printer-pos-alert-outline", "printer-pos-cancel", "printer-pos-cancel-outline", "printer-pos-check", "printer-pos-check-outline", "printer-pos-cog", "printer-pos-cog-outline", "printer-pos-edit", "printer-pos-edit-outline", "printer-pos-minus", "printer-pos-minus-outline", "printer-pos-network", "printer-pos-network-outline", "printer-pos-off", "printer-pos-off-outline", "printer-pos-outline", "printer-pos-pause", "printer-pos-pause-outline", "printer-pos-play", "printer-pos-play-outline", "printer-pos-plus", "printer-pos-plus-outline", "printer-pos-refresh", "printer-pos-refresh-outline", "printer-pos-remove", "printer-pos-remove-outline", "printer-pos-star", "printer-pos-star-outline", "printer-pos-stop", "printer-pos-stop-outline", "printer-pos-sync", "printer-pos-sync-outline", "printer-pos-wrench", "printer-pos-wrench-outline", "printer-search", "printer-settings", "printer-wireless", "priority-high", "priority-low", "professional-hexagon", "progress-alert", "progress-check", "progress-clock", "progress-close", "progress-download", "progress-helper", "progress-pencil", "progress-question", "progress-star", "progress-star-four-points", "progress-tag", "progress-upload", "progress-wrench", "projector", "projector-off", "projector-screen", "projector-screen-off", "projector-screen-off-outline", "projector-screen-outline", "projector-screen-variant", "projector-screen-variant-off", "projector-screen-variant-off-outline", "projector-screen-variant-outline", "propane-tank", "propane-tank-outline", "protocol", "publish", "publish-off", "pulse", "pump", "pump-off", "pumpkin", "purse", "purse-outline", "puzzle", "puzzle-check", "puzzle-check-outline", "puzzle-edit", "puzzle-edit-outline", "puzzle-heart", "puzzle-heart-outline", "puzzle-minus", "puzzle-minus-outline", "puzzle-outline", "puzzle-plus", "puzzle-plus-outline", "puzzle-remove", "puzzle-remove-outline", "puzzle-star", "puzzle-star-outline", "pyramid", "pyramid-off", "qi", "qqchat", "qrcode", "qrcode-edit", "qrcode-minus", "qrcode-plus", "qrcode-remove", "qrcode-scan", "quadcopter", "quality-high", "quality-low", "quality-medium", "queue-first-in-last-out", "quora", "rabbit", "rabbit-variant", "rabbit-variant-outline", "racing-helmet", "racquetball", "radar", "radiator", "radiator-disabled", "radiator-off", "radio", "radio-am", "radio-fm", "radio-handheld", "radio-off", "radio-tower", "radioactive", "radioactive-circle", "radioactive-circle-outline", "radioactive-off", "radiobox-blank", "radiobox-indeterminate-variant", "radiobox-marked", "radiology-box", "radiology-box-outline", "radius", "radius-outline", "railroad-light", "rake", "raspberry-pi", "raw", "raw-off", "ray-end", "ray-end-arrow", "ray-start", "ray-start-arrow", "ray-start-end", "ray-start-vertex-end", "ray-vertex", "razor-double-edge", "razor-single-edge", "react", "read", "receipt", "receipt-clock", "receipt-clock-outline", "receipt-outline", "receipt-send", "receipt-send-outline", "receipt-text", "receipt-text-arrow-left", "receipt-text-arrow-left-outline", "receipt-text-arrow-right", "receipt-text-arrow-right-outline", "receipt-text-check", "receipt-text-check-outline", "receipt-text-clock", "receipt-text-clock-outline", "receipt-text-edit", "receipt-text-edit-outline", "receipt-text-minus", "receipt-text-minus-outline", "receipt-text-outline", "receipt-text-plus", "receipt-text-plus-outline", "receipt-text-remove", "receipt-text-remove-outline", "receipt-text-send", "receipt-text-send-outline", "record", "record-circle", "record-circle-outline", "record-player", "record-rec", "rectangle", "rectangle-outline", "recycle", "recycle-variant", "reddit", "redhat", "redo", "redo-variant", "reflect-horizontal", "reflect-vertical", "refresh", "refresh-auto", "refresh-circle", "regex", "registered-trademark", "reiterate", "relation-many-to-many", "relation-many-to-one", "relation-many-to-one-or-many", "relation-many-to-only-one", "relation-many-to-zero-or-many", "relation-many-to-zero-or-one", "relation-one-or-many-to-many", "relation-one-or-many-to-one", "relation-one-or-many-to-one-or-many", "relation-one-or-many-to-only-one", "relation-one-or-many-to-zero-or-many", "relation-one-or-many-to-zero-or-one", "relation-one-to-many", "relation-one-to-one", "relation-one-to-one-or-many", "relation-one-to-only-one", "relation-one-to-zero-or-many", "relation-one-to-zero-or-one", "relation-only-one-to-many", "relation-only-one-to-one", "relation-only-one-to-one-or-many", "relation-only-one-to-only-one", "relation-only-one-to-zero-or-many", "relation-only-one-to-zero-or-one", "relation-zero-or-many-to-many", "relation-zero-or-many-to-one", "relation-zero-or-many-to-one-or-many", "relation-zero-or-many-to-only-one", "relation-zero-or-many-to-zero-or-many", "relation-zero-or-many-to-zero-or-one", "relation-zero-or-one-to-many", "relation-zero-or-one-to-one", "relation-zero-or-one-to-one-or-many", "relation-zero-or-one-to-only-one", "relation-zero-or-one-to-zero-or-many", "relation-zero-or-one-to-zero-or-one", "relative-scale", "reload", "reload-alert", "reminder", "remote", "remote-desktop", "remote-off", "remote-tv", "remote-tv-off", "rename", "rename-box", "rename-box-outline", "rename-outline", "reorder-horizontal", "reorder-vertical", "repeat", "repeat-off", "repeat-once", "repeat-variant", "replay", "reply", "reply-all", "reply-all-outline", "reply-circle", "reply-outline", "reproduction", "resistor", "resistor-nodes", "resize", "resize-bottom-right", "responsive", "restart", "restart-alert", "restart-off", "restore", "restore-alert", "rewind", "rewind-10", "rewind-15", "rewind-30", "rewind-45", "rewind-5", "rewind-60", "rewind-outline", "rhombus", "rhombus-medium", "rhombus-medium-outline", "rhombus-outline", "rhombus-split", "rhombus-split-outline", "ribbon", "rice", "rickshaw", "rickshaw-electric", "ring", "rivet", "road", "road-variant", "robber", "robot", "robot-angry", "robot-angry-outline", "robot-confused", "robot-confused-outline", "robot-dead", "robot-dead-outline", "robot-excited", "robot-excited-outline", "robot-happy", "robot-happy-outline", "robot-industrial", "robot-industrial-outline", "robot-love", "robot-love-outline", "robot-mower", "robot-mower-outline", "robot-off", "robot-off-outline", "robot-outline", "robot-vacuum", "robot-vacuum-alert", "robot-vacuum-off", "robot-vacuum-variant", "robot-vacuum-variant-alert", "robot-vacuum-variant-off", "rocket", "rocket-launch", "rocket-launch-outline", "rocket-outline", "rodent", "roller-shade", "roller-shade-closed", "roller-skate", "roller-skate-off", "rollerblade", "rollerblade-off", "rollupjs", "rolodex", "rolodex-outline", "roman-numeral-1", "roman-numeral-10", "roman-numeral-2", "roman-numeral-3", "roman-numeral-4", "roman-numeral-5", "roman-numeral-6", "roman-numeral-7", "roman-numeral-8", "roman-numeral-9", "room-service", "room-service-outline", "rotate-360", "rotate-3d", "rotate-3d-variant", "rotate-left", "rotate-left-variant", "rotate-orbit", "rotate-right", "rotate-right-variant", "rounded-corner", "router", "router-network", "router-network-wireless", "router-wireless", "router-wireless-off", "router-wireless-settings", "routes", "routes-clock", "rowing", "rss", "rss-box", "rss-off", "rug", "rugby", "ruler", "ruler-square", "ruler-square-compass", "run", "run-fast", "rv-truck", "sack", "sack-outline", "sack-percent", "safe", "safe-square", "safe-square-outline", "safety-goggles", "sail-boat", "sail-boat-sink", "sale", "sale-outline", "salesforce", "sass", "satellite", "satellite-uplink", "satellite-variant", "sausage", "sausage-off", "saw-blade", "sawtooth-wave", "saxophone", "scale", "scale-balance", "scale-bathroom", "scale-off", "scale-unbalanced", "scan-helper", "scanner", "scanner-off", "scatter-plot", "scatter-plot-outline", "scent", "scent-off", "school", "school-outline", "scissors-cutting", "scooter", "scooter-electric", "scoreboard", "scoreboard-outline", "screen-rotation", "screen-rotation-lock", "screw-flat-top", "screw-lag", "screw-machine-flat-top", "screw-machine-round-top", "screw-round-top", "screwdriver", "script", "script-outline", "script-text", "script-text-key", "script-text-key-outline", "script-text-outline", "script-text-play", "script-text-play-outline", "sd", "seal", "seal-variant", "search-web", "seat", "seat-flat", "seat-flat-angled", "seat-individual-suite", "seat-legroom-extra", "seat-legroom-normal", "seat-legroom-reduced", "seat-outline", "seat-passenger", "seat-recline-extra", "seat-recline-normal", "seatbelt", "security", "security-network", "seed", "seed-off", "seed-off-outline", "seed-outline", "seed-plus", "seed-plus-outline", "seesaw", "segment", "select", "select-all", "select-arrow-down", "select-arrow-up", "select-color", "select-compare", "select-drag", "select-group", "select-inverse", "select-marker", "select-multiple", "select-multiple-marker", "select-off", "select-place", "select-remove", "select-search", "selection", "selection-drag", "selection-ellipse", "selection-ellipse-arrow-inside", "selection-ellipse-remove", "selection-marker", "selection-multiple", "selection-multiple-marker", "selection-off", "selection-remove", "selection-search", "semantic-web", "send", "send-check", "send-check-outline", "send-circle", "send-circle-outline", "send-clock", "send-clock-outline", "send-lock", "send-lock-outline", "send-outline", "send-variant", "send-variant-clock", "send-variant-clock-outline", "send-variant-outline", "serial-port", "server", "server-minus", "server-minus-outline", "server-network", "server-network-off", "server-network-outline", "server-off", "server-outline", "server-plus", "server-plus-outline", "server-remove", "server-security", "set-all", "set-center", "set-center-right", "set-left", "set-left-center", "set-left-right", "set-merge", "set-none", "set-right", "set-split", "set-square", "set-top-box", "settings-helper", "shaker", "shaker-outline", "shape", "shape-circle-plus", "shape-outline", "shape-oval-plus", "shape-plus", "shape-plus-outline", "shape-polygon-plus", "shape-rectangle-plus", "shape-square-plus", "shape-square-rounded-plus", "share", "share-all", "share-all-outline", "share-circle", "share-off", "share-off-outline", "share-outline", "share-variant", "share-variant-outline", "shark", "shark-fin", "shark-fin-outline", "shark-off", "sheep", "shield", "shield-account", "shield-account-outline", "shield-account-variant", "shield-account-variant-outline", "shield-airplane", "shield-airplane-outline", "shield-alert", "shield-alert-outline", "shield-bug", "shield-bug-outline", "shield-car", "shield-check", "shield-check-outline", "shield-cross", "shield-cross-outline", "shield-crown", "shield-crown-outline", "shield-edit", "shield-edit-outline", "shield-half", "shield-half-full", "shield-home", "shield-home-outline", "shield-key", "shield-key-outline", "shield-link-variant", "shield-link-variant-outline", "shield-lock", "shield-lock-open", "shield-lock-open-outline", "shield-lock-outline", "shield-moon", "shield-moon-outline", "shield-off", "shield-off-outline", "shield-outline", "shield-plus", "shield-plus-outline", "shield-refresh", "shield-refresh-outline", "shield-remove", "shield-remove-outline", "shield-search", "shield-star", "shield-star-outline", "shield-sun", "shield-sun-outline", "shield-sword", "shield-sword-outline", "shield-sync", "shield-sync-outline", "shimmer", "ship-wheel", "shipping-pallet", "shoe-ballet", "shoe-cleat", "shoe-formal", "shoe-heel", "shoe-print", "shoe-sneaker", "shopping", "shopping-music", "shopping-outline", "shopping-search", "shopping-search-outline", "shore", "shovel", "shovel-off", "shower", "shower-head", "shredder", "shuffle", "shuffle-disabled", "shuffle-variant", "shuriken", "sickle", "sigma", "sigma-lower", "sign-caution", "sign-direction", "sign-direction-minus", "sign-direction-plus", "sign-direction-remove", "sign-language", "sign-language-outline", "sign-pole", "sign-real-estate", "sign-text", "sign-yield", "signal", "signal-2g", "signal-3g", "signal-4g", "signal-5g", "signal-cellular-1", "signal-cellular-2", "signal-cellular-3", "signal-cellular-outline", "signal-distance-variant", "signal-hspa", "signal-hspa-plus", "signal-off", "signal-variant", "signature", "signature-freehand", "signature-image", "signature-text", "silo", "silo-outline", "silverware", "silverware-clean", "silverware-fork", "silverware-fork-knife", "silverware-spoon", "silverware-variant", "sim", "sim-alert", "sim-alert-outline", "sim-off", "sim-off-outline", "sim-outline", "simple-icons", "sina-weibo", "sine-wave", "sitemap", "sitemap-outline", "size-l", "size-m", "size-s", "size-xl", "size-xs", "size-xxl", "size-xxs", "size-xxxl", "skate", "skate-off", "skateboard", "skateboarding", "skew-less", "skew-more", "ski", "ski-cross-country", "ski-water", "skip-backward", "skip-backward-outline", "skip-forward", "skip-forward-outline", "skip-next", "skip-next-circle", "skip-next-circle-outline", "skip-next-outline", "skip-previous", "skip-previous-circle", "skip-previous-circle-outline", "skip-previous-outline", "skull", "skull-crossbones", "skull-crossbones-outline", "skull-outline", "skull-scan", "skull-scan-outline", "skype", "skype-business", "slack", "slash-forward", "slash-forward-box", "sledding", "sleep", "sleep-off", "slide", "slope-downhill", "slope-uphill", "slot-machine", "slot-machine-outline", "smart-card", "smart-card-off", "smart-card-off-outline", "smart-card-outline", "smart-card-reader", "smart-card-reader-outline", "smog", "smoke", "smoke-detector", "smoke-detector-alert", "smoke-detector-alert-outline", "smoke-detector-off", "smoke-detector-off-outline", "smoke-detector-outline", "smoke-detector-variant", "smoke-detector-variant-alert", "smoke-detector-variant-off", "smoking", "smoking-off", "smoking-pipe", "smoking-pipe-off", "snail", "snake", "snapchat", "snowboard", "snowflake", "snowflake-alert", "snowflake-check", "snowflake-melt", "snowflake-off", "snowflake-thermometer", "snowflake-variant", "snowman", "snowmobile", "snowshoeing", "soccer", "soccer-field", "social-distance-2-meters", "social-distance-6-feet", "sofa", "sofa-outline", "sofa-single", "sofa-single-outline", "solar-panel", "solar-panel-large", "solar-power", "solar-power-variant", "solar-power-variant-outline", "soldering-iron", "solid", "sony-playstation", "sort", "sort-alphabetical-ascending", "sort-alphabetical-ascending-variant", "sort-alphabetical-descending", "sort-alphabetical-descending-variant", "sort-alphabetical-variant", "sort-ascending", "sort-bool-ascending", "sort-bool-ascending-variant", "sort-bool-descending", "sort-bool-descending-variant", "sort-calendar-ascending", "sort-calendar-descending", "sort-clock-ascending", "sort-clock-ascending-outline", "sort-clock-descending", "sort-clock-descending-outline", "sort-descending", "sort-numeric-ascending", "sort-numeric-ascending-variant", "sort-numeric-descending", "sort-numeric-descending-variant", "sort-numeric-variant", "sort-reverse-variant", "sort-variant", "sort-variant-lock", "sort-variant-lock-open", "sort-variant-off", "sort-variant-remove", "soundbar", "soundcloud", "source-branch", "source-branch-check", "source-branch-minus", "source-branch-plus", "source-branch-refresh", "source-branch-remove", "source-branch-sync", "source-commit", "source-commit-end", "source-commit-end-local", "source-commit-local", "source-commit-next-local", "source-commit-start", "source-commit-start-next-local", "source-fork", "source-merge", "source-pull", "source-repository", "source-repository-multiple", "soy-sauce", "soy-sauce-off", "spa", "spa-outline", "space-invaders", "space-station", "spade", "speaker", "speaker-bluetooth", "speaker-message", "speaker-multiple", "speaker-off", "speaker-pause", "speaker-play", "speaker-stop", "speaker-wireless", "spear", "speedometer", "speedometer-medium", "speedometer-slow", "spellcheck", "sphere", "sphere-off", "spider", "spider-outline", "spider-thread", "spider-web", "spirit-level", "spoon-sugar", "spotify", "spotlight", "spotlight-beam", "spray", "spray-bottle", "sprinkler", "sprinkler-fire", "sprinkler-variant", "sprout", "sprout-outline", "square", "square-circle", "square-circle-outline", "square-edit-outline", "square-medium", "square-medium-outline", "square-off", "square-off-outline", "square-opacity", "square-outline", "square-root", "square-root-box", "square-rounded", "square-rounded-badge", "square-rounded-badge-outline", "square-rounded-outline", "square-small", "square-wave", "squeegee", "ssh", "stack-exchange", "stack-overflow", "stackpath", "stadium", "stadium-outline", "stadium-variant", "stairs", "stairs-box", "stairs-down", "stairs-up", "stamper", "standard-definition", "star", "star-box", "star-box-multiple", "star-box-multiple-outline", "star-box-outline", "star-check", "star-check-outline", "star-circle", "star-circle-outline", "star-cog", "star-cog-outline", "star-crescent", "star-david", "star-face", "star-four-points", "star-four-points-box", "star-four-points-box-outline", "star-four-points-circle", "star-four-points-circle-outline", "star-four-points-outline", "star-four-points-small", "star-half", "star-half-full", "star-minus", "star-minus-outline", "star-off", "star-off-outline", "star-outline", "star-plus", "star-plus-outline", "star-remove", "star-remove-outline", "star-settings", "star-settings-outline", "star-shooting", "star-shooting-outline", "star-three-points", "star-three-points-outline", "state-machine", "steam", "steering", "steering-off", "step-backward", "step-backward-2", "step-forward", "step-forward-2", "stethoscope", "sticker", "sticker-alert", "sticker-alert-outline", "sticker-check", "sticker-check-outline", "sticker-circle-outline", "sticker-emoji", "sticker-minus", "sticker-minus-outline", "sticker-outline", "sticker-plus", "sticker-plus-outline", "sticker-remove", "sticker-remove-outline", "sticker-text", "sticker-text-outline", "stocking", "stomach", "stool", "stool-outline", "stop", "stop-circle", "stop-circle-outline", "storage-tank", "storage-tank-outline", "store", "store-24-hour", "store-alert", "store-alert-outline", "store-check", "store-check-outline", "store-clock", "store-clock-outline", "store-cog", "store-cog-outline", "store-edit", "store-edit-outline", "store-marker", "store-marker-outline", "store-minus", "store-minus-outline", "store-off", "store-off-outline", "store-outline", "store-plus", "store-plus-outline", "store-remove", "store-remove-outline", "store-search", "store-search-outline", "store-settings", "store-settings-outline", "storefront", "storefront-check", "storefront-check-outline", "storefront-edit", "storefront-edit-outline", "storefront-minus", "storefront-minus-outline", "storefront-outline", "storefront-plus", "storefront-plus-outline", "storefront-remove", "storefront-remove-outline", "stove", "strategy", "stretch-to-page", "stretch-to-page-outline", "string-lights", "string-lights-off", "subdirectory-arrow-left", "subdirectory-arrow-right", "submarine", "subtitles", "subtitles-outline", "subway", "subway-alert-variant", "subway-variant", "summit", "sun-angle", "sun-angle-outline", "sun-clock", "sun-clock-outline", "sun-compass", "sun-snowflake", "sun-snowflake-variant", "sun-thermometer", "sun-thermometer-outline", "sun-wireless", "sun-wireless-outline", "sunglasses", "surfing", "surround-sound", "surround-sound-2-0", "surround-sound-2-1", "surround-sound-3-1", "surround-sound-5-1", "surround-sound-5-1-2", "surround-sound-7-1", "svg", "swap-horizontal", "swap-horizontal-bold", "swap-horizontal-circle", "swap-horizontal-circle-outline", "swap-horizontal-hidden", "swap-horizontal-variant", "swap-vertical", "swap-vertical-bold", "swap-vertical-circle", "swap-vertical-circle-outline", "swap-vertical-variant", "swim", "switch", "sword", "sword-cross", "syllabary-hangul", "syllabary-hiragana", "syllabary-katakana", "syllabary-katakana-halfwidth", "symbol", "symfony", "synagogue", "synagogue-outline", "sync", "sync-alert", "sync-circle", "sync-off", "tab", "tab-minus", "tab-plus", "tab-remove", "tab-search", "tab-unselected", "table", "table-account", "table-alert", "table-arrow-down", "table-arrow-left", "table-arrow-right", "table-arrow-up", "table-border", "table-cancel", "table-chair", "table-check", "table-clock", "table-cog", "table-column", "table-column-plus-after", "table-column-plus-before", "table-column-remove", "table-column-width", "table-edit", "table-eye", "table-eye-off", "table-filter", "table-furniture", "table-headers-eye", "table-headers-eye-off", "table-heart", "table-key", "table-large", "table-large-plus", "table-large-remove", "table-lock", "table-merge-cells", "table-minus", "table-multiple", "table-network", "table-of-contents", "table-off", "table-picnic", "table-pivot", "table-plus", "table-question", "table-refresh", "table-remove", "table-row", "table-row-height", "table-row-plus-after", "table-row-plus-before", "table-row-remove", "table-search", "table-settings", "table-split-cell", "table-star", "table-sync", "table-tennis", "tablet", "tablet-cellphone", "tablet-dashboard", "taco", "tag", "tag-arrow-down", "tag-arrow-down-outline", "tag-arrow-left", "tag-arrow-left-outline", "tag-arrow-right", "tag-arrow-right-outline", "tag-arrow-up", "tag-arrow-up-outline", "tag-check", "tag-check-outline", "tag-edit", "tag-edit-outline", "tag-faces", "tag-heart", "tag-heart-outline", "tag-hidden", "tag-minus", "tag-minus-outline", "tag-multiple", "tag-multiple-outline", "tag-off", "tag-off-outline", "tag-outline", "tag-plus", "tag-plus-outline", "tag-remove", "tag-remove-outline", "tag-search", "tag-search-outline", "tag-text", "tag-text-outline", "tailwind", "tally-mark-1", "tally-mark-2", "tally-mark-3", "tally-mark-4", "tally-mark-5", "tangram", "tank", "tanker-truck", "tape-drive", "tape-measure", "target", "target-account", "target-variant", "taxi", "tea", "tea-outline", "teamviewer", "teddy-bear", "telescope", "television", "television-ambient-light", "television-box", "television-classic", "television-classic-off", "television-guide", "television-off", "television-pause", "television-play", "television-shimmer", "television-speaker", "television-speaker-off", "television-stop", "temperature-celsius", "temperature-fahrenheit", "temperature-kelvin", "temple-buddhist", "temple-buddhist-outline", "temple-hindu", "temple-hindu-outline", "tennis", "tennis-ball", "tennis-ball-outline", "tent", "terraform", "terrain", "test-tube", "test-tube-empty", "test-tube-off", "text", "text-account", "text-box", "text-box-check", "text-box-check-outline", "text-box-edit", "text-box-edit-outline", "text-box-minus", "text-box-minus-outline", "text-box-multiple", "text-box-multiple-outline", "text-box-outline", "text-box-plus", "text-box-plus-outline", "text-box-remove", "text-box-remove-outline", "text-box-search", "text-box-search-outline", "text-long", "text-recognition", "text-search", "text-search-variant", "text-shadow", "text-short", "texture", "texture-box", "theater", "theme-light-dark", "thermometer", "thermometer-alert", "thermometer-auto", "thermometer-bluetooth", "thermometer-check", "thermometer-chevron-down", "thermometer-chevron-up", "thermometer-high", "thermometer-lines", "thermometer-low", "thermometer-minus", "thermometer-off", "thermometer-plus", "thermometer-probe", "thermometer-probe-off", "thermometer-water", "thermostat", "thermostat-auto", "thermostat-box", "thermostat-box-auto", "thermostat-cog", "thought-bubble", "thought-bubble-outline", "thumb-down", "thumb-down-outline", "thumb-up", "thumb-up-outline", "thumbs-up-down", "thumbs-up-down-outline", "ticket", "ticket-account", "ticket-confirmation", "ticket-confirmation-outline", "ticket-outline", "ticket-percent", "ticket-percent-outline", "tie", "tilde", "tilde-off", "timelapse", "timeline", "timeline-alert", "timeline-alert-outline", "timeline-check", "timeline-check-outline", "timeline-clock", "timeline-clock-outline", "timeline-minus", "timeline-minus-outline", "timeline-outline", "timeline-plus", "timeline-plus-outline", "timeline-question", "timeline-question-outline", "timeline-remove", "timeline-remove-outline", "timeline-text", "timeline-text-outline", "timer", "timer-10", "timer-3", "timer-alert", "timer-alert-outline", "timer-cancel", "timer-cancel-outline", "timer-check", "timer-check-outline", "timer-cog", "timer-cog-outline", "timer-edit", "timer-edit-outline", "timer-lock", "timer-lock-open", "timer-lock-open-outline", "timer-lock-outline", "timer-marker", "timer-marker-outline", "timer-minus", "timer-minus-outline", "timer-music", "timer-music-outline", "timer-off", "timer-off-outline", "timer-outline", "timer-pause", "timer-pause-outline", "timer-play", "timer-play-outline", "timer-plus", "timer-plus-outline", "timer-refresh", "timer-refresh-outline", "timer-remove", "timer-remove-outline", "timer-sand", "timer-sand-complete", "timer-sand-empty", "timer-sand-full", "timer-sand-paused", "timer-settings", "timer-settings-outline", "timer-star", "timer-star-outline", "timer-stop", "timer-stop-outline", "timer-sync", "timer-sync-outline", "timetable", "tire", "toaster", "toaster-off", "toaster-oven", "toggle-switch", "toggle-switch-off", "toggle-switch-off-outline", "toggle-switch-outline", "toggle-switch-variant", "toggle-switch-variant-off", "toilet", "toolbox", "toolbox-outline", "tools", "tooltip", "tooltip-account", "tooltip-cellphone", "tooltip-check", "tooltip-check-outline", "tooltip-edit", "tooltip-edit-outline", "tooltip-image", "tooltip-image-outline", "tooltip-minus", "tooltip-minus-outline", "tooltip-outline", "tooltip-plus", "tooltip-plus-outline", "tooltip-question", "tooltip-question-outline", "tooltip-remove", "tooltip-remove-outline", "tooltip-text", "tooltip-text-outline", "tooth", "tooth-outline", "toothbrush", "toothbrush-electric", "toothbrush-paste", "torch", "tortoise", "toslink", "touch-text-outline", "tournament", "tow-truck", "tower-beach", "tower-fire", "town-hall", "toy-brick", "toy-brick-marker", "toy-brick-marker-outline", "toy-brick-minus", "toy-brick-minus-outline", "toy-brick-outline", "toy-brick-plus", "toy-brick-plus-outline", "toy-brick-remove", "toy-brick-remove-outline", "toy-brick-search", "toy-brick-search-outline", "track-light", "track-light-off", "trackpad", "trackpad-lock", "tractor", "tractor-variant", "trademark", "traffic-cone", "traffic-light", "traffic-light-outline", "train", "train-bus", "train-car", "train-car-autorack", "train-car-box", "train-car-box-full", "train-car-box-open", "train-car-caboose", "train-car-centerbeam", "train-car-centerbeam-full", "train-car-container", "train-car-flatbed", "train-car-flatbed-car", "train-car-flatbed-tank", "train-car-gondola", "train-car-gondola-full", "train-car-hopper", "train-car-hopper-covered", "train-car-hopper-full", "train-car-intermodal", "train-car-passenger", "train-car-passenger-door", "train-car-passenger-door-open", "train-car-passenger-variant", "train-car-tank", "train-variant", "tram", "tram-side", "transcribe", "transcribe-close", "transfer", "transfer-down", "transfer-left", "transfer-right", "transfer-up", "transit-connection", "transit-connection-horizontal", "transit-connection-variant", "transit-detour", "transit-skip", "transit-transfer", "transition", "transition-masked", "translate", "translate-off", "translate-variant", "transmission-tower", "transmission-tower-export", "transmission-tower-import", "transmission-tower-off", "trash-can", "trash-can-outline", "tray", "tray-alert", "tray-arrow-down", "tray-arrow-up", "tray-full", "tray-minus", "tray-plus", "tray-remove", "treasure-chest", "treasure-chest-outline", "tree", "tree-outline", "trello", "trending-down", "trending-neutral", "trending-up", "triangle", "triangle-down", "triangle-down-outline", "triangle-outline", "triangle-small-down", "triangle-small-up", "triangle-wave", "triforce", "trophy", "trophy-award", "trophy-broken", "trophy-outline", "trophy-variant", "trophy-variant-outline", "truck", "truck-alert", "truck-alert-outline", "truck-cargo-container", "truck-check", "truck-check-outline", "truck-delivery", "truck-delivery-outline", "truck-fast", "truck-fast-outline", "truck-flatbed", "truck-minus", "truck-minus-outline", "truck-off-road", "truck-off-road-off", "truck-outline", "truck-plus", "truck-plus-outline", "truck-remove", "truck-remove-outline", "truck-snowflake", "truck-trailer", "trumpet", "tshirt-crew", "tshirt-crew-outline", "tshirt-v", "tshirt-v-outline", "tsunami", "tumble-dryer", "tumble-dryer-alert", "tumble-dryer-off", "tune", "tune-variant", "tune-vertical", "tune-vertical-variant", "tunnel", "tunnel-outline", "turbine", "turkey", "turnstile", "turnstile-outline", "turtle", "twitch", "twitter", "two-factor-authentication", "typewriter", "ubisoft", "ubuntu", "ufo", "ufo-outline", "ultra-high-definition", "umbraco", "umbrella", "umbrella-beach", "umbrella-beach-outline", "umbrella-closed", "umbrella-closed-outline", "umbrella-closed-variant", "umbrella-outline", "underwear-outline", "undo", "undo-variant", "unfold-less-horizontal", "unfold-less-vertical", "unfold-more-horizontal", "unfold-more-vertical", "ungroup", "unicode", "unicorn", "unicorn-variant", "unicycle", "unity", "unreal", "update", "upload", "upload-box", "upload-box-outline", "upload-circle", "upload-circle-outline", "upload-lock", "upload-lock-outline", "upload-multiple", "upload-multiple-outline", "upload-network", "upload-network-outline", "upload-off", "upload-off-outline", "upload-outline", "usb", "usb-c-port", "usb-flash-drive", "usb-flash-drive-outline", "usb-port", "vacuum", "vacuum-outline", "valve", "valve-closed", "valve-open", "van-passenger", "van-utility", "vanish", "vanish-quarter", "vanity-light", "variable", "variable-box", "vector-arrange-above", "vector-arrange-below", "vector-bezier", "vector-circle", "vector-circle-variant", "vector-combine", "vector-curve", "vector-difference", "vector-difference-ab", "vector-difference-ba", "vector-ellipse", "vector-intersection", "vector-line", "vector-link", "vector-point", "vector-point-edit", "vector-point-minus", "vector-point-plus", "vector-point-select", "vector-polygon", "vector-polygon-variant", "vector-polyline", "vector-polyline-edit", "vector-polyline-minus", "vector-polyline-plus", "vector-polyline-remove", "vector-radius", "vector-rectangle", "vector-selection", "vector-square", "vector-square-close", "vector-square-edit", "vector-square-minus", "vector-square-open", "vector-square-plus", "vector-square-remove", "vector-triangle", "vector-union", "vhs", "vibrate", "vibrate-off", "video", "video-2d", "video-3d", "video-3d-off", "video-3d-variant", "video-4k-box", "video-account", "video-box", "video-box-off", "video-check", "video-check-outline", "video-high-definition", "video-image", "video-input-antenna", "video-input-component", "video-input-hdmi", "video-input-scart", "video-input-svideo", "video-marker", "video-marker-outline", "video-minus", "video-minus-outline", "video-off", "video-off-outline", "video-outline", "video-plus", "video-plus-outline", "video-stabilization", "video-standard-definition", "video-switch", "video-switch-outline", "video-vintage", "video-wireless", "video-wireless-outline", "view-agenda", "view-agenda-outline", "view-array", "view-array-outline", "view-carousel", "view-carousel-outline", "view-column", "view-column-outline", "view-comfy", "view-comfy-outline", "view-compact", "view-compact-outline", "view-dashboard", "view-dashboard-edit", "view-dashboard-edit-outline", "view-dashboard-outline", "view-dashboard-variant", "view-dashboard-variant-outline", "view-day", "view-day-outline", "view-gallery", "view-gallery-outline", "view-grid", "view-grid-compact", "view-grid-outline", "view-grid-plus", "view-grid-plus-outline", "view-headline", "view-list", "view-list-outline", "view-module", "view-module-outline", "view-parallel", "view-parallel-outline", "view-quilt", "view-quilt-outline", "view-sequential", "view-sequential-outline", "view-split-horizontal", "view-split-vertical", "view-stream", "view-stream-outline", "view-week", "view-week-outline", "vimeo", "violin", "virtual-reality", "virus", "virus-off", "virus-off-outline", "virus-outline", "vlc", "voicemail", "volcano", "volcano-outline", "volleyball", "volume-equal", "volume-high", "volume-low", "volume-medium", "volume-minus", "volume-mute", "volume-off", "volume-plus", "volume-source", "volume-variant-off", "volume-vibrate", "vote", "vote-outline", "vpn", "vuejs", "vuetify", "walk", "wall", "wall-fire", "wall-sconce", "wall-sconce-flat", "wall-sconce-flat-outline", "wall-sconce-flat-variant", "wall-sconce-flat-variant-outline", "wall-sconce-outline", "wall-sconce-round", "wall-sconce-round-outline", "wall-sconce-round-variant", "wall-sconce-round-variant-outline", "wallet", "wallet-bifold", "wallet-bifold-outline", "wallet-giftcard", "wallet-membership", "wallet-outline", "wallet-plus", "wallet-plus-outline", "wallet-travel", "wallpaper", "wan", "wardrobe", "wardrobe-outline", "warehouse", "washing-machine", "washing-machine-alert", "washing-machine-off", "watch", "watch-export", "watch-export-variant", "watch-import", "watch-import-variant", "watch-variant", "watch-vibrate", "watch-vibrate-off", "water", "water-alert", "water-alert-outline", "water-boiler", "water-boiler-alert", "water-boiler-auto", "water-boiler-off", "water-check", "water-check-outline", "water-circle", "water-minus", "water-minus-outline", "water-off", "water-off-outline", "water-opacity", "water-outline", "water-percent", "water-percent-alert", "water-plus", "water-plus-outline", "water-polo", "water-pump", "water-pump-off", "water-remove", "water-remove-outline", "water-sync", "water-thermometer", "water-thermometer-outline", "water-well", "water-well-outline", "waterfall", "watering-can", "watering-can-outline", "watermark", "wave", "wave-arrow-down", "wave-arrow-up", "wave-undercurrent", "waveform", "waves", "waves-arrow-left", "waves-arrow-right", "waves-arrow-up", "waze", "weather-cloudy", "weather-cloudy-alert", "weather-cloudy-arrow-right", "weather-cloudy-clock", "weather-dust", "weather-fog", "weather-hail", "weather-hazy", "weather-hurricane", "weather-hurricane-outline", "weather-lightning", "weather-lightning-rainy", "weather-moonset", "weather-moonset-down", "weather-moonset-up", "weather-night", "weather-night-partly-cloudy", "weather-partly-cloudy", "weather-partly-lightning", "weather-partly-rainy", "weather-partly-snowy", "weather-partly-snowy-rainy", "weather-pouring", "weather-rainy", "weather-snowy", "weather-snowy-heavy", "weather-snowy-rainy", "weather-sunny", "weather-sunny-alert", "weather-sunny-off", "weather-sunset", "weather-sunset-down", "weather-sunset-up", "weather-tornado", "weather-windy", "weather-windy-variant", "web", "web-box", "web-cancel", "web-check", "web-clock", "web-minus", "web-off", "web-plus", "web-refresh", "web-remove", "web-sync", "webcam", "webcam-off", "webhook", "webpack", "webrtc", "wechat", "weight", "weight-gram", "weight-kilogram", "weight-lifter", "weight-pound", "whatsapp", "wheel-barrow", "wheelchair", "wheelchair-accessibility", "whistle", "whistle-outline", "white-balance-auto", "white-balance-incandescent", "white-balance-iridescent", "white-balance-sunny", "widgets", "widgets-outline", "wifi", "wifi-alert", "wifi-arrow-down", "wifi-arrow-left", "wifi-arrow-left-right", "wifi-arrow-right", "wifi-arrow-up", "wifi-arrow-up-down", "wifi-cancel", "wifi-check", "wifi-cog", "wifi-lock", "wifi-lock-open", "wifi-marker", "wifi-minus", "wifi-off", "wifi-plus", "wifi-refresh", "wifi-remove", "wifi-settings", "wifi-star", "wifi-strength-1", "wifi-strength-1-alert", "wifi-strength-1-lock", "wifi-strength-1-lock-open", "wifi-strength-2", "wifi-strength-2-alert", "wifi-strength-2-lock", "wifi-strength-2-lock-open", "wifi-strength-3", "wifi-strength-3-alert", "wifi-strength-3-lock", "wifi-strength-3-lock-open", "wifi-strength-4", "wifi-strength-4-alert", "wifi-strength-4-lock", "wifi-strength-4-lock-open", "wifi-strength-alert-outline", "wifi-strength-lock-open-outline", "wifi-strength-lock-outline", "wifi-strength-off", "wifi-strength-off-outline", "wifi-strength-outline", "wifi-sync", "wikipedia", "wind-power", "wind-power-outline", "wind-turbine", "wind-turbine-alert", "wind-turbine-check", "window-close", "window-closed", "window-closed-variant", "window-maximize", "window-minimize", "window-open", "window-open-variant", "window-restore", "window-shutter", "window-shutter-alert", "window-shutter-auto", "window-shutter-cog", "window-shutter-open", "window-shutter-settings", "windsock", "wiper", "wiper-wash", "wiper-wash-alert", "wizard-hat", "wordpress", "wrap", "wrap-disabled", "wrench", "wrench-check", "wrench-check-outline", "wrench-clock", "wrench-clock-outline", "wrench-cog", "wrench-cog-outline", "wrench-outline", "xamarin", "xml", "xmpp", "yahoo", "yeast", "yin-yang", "yoga", "youtube", "youtube-gaming", "youtube-studio", "youtube-subscription", "youtube-tv", "yurt", "z-wave", "zend", "zigbee", "zip-box", "zip-box-outline", "zip-disk", "zodiac-aquarius", "zodiac-aries", "zodiac-cancer", "zodiac-capricorn", "zodiac-gemini", "zodiac-leo", "zodiac-libra", "zodiac-pisces", "zodiac-sagittarius", "zodiac-scorpio", "zodiac-taurus", "zodiac-virgo"];
+const wr = [
+  "doorbell",
+  "doorbell-video",
+  "bell",
+  "door",
+  "lock",
+  "lock-open",
+  "camera",
+  "video",
+  "phone",
+  "alarm-light",
+  "check",
+  "lightbulb",
+  "water",
+  "home",
+  "gate",
+  "microphone",
+  "volume-high",
+  "speaker"
+], Cr = [
+  .../* @__PURE__ */ new Set([
+    ...wr,
+    ...typeof De > "u" ? [] : De
+  ])
+], U = (n, A) => typeof n == "string" ? n : n?.[A] ?? n?.en ?? "", BA = [
   "script.turn_on",
   "scene.turn_on",
   "automation.trigger",
@@ -539,27 +565,31 @@ const Dt = pj(class extends fj {
   "switch.turn_off",
   "light.turn_on",
   "light.turn_off"
-], It = /^[a-zA-Z0-9_-]{1,64}$/;
-function mj(n) {
+], Ie = /^[a-zA-Z0-9_-]{1,64}$/;
+function qr(n) {
   return n.toLowerCase().replaceAll("ß", "ss").normalize("NFD").replace(/\p{Mark}/gu, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 64);
 }
-function Gj(n, A, r) {
-  const t = (e, s) => (s + " " + e).toLowerCase().includes(r.trim().toLowerCase()), j = [];
+function $r(n, A, e) {
+  const t = (o, i) => (i + " " + o).toLowerCase().includes(e.trim().toLowerCase()), r = [];
+  if (A === "icons")
+    return Cr.filter((o) => t("mdi:" + o, "")).sort(
+      (o, i) => +("mdi:" + i === e) - +("mdi:" + o === e)
+    ).slice(0, 40).map((o) => ({ id: "mdi:" + o, name: "mdi:" + o }));
   if (A === "services")
-    for (const [e, s] of Object.entries(n.services ?? {}))
-      for (const [i, l] of Object.entries(s)) {
-        const u = e + "." + i, c = l.name || u;
-        !yA.includes(u) && t(u, c) && j.push({ id: u, name: c });
+    for (const [o, i] of Object.entries(n.services ?? {}))
+      for (const [l, a] of Object.entries(i)) {
+        const c = o + "." + l, u = a.name || c;
+        !BA.includes(c) && t(c, u) && r.push({ id: c, name: u });
       }
   else
-    for (const [e, s] of Object.entries(n.states ?? {})) {
-      if (A && !e.startsWith(A + ".")) continue;
-      const i = s.attributes.friendly_name || e;
-      t(e, i) && j.push({ id: e, name: i });
+    for (const [o, i] of Object.entries(n.states ?? {})) {
+      if (A && !o.startsWith(A + ".")) continue;
+      const l = i.attributes.friendly_name || o;
+      t(o, l) && r.push({ id: o, name: l });
     }
-  return j.sort((e, s) => e.name.localeCompare(s.name)).slice(0, 30);
+  return r.sort((o, i) => o.name.localeCompare(i.name)).slice(0, 30);
 }
-class Ej {
+class yr {
   constructor(A) {
     this.redraw = A;
   }
@@ -578,192 +608,191 @@ class Ej {
   change() {
     this.status = "", this.dirty = !0, this.redraw();
   }
-  load(A, r = {}) {
-    this.id && (this.previous = this.id), this.id = A, this.customId = A, this.draft = structuredClone(r), this.buttons = (this.draft.actions ?? []).map((t) => ({
+  load(A, e = {}) {
+    this.id && (this.previous = this.id), this.id = A, this.customId = A, this.draft = structuredClone(e), this.buttons = (this.draft.actions ?? []).map((t) => ({
       ...t,
       json: t.execute?.data ? JSON.stringify(t.execute.data, null, 2) : ""
-    })), this.vibration = r.vibration?.join(", ") ?? "", this.status = this.picker = this.query = "", this.dirty = !1, this.redraw();
+    })), this.vibration = e.vibration?.join(", ") ?? "", this.status = this.picker = this.query = "", this.dirty = !1, this.redraw();
   }
-  lookup(A, r, t, j, e, s, i) {
-    const l = this.picker === t, u = l ? Gj(r, e, this.query) : [], c = s ? r.states?.[s]?.attributes.friendly_name : void 0, d = (k) => {
-      this.picker = this.query = "", i(k), this.change();
-    }, C = () => {
+  lookup(A, e, t, r, o, i, l) {
+    const a = this.picker === t, c = o === "icons", u = c ? this.query.toLowerCase().replace(/tür(klingel)?|klingel/g, "doorbell").replace(/schloss/g, "lock").replace(/kamera/g, "camera").replace(/telefon/g, "phone").replace(/licht/g, "light").replace(/glocke/g, "bell").replace(/haus/g, "home").replace(/wasser/g, "water").replace(/öffnen/g, "open").replace(/lautsprecher/g, "speaker") : this.query, d = a ? $r(e, o, u) : [], f = i ? e.states?.[i]?.attributes.friendly_name : void 0, m = (h) => {
+      this.picker = this.query = "", l(h), this.change();
+    }, b = () => {
       this.picker = this.query = "", this.redraw();
     };
-    return g`<div
+    return w`<div
       class="lookup"
-      @focusout=${(k) => {
-      l && k.relatedTarget && !k.currentTarget.contains(k.relatedTarget) && C();
+      @focusout=${(h) => {
+      a && h.relatedTarget && !h.currentTarget.contains(h.relatedTarget) && b();
     }}
     >
-      ${s ? g`<div class="field-title">${j}</div>
+      ${i ? w`<div class="field-title">${r}</div>
               <div class="chosen">
                 <div>
-                  <strong>${c ?? s}</strong
-                  >${c ? g`<small>${s}</small>` : J}
+                  ${c ? w`<ha-icon .icon=${i}></ha-icon> ` : L}<strong>${f ?? i}</strong>${f ? w`<small>${i}</small>` : L}
                 </div>
                 <button
                   type="button"
-                  aria-label=${A("clear") + " " + j}
-                  @click=${() => d("")}
+                  aria-label=${A("clear") + " " + r}
+                  @click=${() => m("")}
                 >
                   ×
                 </button>
-              </div>` : g`<label
-              >${j}<input
+              </div>` : w`<label
+              >${r}<input
                 type="search"
                 name=${t}
                 autocomplete="off"
                 placeholder=${A("search")}
-                .value=${l ? this.query : ""}
+                .value=${a ? this.query : ""}
                 @focus=${() => {
       this.picker = t, this.query = "", this.redraw();
     }}
-                @input=${(k) => {
-      this.picker = t, this.query = k.target.value, this.redraw();
+                @input=${(h) => {
+      this.picker = t, this.query = h.target.value, this.redraw();
     }}
-                @keydown=${(k) => {
-      k.key === "Enter" && (k.preventDefault(), u[0] && d(u[0].id)), k.key === "Escape" && (C(), k.target.blur());
+                @keydown=${(h) => {
+      h.key === "Enter" && (h.preventDefault(), d[0] && m(d[0].id)), h.key === "Escape" && (b(), h.target.blur());
     }}
             /></label>`}
-      ${l ? g`<div class="matches">
-              ${u.length ? u.map((k) => g`<button type="button" @click=${() => d(k.id)}>${k.name}${k.id !== k.name ? g`<small>${k.id}</small>` : J}</button>`) : g`<small>${A("noMatches")}</small>`}
-              <button type="button" @click=${C}>${A("cancel")}</button>
-            </div>` : J}
+      ${a ? w`<div class="matches">
+              ${d.length ? d.map((h) => w`<button type="button" class=${c ? "symbol" : ""} @click=${() => m(h.id)}>${c ? w`<ha-icon .icon=${h.id}></ha-icon>` : L}${h.name}${h.id !== h.name ? w`<small>${h.id}</small>` : L}</button>`) : w`<small>${A("noMatches")}</small>`}
+              <button type="button" @click=${b}>${A("cancel")}</button>
+            </div>` : L}
     </div>`;
   }
-  render(A, r, t, j, e) {
+  render(A, e, t, r, o) {
     this.draft || this.load(this.id, A[this.id]);
-    const s = this.draft, i = this.id, l = (a) => {
-      !this.dirty || confirm(t("discard")) ? this.load(a, A[a]) : this.redraw();
-    }, u = (a, p, h, m = !1, v = "text") => g` <label
-        >${t(a)}<input
-          name=${a}
-          .value=${p}
-          type=${v}
+    const i = this.draft, l = this.id, a = (j) => {
+      !this.dirty || confirm(t("discard")) ? this.load(j, A[j]) : this.redraw();
+    }, c = (j, g, x, k = !1, p = "text") => w` <label
+        >${t(j)}<input
+          name=${j}
+          .value=${g}
+          type=${p}
           maxlength="256"
-          ?required=${m}
-          @input=${(f) => {
-      h(f.target.value), this.change();
+          ?required=${k}
+          @input=${(C) => {
+      x(C.target.value), this.change();
     }}
-      /></label>`, c = (a, p, h) => g` <label class="row"
+      /></label>`, u = (j, g, x) => w` <label class="row"
         ><input
           type="checkbox"
-          .checked=${!!p}
-          @change=${(m) => {
-      h(m.target.checked), this.change();
+          .checked=${!!g}
+          @change=${(k) => {
+      x(k.target.checked), this.change();
     }}
-        />${t(a)}</label
-      >`, d = (a, p, h, m) => g` <label
-        >${t(a)}<select
-          name=${a}
-          @change=${(v) => {
-      m(v.target.value), this.change();
+        />${t(j)}</label
+      >`, d = (j, g, x, k) => w` <label
+        >${t(j)}<select
+          name=${j}
+          @change=${(p) => {
+      k(p.target.value), this.change();
     }}
         >
-          ${p.map((v) => g`<option value=${v} .selected=${h === v}>${t(v)}</option>`)}
+          ${g.map((p) => w`<option value=${p} .selected=${x === p}>${t(p)}</option>`)}
         </select></label
-      >`, C = this.lookup.bind(this, t, r), k = (a, p) => {
-      const h = a.execute, m = !!h && yA.includes(h.service);
-      return Dt(
-        a,
-        g`<section class="button-card">
+      >`, f = this.lookup.bind(this, t, e), m = (j, g) => {
+      const x = j.execute, k = !!x && BA.includes(x.service);
+      return Ne(
+        j,
+        w`<section class="button-card">
           <div class="between">
-            <strong>${t("button")} ${p + 1}</strong>
+            <strong>${t("button")} ${g + 1}</strong>
             <button
               type="button"
               class="danger flat"
               @click=${() => {
-          this.buttons.splice(p, 1), this.picker = "", this.change();
+          this.buttons.splice(g, 1), this.picker = "", this.change();
         }}
             >
               ${t("remove")}
             </button>
           </div>
-          ${u("label", K(a.label, j), (v) => a.label = v, !0)}
+          ${c("label", U(j.label, r), (p) => j.label = p, !0)}
           ${d(
           "behavior",
-          ["eventOnly", ...yA, "custom"],
-          h ? m ? h.service : "custom" : "eventOnly",
-          (v) => {
-            a.execute = v === "eventOnly" ? void 0 : { service: v === "custom" ? "" : v }, a.json = this.picker = "";
+          ["eventOnly", ...BA, "custom"],
+          x ? k ? x.service : "custom" : "eventOnly",
+          (p) => {
+            j.execute = p === "eventOnly" ? void 0 : { service: p === "custom" ? "" : p }, j.json = this.picker = "";
           }
         )}
-          ${h ? g`
-                  ${m ? J : C(
-          "service" + p,
+          ${x ? w`
+                  ${k ? L : f(
+          "service" + g,
           t("service"),
           "services",
-          h.service,
-          (v) => {
-            h.service = v, delete h.entity_id;
+          x.service,
+          (p) => {
+            x.service = p, delete x.entity_id;
           }
         )}
-                  ${h.service ? C(
-          "entity" + p,
-          t(m ? "entity" : "optionalEntity"),
-          m ? h.service.split(".")[0] : "",
-          h.entity_id,
-          (v) => {
-            v ? h.entity_id = v : delete h.entity_id;
+                  ${x.service ? f(
+          "entity" + g,
+          t(k ? "entity" : "optionalEntity"),
+          k ? x.service.split(".")[0] : "",
+          x.entity_id,
+          (p) => {
+            p ? x.entity_id = p : delete x.entity_id;
           }
-        ) : J}
+        ) : L}
                   <small>${t("directHint")}</small>
-                ` : g`<small>${t("eventHint")}</small>`}
-          ${c("afterPress", a.hangup, (v) => a.hangup = v)}
+                ` : w`<small>${t("eventHint")}</small>`}
+          ${u("afterPress", j.hangup, (p) => j.hangup = p)}
           <details>
             <summary>${t("buttonOptions")}</summary>
             <section>
-              ${u("action", a.id, (v) => a.id = v)}${u("icon", a.icon ?? "", (v) => a.icon = v)}
-              ${h ? g`<label
+              ${c("action", j.id, (p) => j.id = p)}${f("action_icon" + g, t("icon"), "icons", j.icon, (p) => j.icon = p)}
+              ${x ? w`<label
                       >${t("parameters")}<textarea
                         rows="4"
-                        .value=${a.json}
+                        .value=${j.json}
                         placeholder="{}"
-                        @input=${(v) => {
-          a.json = v.target.value, this.change();
+                        @input=${(p) => {
+          j.json = p.target.value, this.change();
         }}
                       ></textarea>
-                    </label>` : J}
+                    </label>` : L}
             </section>
           </details>
         </section>`
       );
-    }, $ = K(s.title, j).trim(), q = this.customId.trim() || mj($), y = async (a = !1) => {
+    }, b = ["ringDefault", "device", "notification", "alarm", "silent"], h = i.ringtone || "ringDefault", B = U(i.title, r).trim(), q = this.customId.trim() || qr(B), _ = async (j = !1) => {
       if (this.saving) return;
-      const p = (h) => {
-        this.status = h, this.redraw();
+      const g = (x) => {
+        this.status = x, this.redraw();
       };
-      if (!(a && !confirm(t("confirm")))) {
-        if (!a) {
-          if (!$ || !It.test(q)) return p("invalidId");
-          if (!i && Object.hasOwn(A, q)) return p("duplicateId");
-          if (s.vibration = this.vibration.trim() ? this.vibration.split(",").map(Number) : [], s.vibration.length > 16 || s.vibration.some((m) => !Number.isInteger(m) || m < 0 || m > 5e3))
-            return p("invalidVibration");
-          const h = [];
-          for (const { json: m, ...v } of this.buttons) {
-            if (!It.test(v.id) || h.some((f) => v.id === f.id) || !K(v.label, j).trim())
-              return p("invalidButton");
-            if (v.execute) {
-              const f = v.execute;
-              if (!f.service || yA.includes(f.service) && !f.entity_id)
-                return p("missingAction");
+      if (!(j && !confirm(t("confirm")))) {
+        if (!j) {
+          if (!B || !Ie.test(q)) return g("invalidId");
+          if (!l && Object.hasOwn(A, q)) return g("duplicateId");
+          if (i.vibration = this.vibration.trim() ? this.vibration.split(",").map(Number) : [], i.vibration.length > 16 || i.vibration.some((k) => !Number.isInteger(k) || k < 0 || k > 5e3))
+            return g("invalidVibration");
+          const x = [];
+          for (const { json: k, ...p } of this.buttons) {
+            if (!Ie.test(p.id) || x.some((C) => p.id === C.id) || !U(p.label, r).trim())
+              return g("invalidButton");
+            if (p.execute) {
+              const C = p.execute;
+              if (!C.service || BA.includes(C.service) && !C.entity_id)
+                return g("missingAction");
               try {
-                const F = JSON.parse(m.trim() || "{}");
-                if (!F || typeof F != "object" || Array.isArray(F) || "entity_id" in F)
+                const v = JSON.parse(k.trim() || "{}");
+                if (!v || typeof v != "object" || Array.isArray(v) || "entity_id" in v)
                   throw Error();
-                Object.keys(F).length ? f.data = F : delete f.data;
+                Object.keys(v).length ? C.data = v : delete C.data;
               } catch {
-                return p("invalidData");
+                return g("invalidData");
               }
             }
-            h.push(v);
+            x.push(p);
           }
-          s.actions = h;
+          i.actions = x;
         }
         this.saving = !0, this.redraw();
         try {
-          await e(q, a ? void 0 : s, !i), a ? this.load("intercom", A.intercom) : this.load(q, s), this.status = "saved";
+          await o(q, j ? void 0 : i, !l), j ? this.load("intercom", A.intercom) : this.load(q, i), this.status = "saved";
         } catch {
           this.status = "error";
         } finally {
@@ -771,73 +800,86 @@ class Ej {
         }
       }
     };
-    return g`<section class="editor">
+    return w`<section class="editor">
       <div class="profile-bar">
         <select
           aria-label=${t("profile")}
           .disabled=${this.saving}
-          @change=${(a) => {
-      const p = a.target, h = p.value;
-      p.value = i, l(h);
+          @change=${(j) => {
+      const g = j.target, x = g.value;
+      g.value = l, a(x);
     }}
         >
-          ${Object.entries(A).map(([a, p]) => g`<option value=${a} .selected=${i === a}>${K(p.title, j) || a} · ${a}</option>`)}
-          ${i ? J : g`<option value="" selected>${t("new")}</option>`}
+          ${Object.entries(A).map(([j, g]) => w`<option value=${j} .selected=${l === j}>${U(g.title, r) || j} · ${j}</option>`)}
+          ${l ? L : w`<option value="" selected>${t("new")}</option>`}
         </select>
         <button
           type="button"
           ?disabled=${this.saving}
-          @click=${() => l(i ? "" : this.previous)}
+          @click=${() => a(l ? "" : this.previous)}
         >
-          ${i ? "+ " + t("new") : t("cancel")}
+          ${l ? "+ " + t("new") : t("cancel")}
         </button>
       </div>
-      ${Dt(
-      s,
-      g`<form
-          @submit=${(a) => {
-        a.preventDefault(), y();
+      ${Ne(
+      i,
+      w`<form
+          @submit=${(j) => {
+        j.preventDefault(), _();
       }}
         >
           <fieldset class="profile-grid" ?disabled=${this.saving}>
             <section>
               <article>
                 <h2>${t("profile")}</h2>
-                ${u("title", K(s.title, j), (a) => s.title = a, !0)}
-                ${u("subtitle", K(s.subtitle, j), (a) => s.subtitle = a)}
+                ${c("title", U(i.title, r), (j) => i.title = j, !0)}
+                ${c("subtitle", U(i.subtitle, r), (j) => i.subtitle = j)}
                 <section class="mode-grid">
-                  ${d("audio_mode", ["two_way", "one_way_in", "alert_only"], s.audio_mode ?? "two_way", (a) => s.audio_mode = a)}
+                  ${d("audio_mode", ["two_way", "one_way_in", "alert_only"], i.audio_mode ?? "two_way", (j) => i.audio_mode = j)}
                   <label
                     >${t("timeout_s")}<input
                       type="number"
                       min="10"
                       max="120"
                       required
-                      .value=${String(s.timeout_s ?? 30)}
-                      @input=${(a) => {
-        s.timeout_s = Number(
-          a.target.value
+                      .value=${String(i.timeout_s ?? 30)}
+                      @input=${(j) => {
+        i.timeout_s = Number(
+          j.target.value
         ), this.change();
       }}
                   /></label>
                 </section>
-                ${C("camera_entity", t("camera_entity"), "camera", s.camera_entity, (a) => s.camera_entity = a)}
-                ${s.audio_mode === "one_way_in" || s.announce ? u("tts_message", s.tts_message ?? "", (a) => s.tts_message = a) : J}
+                ${f("camera_entity", t("camera_entity"), "camera", i.camera_entity, (j) => i.camera_entity = j)}
+                ${i.camera_entity && (i.audio_mode ?? "two_way") === "two_way" ? w`${d("audio_peer", ["camera", "panel"], i.audio_peer ?? "camera", (j) => i.audio_peer = j)}
+                        <small
+                          >${t(i.audio_peer === "panel" ? "browserHint" : "talkbackHint")}</small
+                        >` : L}
+                ${d("output", ["auto", "speaker", "earpiece", "headset"], i.output ?? "auto", (j) => i.output = j)}
+                ${!i.output || i.output === "auto" ? w`<small>${t("outputHint")}</small>` : L}
+                ${i.audio_mode === "one_way_in" || i.announce ? c("tts_message", i.tts_message ?? "", (j) => i.tts_message = j) : L}
                 <details>
                   <summary>${t("more")}</summary>
                   <section>
-                    ${u("icon", s.icon ?? "mdi:phone", (a) => s.icon = a)}
-                    ${u("color", s.color ?? "#13766c", (a) => s.color = a, !1, "color")}
-                    ${u("ringtone", s.ringtone ?? "", (a) => s.ringtone = a)}
-                    ${u("vibration", this.vibration, (a) => this.vibration = a)}
-                    ${c("dnd", s.dnd, (a) => s.dnd = a)}
-                    ${c("announce", s.announce, (a) => s.announce = a)}
-                    ${s.audio_mode !== "one_way_in" && !s.announce ? u("tts_message", s.tts_message ?? "", (a) => s.tts_message = a) : J}
+                    ${f("icon", t("icon"), "icons", i.icon, (j) => i.icon = j)}
+                    ${c("color", i.color ?? "#13766c", (j) => i.color = j, !1, "color")}
+                    ${d(
+        "ringtone",
+        b.includes(h) ? b : [...b, "savedTone"],
+        b.includes(h) ? h : "savedTone",
+        (j) => {
+          j !== "savedTone" && (i.ringtone = j === "ringDefault" ? "" : j);
+        }
+      )}
+                    ${c("vibration", this.vibration, (j) => this.vibration = j)}
+                    ${u("dnd", i.dnd, (j) => i.dnd = j)}
+                    ${u("announce", i.announce, (j) => i.announce = j)}
+                    ${i.audio_mode !== "one_way_in" && !i.announce ? c("tts_message", i.tts_message ?? "", (j) => i.tts_message = j) : L}
                   </section>
                 </details>
                 <details>
                   <summary>${t("id")} · ${q}</summary>
-                  ${i ? g`<code>${i}</code>` : u("id", this.customId, (a) => this.customId = a)}
+                  ${l ? w`<code>${l}</code>` : c("id", this.customId, (j) => this.customId = j)}
                 </details>
               </article>
             </section>
@@ -846,28 +888,28 @@ class Ej {
                 <h2>${t("actions")}</h2>
                 <small>${this.buttons.length} / 3</small>
               </div>
-              ${this.buttons.length ? J : g`<p>${t("buttonHint")}</p>`}
-              ${this.buttons.map(k)}
-              ${this.buttons.length < 3 ? g`<button
+              ${this.buttons.length ? L : w`<p>${t("buttonHint")}</p>`}
+              ${this.buttons.map(m)}
+              ${this.buttons.length < 3 ? w`<button
                       type="button"
                       @click=${() => {
-        let a = 1;
-        for (; this.buttons.some((p) => p.id === "action_" + a); )
-          a++;
+        let j = 1;
+        for (; this.buttons.some((g) => g.id === "action_" + j); )
+          j++;
         this.buttons.push({
-          id: "action_" + a,
+          id: "action_" + j,
           label: "",
           json: ""
         }), this.change();
       }}
                     >
                       + ${t("addButton")}
-                    </button>` : J}
+                    </button>` : L}
             </article>
           </fieldset>
           <div class="editor-footer">
-            ${this.status ? g`<span role="status" class=${this.status === "saved" ? "" : "danger"}>${t(this.status)}</span>` : J}
-            ${i && i !== "intercom" ? g`<button type="button" class="danger flat" @click=${() => y(!0)}>${t("delete")}</button>` : J}
+            ${this.status ? w`<span role="status" class=${this.status === "saved" ? "" : "danger"}>${t(this.status)}</span>` : L}
+            ${l && l !== "intercom" ? w`<button type="button" class="danger flat" @click=${() => _(!0)}>${t("delete")}</button>` : L}
             <button class="on" ?disabled=${this.saving}>${t("save")}</button>
           </div>
         </form>`
@@ -875,19 +917,19 @@ class Ej {
     </section>`;
   }
 }
-function gj(n) {
+function Gr(n) {
   return n && n.__esModule && Object.prototype.hasOwnProperty.call(n, "default") ? n.default : n;
 }
-var uA = {}, RA, Ot;
-function Fj() {
-  return Ot || (Ot = 1, RA = function() {
+var cA = {}, TA, Se;
+function Er() {
+  return Se || (Se = 1, TA = function() {
     return typeof Promise == "function" && Promise.prototype && Promise.prototype.then;
-  }), RA;
+  }), TA;
 }
-var UA = {}, Y = {}, St;
-function eA() {
-  if (St) return Y;
-  St = 1;
+var RA = {}, Y = {}, Oe;
+function oA() {
+  if (Oe) return Y;
+  Oe = 1;
   let n;
   const A = [
     0,
@@ -939,10 +981,10 @@ function eA() {
     return t * 4 + 17;
   }, Y.getSymbolTotalCodewords = function(t) {
     return A[t];
-  }, Y.getBCHDigit = function(r) {
+  }, Y.getBCHDigit = function(e) {
     let t = 0;
-    for (; r !== 0; )
-      t++, r >>>= 1;
+    for (; e !== 0; )
+      t++, e >>>= 1;
     return t;
   }, Y.setToSJISFunction = function(t) {
     if (typeof t != "function")
@@ -954,14 +996,14 @@ function eA() {
     return n(t);
   }, Y;
 }
-var KA = {}, Mt;
-function qt() {
-  return Mt || (Mt = 1, (function(n) {
+var UA = {}, Me;
+function be() {
+  return Me || (Me = 1, (function(n) {
     n.L = { bit: 1 }, n.M = { bit: 0 }, n.Q = { bit: 3 }, n.H = { bit: 2 };
-    function A(r) {
-      if (typeof r != "string")
+    function A(e) {
+      if (typeof e != "string")
         throw new Error("Param is not a string");
-      switch (r.toLowerCase()) {
+      switch (e.toLowerCase()) {
         case "l":
         case "low":
           return n.L;
@@ -975,108 +1017,108 @@ function qt() {
         case "high":
           return n.H;
         default:
-          throw new Error("Unknown EC Level: " + r);
+          throw new Error("Unknown EC Level: " + e);
       }
     }
     n.isValid = function(t) {
       return t && typeof t.bit < "u" && t.bit >= 0 && t.bit < 4;
-    }, n.from = function(t, j) {
+    }, n.from = function(t, r) {
       if (n.isValid(t))
         return t;
       try {
         return A(t);
       } catch {
-        return j;
+        return r;
       }
     };
-  })(KA)), KA;
+  })(UA)), UA;
 }
-var zA, xt;
-function vj() {
-  if (xt) return zA;
-  xt = 1;
+var KA, Pe;
+function xr() {
+  if (Pe) return KA;
+  Pe = 1;
   function n() {
     this.buffer = [], this.length = 0;
   }
   return n.prototype = {
     get: function(A) {
-      const r = Math.floor(A / 8);
-      return (this.buffer[r] >>> 7 - A % 8 & 1) === 1;
+      const e = Math.floor(A / 8);
+      return (this.buffer[e] >>> 7 - A % 8 & 1) === 1;
     },
-    put: function(A, r) {
-      for (let t = 0; t < r; t++)
-        this.putBit((A >>> r - t - 1 & 1) === 1);
+    put: function(A, e) {
+      for (let t = 0; t < e; t++)
+        this.putBit((A >>> e - t - 1 & 1) === 1);
     },
     getLengthInBits: function() {
       return this.length;
     },
     putBit: function(A) {
-      const r = Math.floor(this.length / 8);
-      this.buffer.length <= r && this.buffer.push(0), A && (this.buffer[r] |= 128 >>> this.length % 8), this.length++;
+      const e = Math.floor(this.length / 8);
+      this.buffer.length <= e && this.buffer.push(0), A && (this.buffer[e] |= 128 >>> this.length % 8), this.length++;
     }
-  }, zA = n, zA;
+  }, KA = n, KA;
 }
-var VA, Pt;
-function _j() {
-  if (Pt) return VA;
-  Pt = 1;
+var VA, ze;
+function Fr() {
+  if (ze) return VA;
+  ze = 1;
   function n(A) {
     if (!A || A < 1)
       throw new Error("BitMatrix size must be defined and greater than 0");
     this.size = A, this.data = new Uint8Array(A * A), this.reservedBit = new Uint8Array(A * A);
   }
-  return n.prototype.set = function(A, r, t, j) {
-    const e = A * this.size + r;
-    this.data[e] = t, j && (this.reservedBit[e] = !0);
-  }, n.prototype.get = function(A, r) {
-    return this.data[A * this.size + r];
-  }, n.prototype.xor = function(A, r, t) {
-    this.data[A * this.size + r] ^= t;
-  }, n.prototype.isReserved = function(A, r) {
-    return this.reservedBit[A * this.size + r];
+  return n.prototype.set = function(A, e, t, r) {
+    const o = A * this.size + e;
+    this.data[o] = t, r && (this.reservedBit[o] = !0);
+  }, n.prototype.get = function(A, e) {
+    return this.data[A * this.size + e];
+  }, n.prototype.xor = function(A, e, t) {
+    this.data[A * this.size + e] ^= t;
+  }, n.prototype.isReserved = function(A, e) {
+    return this.reservedBit[A * this.size + e];
   }, VA = n, VA;
 }
-var WA = {}, Tt;
-function Lj() {
-  return Tt || (Tt = 1, (function(n) {
-    const A = eA().getSymbolSize;
+var WA = {}, Te;
+function _r() {
+  return Te || (Te = 1, (function(n) {
+    const A = oA().getSymbolSize;
     n.getRowColCoords = function(t) {
       if (t === 1) return [];
-      const j = Math.floor(t / 7) + 2, e = A(t), s = e === 145 ? 26 : Math.ceil((e - 13) / (2 * j - 2)) * 2, i = [e - 7];
-      for (let l = 1; l < j - 1; l++)
-        i[l] = i[l - 1] - s;
-      return i.push(6), i.reverse();
+      const r = Math.floor(t / 7) + 2, o = A(t), i = o === 145 ? 26 : Math.ceil((o - 13) / (2 * r - 2)) * 2, l = [o - 7];
+      for (let a = 1; a < r - 1; a++)
+        l[a] = l[a - 1] - i;
+      return l.push(6), l.reverse();
     }, n.getPositions = function(t) {
-      const j = [], e = n.getRowColCoords(t), s = e.length;
-      for (let i = 0; i < s; i++)
-        for (let l = 0; l < s; l++)
-          i === 0 && l === 0 || // top-left
-          i === 0 && l === s - 1 || // bottom-left
-          i === s - 1 && l === 0 || j.push([e[i], e[l]]);
-      return j;
+      const r = [], o = n.getRowColCoords(t), i = o.length;
+      for (let l = 0; l < i; l++)
+        for (let a = 0; a < i; a++)
+          l === 0 && a === 0 || // top-left
+          l === 0 && a === i - 1 || // bottom-left
+          l === i - 1 && a === 0 || r.push([o[l], o[a]]);
+      return r;
     };
   })(WA)), WA;
 }
-var XA = {}, Rt;
-function bj() {
-  if (Rt) return XA;
-  Rt = 1;
-  const n = eA().getSymbolSize, A = 7;
+var XA = {}, Re;
+function Lr() {
+  if (Re) return XA;
+  Re = 1;
+  const n = oA().getSymbolSize, A = 7;
   return XA.getPositions = function(t) {
-    const j = n(t);
+    const r = n(t);
     return [
       // top-left
       [0, 0],
       // top-right
-      [j - A, 0],
+      [r - A, 0],
       // bottom-left
-      [0, j - A]
+      [0, r - A]
     ];
   }, XA;
 }
-var ZA = {}, Ut;
-function Hj() {
-  return Ut || (Ut = 1, (function(n) {
+var ZA = {}, Ue;
+function Hr() {
+  return Ue || (Ue = 1, (function(n) {
     n.Patterns = {
       PATTERN000: 0,
       PATTERN001: 1,
@@ -1093,90 +1135,90 @@ function Hj() {
       N3: 40,
       N4: 10
     };
-    n.isValid = function(j) {
-      return j != null && j !== "" && !isNaN(j) && j >= 0 && j <= 7;
-    }, n.from = function(j) {
-      return n.isValid(j) ? parseInt(j, 10) : void 0;
-    }, n.getPenaltyN1 = function(j) {
-      const e = j.size;
-      let s = 0, i = 0, l = 0, u = null, c = null;
-      for (let d = 0; d < e; d++) {
-        i = l = 0, u = c = null;
-        for (let C = 0; C < e; C++) {
-          let k = j.get(d, C);
-          k === u ? i++ : (i >= 5 && (s += A.N1 + (i - 5)), u = k, i = 1), k = j.get(C, d), k === c ? l++ : (l >= 5 && (s += A.N1 + (l - 5)), c = k, l = 1);
+    n.isValid = function(r) {
+      return r != null && r !== "" && !isNaN(r) && r >= 0 && r <= 7;
+    }, n.from = function(r) {
+      return n.isValid(r) ? parseInt(r, 10) : void 0;
+    }, n.getPenaltyN1 = function(r) {
+      const o = r.size;
+      let i = 0, l = 0, a = 0, c = null, u = null;
+      for (let d = 0; d < o; d++) {
+        l = a = 0, c = u = null;
+        for (let f = 0; f < o; f++) {
+          let m = r.get(d, f);
+          m === c ? l++ : (l >= 5 && (i += A.N1 + (l - 5)), c = m, l = 1), m = r.get(f, d), m === u ? a++ : (a >= 5 && (i += A.N1 + (a - 5)), u = m, a = 1);
         }
-        i >= 5 && (s += A.N1 + (i - 5)), l >= 5 && (s += A.N1 + (l - 5));
+        l >= 5 && (i += A.N1 + (l - 5)), a >= 5 && (i += A.N1 + (a - 5));
       }
-      return s;
-    }, n.getPenaltyN2 = function(j) {
-      const e = j.size;
-      let s = 0;
-      for (let i = 0; i < e - 1; i++)
-        for (let l = 0; l < e - 1; l++) {
-          const u = j.get(i, l) + j.get(i, l + 1) + j.get(i + 1, l) + j.get(i + 1, l + 1);
-          (u === 4 || u === 0) && s++;
+      return i;
+    }, n.getPenaltyN2 = function(r) {
+      const o = r.size;
+      let i = 0;
+      for (let l = 0; l < o - 1; l++)
+        for (let a = 0; a < o - 1; a++) {
+          const c = r.get(l, a) + r.get(l, a + 1) + r.get(l + 1, a) + r.get(l + 1, a + 1);
+          (c === 4 || c === 0) && i++;
         }
-      return s * A.N2;
-    }, n.getPenaltyN3 = function(j) {
-      const e = j.size;
-      let s = 0, i = 0, l = 0;
-      for (let u = 0; u < e; u++) {
-        i = l = 0;
-        for (let c = 0; c < e; c++)
-          i = i << 1 & 2047 | j.get(u, c), c >= 10 && (i === 1488 || i === 93) && s++, l = l << 1 & 2047 | j.get(c, u), c >= 10 && (l === 1488 || l === 93) && s++;
+      return i * A.N2;
+    }, n.getPenaltyN3 = function(r) {
+      const o = r.size;
+      let i = 0, l = 0, a = 0;
+      for (let c = 0; c < o; c++) {
+        l = a = 0;
+        for (let u = 0; u < o; u++)
+          l = l << 1 & 2047 | r.get(c, u), u >= 10 && (l === 1488 || l === 93) && i++, a = a << 1 & 2047 | r.get(u, c), u >= 10 && (a === 1488 || a === 93) && i++;
       }
-      return s * A.N3;
-    }, n.getPenaltyN4 = function(j) {
-      let e = 0;
-      const s = j.data.length;
-      for (let l = 0; l < s; l++) e += j.data[l];
-      return Math.abs(Math.ceil(e * 100 / s / 5) - 10) * A.N4;
+      return i * A.N3;
+    }, n.getPenaltyN4 = function(r) {
+      let o = 0;
+      const i = r.data.length;
+      for (let a = 0; a < i; a++) o += r.data[a];
+      return Math.abs(Math.ceil(o * 100 / i / 5) - 10) * A.N4;
     };
-    function r(t, j, e) {
+    function e(t, r, o) {
       switch (t) {
         case n.Patterns.PATTERN000:
-          return (j + e) % 2 === 0;
+          return (r + o) % 2 === 0;
         case n.Patterns.PATTERN001:
-          return j % 2 === 0;
+          return r % 2 === 0;
         case n.Patterns.PATTERN010:
-          return e % 3 === 0;
+          return o % 3 === 0;
         case n.Patterns.PATTERN011:
-          return (j + e) % 3 === 0;
+          return (r + o) % 3 === 0;
         case n.Patterns.PATTERN100:
-          return (Math.floor(j / 2) + Math.floor(e / 3)) % 2 === 0;
+          return (Math.floor(r / 2) + Math.floor(o / 3)) % 2 === 0;
         case n.Patterns.PATTERN101:
-          return j * e % 2 + j * e % 3 === 0;
+          return r * o % 2 + r * o % 3 === 0;
         case n.Patterns.PATTERN110:
-          return (j * e % 2 + j * e % 3) % 2 === 0;
+          return (r * o % 2 + r * o % 3) % 2 === 0;
         case n.Patterns.PATTERN111:
-          return (j * e % 3 + (j + e) % 2) % 2 === 0;
+          return (r * o % 3 + (r + o) % 2) % 2 === 0;
         default:
           throw new Error("bad maskPattern:" + t);
       }
     }
-    n.applyMask = function(j, e) {
-      const s = e.size;
-      for (let i = 0; i < s; i++)
-        for (let l = 0; l < s; l++)
-          e.isReserved(l, i) || e.xor(l, i, r(j, l, i));
-    }, n.getBestMask = function(j, e) {
-      const s = Object.keys(n.Patterns).length;
-      let i = 0, l = 1 / 0;
-      for (let u = 0; u < s; u++) {
-        e(u), n.applyMask(u, j);
-        const c = n.getPenaltyN1(j) + n.getPenaltyN2(j) + n.getPenaltyN3(j) + n.getPenaltyN4(j);
-        n.applyMask(u, j), c < l && (l = c, i = u);
+    n.applyMask = function(r, o) {
+      const i = o.size;
+      for (let l = 0; l < i; l++)
+        for (let a = 0; a < i; a++)
+          o.isReserved(a, l) || o.xor(a, l, e(r, a, l));
+    }, n.getBestMask = function(r, o) {
+      const i = Object.keys(n.Patterns).length;
+      let l = 0, a = 1 / 0;
+      for (let c = 0; c < i; c++) {
+        o(c), n.applyMask(c, r);
+        const u = n.getPenaltyN1(r) + n.getPenaltyN2(r) + n.getPenaltyN3(r) + n.getPenaltyN4(r);
+        n.applyMask(c, r), u < a && (a = u, l = c);
       }
-      return i;
+      return l;
     };
   })(ZA)), ZA;
 }
-var wA = {}, Kt;
-function Fr() {
-  if (Kt) return wA;
-  Kt = 1;
-  const n = qt(), A = [
+var _A = {}, Ke;
+function yt() {
+  if (Ke) return _A;
+  Ke = 1;
+  const n = be(), A = [
     // L  M  Q  H
     1,
     1,
@@ -1338,7 +1380,7 @@ function Fr() {
     49,
     68,
     81
-  ], r = [
+  ], e = [
     // L  M  Q  H
     7,
     10,
@@ -1501,135 +1543,135 @@ function Fr() {
     2040,
     2430
   ];
-  return wA.getBlocksCount = function(j, e) {
-    switch (e) {
+  return _A.getBlocksCount = function(r, o) {
+    switch (o) {
       case n.L:
-        return A[(j - 1) * 4 + 0];
+        return A[(r - 1) * 4 + 0];
       case n.M:
-        return A[(j - 1) * 4 + 1];
+        return A[(r - 1) * 4 + 1];
       case n.Q:
-        return A[(j - 1) * 4 + 2];
+        return A[(r - 1) * 4 + 2];
       case n.H:
-        return A[(j - 1) * 4 + 3];
+        return A[(r - 1) * 4 + 3];
       default:
         return;
     }
-  }, wA.getTotalCodewordsCount = function(j, e) {
-    switch (e) {
+  }, _A.getTotalCodewordsCount = function(r, o) {
+    switch (o) {
       case n.L:
-        return r[(j - 1) * 4 + 0];
+        return e[(r - 1) * 4 + 0];
       case n.M:
-        return r[(j - 1) * 4 + 1];
+        return e[(r - 1) * 4 + 1];
       case n.Q:
-        return r[(j - 1) * 4 + 2];
+        return e[(r - 1) * 4 + 2];
       case n.H:
-        return r[(j - 1) * 4 + 3];
+        return e[(r - 1) * 4 + 3];
       default:
         return;
     }
-  }, wA;
+  }, _A;
 }
-var QA = {}, $A = {}, zt;
-function wj() {
-  if (zt) return $A;
-  zt = 1;
+var QA = {}, gA = {}, Ve;
+function Br() {
+  if (Ve) return gA;
+  Ve = 1;
   const n = new Uint8Array(512), A = new Uint8Array(256);
   return (function() {
     let t = 1;
-    for (let j = 0; j < 255; j++)
-      n[j] = t, A[t] = j, t <<= 1, t & 256 && (t ^= 285);
-    for (let j = 255; j < 512; j++)
-      n[j] = n[j - 255];
-  })(), $A.log = function(t) {
+    for (let r = 0; r < 255; r++)
+      n[r] = t, A[t] = r, t <<= 1, t & 256 && (t ^= 285);
+    for (let r = 255; r < 512; r++)
+      n[r] = n[r - 255];
+  })(), gA.log = function(t) {
     if (t < 1) throw new Error("log(" + t + ")");
     return A[t];
-  }, $A.exp = function(t) {
+  }, gA.exp = function(t) {
     return n[t];
-  }, $A.mul = function(t, j) {
-    return t === 0 || j === 0 ? 0 : n[A[t] + A[j]];
-  }, $A;
+  }, gA.mul = function(t, r) {
+    return t === 0 || r === 0 ? 0 : n[A[t] + A[r]];
+  }, gA;
 }
-var Vt;
-function Bj() {
-  return Vt || (Vt = 1, (function(n) {
-    const A = wj();
-    n.mul = function(t, j) {
-      const e = new Uint8Array(t.length + j.length - 1);
-      for (let s = 0; s < t.length; s++)
-        for (let i = 0; i < j.length; i++)
-          e[s + i] ^= A.mul(t[s], j[i]);
-      return e;
-    }, n.mod = function(t, j) {
-      let e = new Uint8Array(t);
-      for (; e.length - j.length >= 0; ) {
-        const s = e[0];
-        for (let l = 0; l < j.length; l++)
-          e[l] ^= A.mul(j[l], s);
-        let i = 0;
-        for (; i < e.length && e[i] === 0; ) i++;
-        e = e.slice(i);
+var We;
+function Jr() {
+  return We || (We = 1, (function(n) {
+    const A = Br();
+    n.mul = function(t, r) {
+      const o = new Uint8Array(t.length + r.length - 1);
+      for (let i = 0; i < t.length; i++)
+        for (let l = 0; l < r.length; l++)
+          o[i + l] ^= A.mul(t[i], r[l]);
+      return o;
+    }, n.mod = function(t, r) {
+      let o = new Uint8Array(t);
+      for (; o.length - r.length >= 0; ) {
+        const i = o[0];
+        for (let a = 0; a < r.length; a++)
+          o[a] ^= A.mul(r[a], i);
+        let l = 0;
+        for (; l < o.length && o[l] === 0; ) l++;
+        o = o.slice(l);
       }
-      return e;
+      return o;
     }, n.generateECPolynomial = function(t) {
-      let j = new Uint8Array([1]);
-      for (let e = 0; e < t; e++)
-        j = n.mul(j, new Uint8Array([1, A.exp(e)]));
-      return j;
+      let r = new Uint8Array([1]);
+      for (let o = 0; o < t; o++)
+        r = n.mul(r, new Uint8Array([1, A.exp(o)]));
+      return r;
     };
   })(QA)), QA;
 }
-var YA, Wt;
-function Jj() {
-  if (Wt) return YA;
-  Wt = 1;
-  const n = Bj();
-  function A(r) {
-    this.genPoly = void 0, this.degree = r, this.degree && this.initialize(this.degree);
+var YA, Xe;
+function Nr() {
+  if (Xe) return YA;
+  Xe = 1;
+  const n = Jr();
+  function A(e) {
+    this.genPoly = void 0, this.degree = e, this.degree && this.initialize(this.degree);
   }
   return A.prototype.initialize = function(t) {
     this.degree = t, this.genPoly = n.generateECPolynomial(this.degree);
   }, A.prototype.encode = function(t) {
     if (!this.genPoly)
       throw new Error("Encoder not initialized");
-    const j = new Uint8Array(t.length + this.degree);
-    j.set(t);
-    const e = n.mod(j, this.genPoly), s = this.degree - e.length;
-    if (s > 0) {
-      const i = new Uint8Array(this.degree);
-      return i.set(e, s), i;
+    const r = new Uint8Array(t.length + this.degree);
+    r.set(t);
+    const o = n.mod(r, this.genPoly), i = this.degree - o.length;
+    if (i > 0) {
+      const l = new Uint8Array(this.degree);
+      return l.set(o, i), l;
     }
-    return e;
+    return o;
   }, YA = A, YA;
 }
-var At = {}, tt = {}, rt = {}, Xt;
-function vr() {
-  return Xt || (Xt = 1, rt.isValid = function(A) {
+var Ae = {}, ee = {}, te = {}, Ze;
+function Gt() {
+  return Ze || (Ze = 1, te.isValid = function(A) {
     return !isNaN(A) && A >= 1 && A <= 40;
-  }), rt;
+  }), te;
 }
-var U = {}, Zt;
-function _r() {
-  if (Zt) return U;
-  Zt = 1;
+var R = {}, Qe;
+function Et() {
+  if (Qe) return R;
+  Qe = 1;
   const n = "[0-9]+", A = "[A-Z $%*+\\-./:]+";
-  let r = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
-  r = r.replace(/u/g, "\\u");
-  const t = "(?:(?![A-Z0-9 $%*+\\-./:]|" + r + `)(?:.|[\r
+  let e = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
+  e = e.replace(/u/g, "\\u");
+  const t = "(?:(?![A-Z0-9 $%*+\\-./:]|" + e + `)(?:.|[\r
 ]))+`;
-  U.KANJI = new RegExp(r, "g"), U.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g"), U.BYTE = new RegExp(t, "g"), U.NUMERIC = new RegExp(n, "g"), U.ALPHANUMERIC = new RegExp(A, "g");
-  const j = new RegExp("^" + r + "$"), e = new RegExp("^" + n + "$"), s = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
-  return U.testKanji = function(l) {
-    return j.test(l);
-  }, U.testNumeric = function(l) {
-    return e.test(l);
-  }, U.testAlphanumeric = function(l) {
-    return s.test(l);
-  }, U;
+  R.KANJI = new RegExp(e, "g"), R.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g"), R.BYTE = new RegExp(t, "g"), R.NUMERIC = new RegExp(n, "g"), R.ALPHANUMERIC = new RegExp(A, "g");
+  const r = new RegExp("^" + e + "$"), o = new RegExp("^" + n + "$"), i = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+  return R.testKanji = function(a) {
+    return r.test(a);
+  }, R.testNumeric = function(a) {
+    return o.test(a);
+  }, R.testAlphanumeric = function(a) {
+    return i.test(a);
+  }, R;
 }
-var Qt;
-function sA() {
-  return Qt || (Qt = 1, (function(n) {
-    const A = vr(), r = _r();
+var Ye;
+function iA() {
+  return Ye || (Ye = 1, (function(n) {
+    const A = Gt(), e = Et();
     n.NUMERIC = {
       id: "Numeric",
       bit: 1,
@@ -1648,23 +1690,23 @@ function sA() {
       ccBits: [8, 10, 12]
     }, n.MIXED = {
       bit: -1
-    }, n.getCharCountIndicator = function(e, s) {
-      if (!e.ccBits) throw new Error("Invalid mode: " + e);
-      if (!A.isValid(s))
-        throw new Error("Invalid version: " + s);
-      return s >= 1 && s < 10 ? e.ccBits[0] : s < 27 ? e.ccBits[1] : e.ccBits[2];
-    }, n.getBestModeForData = function(e) {
-      return r.testNumeric(e) ? n.NUMERIC : r.testAlphanumeric(e) ? n.ALPHANUMERIC : r.testKanji(e) ? n.KANJI : n.BYTE;
-    }, n.toString = function(e) {
-      if (e && e.id) return e.id;
+    }, n.getCharCountIndicator = function(o, i) {
+      if (!o.ccBits) throw new Error("Invalid mode: " + o);
+      if (!A.isValid(i))
+        throw new Error("Invalid version: " + i);
+      return i >= 1 && i < 10 ? o.ccBits[0] : i < 27 ? o.ccBits[1] : o.ccBits[2];
+    }, n.getBestModeForData = function(o) {
+      return e.testNumeric(o) ? n.NUMERIC : e.testAlphanumeric(o) ? n.ALPHANUMERIC : e.testKanji(o) ? n.KANJI : n.BYTE;
+    }, n.toString = function(o) {
+      if (o && o.id) return o.id;
       throw new Error("Invalid mode");
-    }, n.isValid = function(e) {
-      return e && e.bit && e.ccBits;
+    }, n.isValid = function(o) {
+      return o && o.bit && o.ccBits;
     };
-    function t(j) {
-      if (typeof j != "string")
+    function t(r) {
+      if (typeof r != "string")
         throw new Error("Param is not a string");
-      switch (j.toLowerCase()) {
+      switch (r.toLowerCase()) {
         case "numeric":
           return n.NUMERIC;
         case "alphanumeric":
@@ -1674,106 +1716,106 @@ function sA() {
         case "byte":
           return n.BYTE;
         default:
-          throw new Error("Unknown mode: " + j);
+          throw new Error("Unknown mode: " + r);
       }
     }
-    n.from = function(e, s) {
-      if (n.isValid(e))
-        return e;
+    n.from = function(o, i) {
+      if (n.isValid(o))
+        return o;
       try {
-        return t(e);
+        return t(o);
       } catch {
-        return s;
+        return i;
       }
     };
-  })(tt)), tt;
+  })(ee)), ee;
 }
-var Yt;
-function yj() {
-  return Yt || (Yt = 1, (function(n) {
-    const A = eA(), r = Fr(), t = qt(), j = sA(), e = vr(), s = 7973, i = A.getBCHDigit(s);
-    function l(C, k, $) {
-      for (let q = 1; q <= 40; q++)
-        if (k <= n.getCapacity(q, $, C))
-          return q;
+var At;
+function Dr() {
+  return At || (At = 1, (function(n) {
+    const A = oA(), e = yt(), t = be(), r = iA(), o = Gt(), i = 7973, l = A.getBCHDigit(i);
+    function a(f, m, b) {
+      for (let h = 1; h <= 40; h++)
+        if (m <= n.getCapacity(h, b, f))
+          return h;
     }
-    function u(C, k) {
-      return j.getCharCountIndicator(C, k) + 4;
+    function c(f, m) {
+      return r.getCharCountIndicator(f, m) + 4;
     }
-    function c(C, k) {
-      let $ = 0;
-      return C.forEach(function(q) {
-        const y = u(q.mode, k);
-        $ += y + q.getBitsLength();
-      }), $;
+    function u(f, m) {
+      let b = 0;
+      return f.forEach(function(h) {
+        const B = c(h.mode, m);
+        b += B + h.getBitsLength();
+      }), b;
     }
-    function d(C, k) {
-      for (let $ = 1; $ <= 40; $++)
-        if (c(C, $) <= n.getCapacity($, k, j.MIXED))
-          return $;
+    function d(f, m) {
+      for (let b = 1; b <= 40; b++)
+        if (u(f, b) <= n.getCapacity(b, m, r.MIXED))
+          return b;
     }
-    n.from = function(k, $) {
-      return e.isValid(k) ? parseInt(k, 10) : $;
-    }, n.getCapacity = function(k, $, q) {
-      if (!e.isValid(k))
+    n.from = function(m, b) {
+      return o.isValid(m) ? parseInt(m, 10) : b;
+    }, n.getCapacity = function(m, b, h) {
+      if (!o.isValid(m))
         throw new Error("Invalid QR Code version");
-      typeof q > "u" && (q = j.BYTE);
-      const y = A.getSymbolTotalCodewords(k), a = r.getTotalCodewordsCount(k, $), p = (y - a) * 8;
-      if (q === j.MIXED) return p;
-      const h = p - u(q, k);
-      switch (q) {
-        case j.NUMERIC:
-          return Math.floor(h / 10 * 3);
-        case j.ALPHANUMERIC:
-          return Math.floor(h / 11 * 2);
-        case j.KANJI:
-          return Math.floor(h / 13);
-        case j.BYTE:
+      typeof h > "u" && (h = r.BYTE);
+      const B = A.getSymbolTotalCodewords(m), q = e.getTotalCodewordsCount(m, b), _ = (B - q) * 8;
+      if (h === r.MIXED) return _;
+      const j = _ - c(h, m);
+      switch (h) {
+        case r.NUMERIC:
+          return Math.floor(j / 10 * 3);
+        case r.ALPHANUMERIC:
+          return Math.floor(j / 11 * 2);
+        case r.KANJI:
+          return Math.floor(j / 13);
+        case r.BYTE:
         default:
-          return Math.floor(h / 8);
+          return Math.floor(j / 8);
       }
-    }, n.getBestVersionForData = function(k, $) {
-      let q;
-      const y = t.from($, t.M);
-      if (Array.isArray(k)) {
-        if (k.length > 1)
-          return d(k, y);
-        if (k.length === 0)
+    }, n.getBestVersionForData = function(m, b) {
+      let h;
+      const B = t.from(b, t.M);
+      if (Array.isArray(m)) {
+        if (m.length > 1)
+          return d(m, B);
+        if (m.length === 0)
           return 1;
-        q = k[0];
+        h = m[0];
       } else
-        q = k;
-      return l(q.mode, q.getLength(), y);
-    }, n.getEncodedBits = function(k) {
-      if (!e.isValid(k) || k < 7)
+        h = m;
+      return a(h.mode, h.getLength(), B);
+    }, n.getEncodedBits = function(m) {
+      if (!o.isValid(m) || m < 7)
         throw new Error("Invalid QR Code version");
-      let $ = k << 12;
-      for (; A.getBCHDigit($) - i >= 0; )
-        $ ^= s << A.getBCHDigit($) - i;
-      return k << 12 | $;
+      let b = m << 12;
+      for (; A.getBCHDigit(b) - l >= 0; )
+        b ^= i << A.getBCHDigit(b) - l;
+      return m << 12 | b;
     };
-  })(At)), At;
+  })(Ae)), Ae;
 }
-var jt = {}, Ar;
-function Nj() {
-  if (Ar) return jt;
-  Ar = 1;
-  const n = eA(), A = 1335, r = 21522, t = n.getBCHDigit(A);
-  return jt.getEncodedBits = function(e, s) {
-    const i = e.bit << 3 | s;
-    let l = i << 10;
-    for (; n.getBCHDigit(l) - t >= 0; )
-      l ^= A << n.getBCHDigit(l) - t;
-    return (i << 10 | l) ^ r;
-  }, jt;
+var re = {}, et;
+function Ir() {
+  if (et) return re;
+  et = 1;
+  const n = oA(), A = 1335, e = 21522, t = n.getBCHDigit(A);
+  return re.getEncodedBits = function(o, i) {
+    const l = o.bit << 3 | i;
+    let a = l << 10;
+    for (; n.getBCHDigit(a) - t >= 0; )
+      a ^= A << n.getBCHDigit(a) - t;
+    return (l << 10 | a) ^ e;
+  }, re;
 }
-var nt = {}, et, tr;
-function Dj() {
-  if (tr) return et;
-  tr = 1;
-  const n = sA();
-  function A(r) {
-    this.mode = n.NUMERIC, this.data = r.toString();
+var ne = {}, oe, tt;
+function Sr() {
+  if (tt) return oe;
+  tt = 1;
+  const n = iA();
+  function A(e) {
+    this.mode = n.NUMERIC, this.data = e.toString();
   }
   return A.getBitsLength = function(t) {
     return 10 * Math.floor(t / 3) + (t % 3 ? t % 3 * 3 + 1 : 0);
@@ -1782,18 +1824,18 @@ function Dj() {
   }, A.prototype.getBitsLength = function() {
     return A.getBitsLength(this.data.length);
   }, A.prototype.write = function(t) {
-    let j, e, s;
-    for (j = 0; j + 3 <= this.data.length; j += 3)
-      e = this.data.substr(j, 3), s = parseInt(e, 10), t.put(s, 10);
-    const i = this.data.length - j;
-    i > 0 && (e = this.data.substr(j), s = parseInt(e, 10), t.put(s, i * 3 + 1));
-  }, et = A, et;
+    let r, o, i;
+    for (r = 0; r + 3 <= this.data.length; r += 3)
+      o = this.data.substr(r, 3), i = parseInt(o, 10), t.put(i, 10);
+    const l = this.data.length - r;
+    l > 0 && (o = this.data.substr(r), i = parseInt(o, 10), t.put(i, l * 3 + 1));
+  }, oe = A, oe;
 }
-var st, rr;
-function Ij() {
-  if (rr) return st;
-  rr = 1;
-  const n = sA(), A = [
+var ie, rt;
+function Or() {
+  if (rt) return ie;
+  rt = 1;
+  const n = iA(), A = [
     "0",
     "1",
     "2",
@@ -1840,31 +1882,31 @@ function Ij() {
     "/",
     ":"
   ];
-  function r(t) {
+  function e(t) {
     this.mode = n.ALPHANUMERIC, this.data = t;
   }
-  return r.getBitsLength = function(j) {
-    return 11 * Math.floor(j / 2) + 6 * (j % 2);
-  }, r.prototype.getLength = function() {
+  return e.getBitsLength = function(r) {
+    return 11 * Math.floor(r / 2) + 6 * (r % 2);
+  }, e.prototype.getLength = function() {
     return this.data.length;
-  }, r.prototype.getBitsLength = function() {
-    return r.getBitsLength(this.data.length);
-  }, r.prototype.write = function(j) {
-    let e;
-    for (e = 0; e + 2 <= this.data.length; e += 2) {
-      let s = A.indexOf(this.data[e]) * 45;
-      s += A.indexOf(this.data[e + 1]), j.put(s, 11);
+  }, e.prototype.getBitsLength = function() {
+    return e.getBitsLength(this.data.length);
+  }, e.prototype.write = function(r) {
+    let o;
+    for (o = 0; o + 2 <= this.data.length; o += 2) {
+      let i = A.indexOf(this.data[o]) * 45;
+      i += A.indexOf(this.data[o + 1]), r.put(i, 11);
     }
-    this.data.length % 2 && j.put(A.indexOf(this.data[e]), 6);
-  }, st = r, st;
+    this.data.length % 2 && r.put(A.indexOf(this.data[o]), 6);
+  }, ie = e, ie;
 }
-var it, jr;
-function Oj() {
-  if (jr) return it;
-  jr = 1;
-  const n = sA();
-  function A(r) {
-    this.mode = n.BYTE, typeof r == "string" ? this.data = new TextEncoder().encode(r) : this.data = new Uint8Array(r);
+var le, nt;
+function Mr() {
+  if (nt) return le;
+  nt = 1;
+  const n = iA();
+  function A(e) {
+    this.mode = n.BYTE, typeof e == "string" ? this.data = new TextEncoder().encode(e) : this.data = new Uint8Array(e);
   }
   return A.getBitsLength = function(t) {
     return t * 8;
@@ -1872,95 +1914,95 @@ function Oj() {
     return this.data.length;
   }, A.prototype.getBitsLength = function() {
     return A.getBitsLength(this.data.length);
-  }, A.prototype.write = function(r) {
-    for (let t = 0, j = this.data.length; t < j; t++)
-      r.put(this.data[t], 8);
-  }, it = A, it;
+  }, A.prototype.write = function(e) {
+    for (let t = 0, r = this.data.length; t < r; t++)
+      e.put(this.data[t], 8);
+  }, le = A, le;
 }
-var lt, nr;
-function Sj() {
-  if (nr) return lt;
-  nr = 1;
-  const n = sA(), A = eA();
-  function r(t) {
+var ae, ot;
+function Pr() {
+  if (ot) return ae;
+  ot = 1;
+  const n = iA(), A = oA();
+  function e(t) {
     this.mode = n.KANJI, this.data = t;
   }
-  return r.getBitsLength = function(j) {
-    return j * 13;
-  }, r.prototype.getLength = function() {
+  return e.getBitsLength = function(r) {
+    return r * 13;
+  }, e.prototype.getLength = function() {
     return this.data.length;
-  }, r.prototype.getBitsLength = function() {
-    return r.getBitsLength(this.data.length);
-  }, r.prototype.write = function(t) {
-    let j;
-    for (j = 0; j < this.data.length; j++) {
-      let e = A.toSJIS(this.data[j]);
-      if (e >= 33088 && e <= 40956)
-        e -= 33088;
-      else if (e >= 57408 && e <= 60351)
-        e -= 49472;
+  }, e.prototype.getBitsLength = function() {
+    return e.getBitsLength(this.data.length);
+  }, e.prototype.write = function(t) {
+    let r;
+    for (r = 0; r < this.data.length; r++) {
+      let o = A.toSJIS(this.data[r]);
+      if (o >= 33088 && o <= 40956)
+        o -= 33088;
+      else if (o >= 57408 && o <= 60351)
+        o -= 49472;
       else
         throw new Error(
-          "Invalid SJIS character: " + this.data[j] + `
+          "Invalid SJIS character: " + this.data[r] + `
 Make sure your charset is UTF-8`
         );
-      e = (e >>> 8 & 255) * 192 + (e & 255), t.put(e, 13);
+      o = (o >>> 8 & 255) * 192 + (o & 255), t.put(o, 13);
     }
-  }, lt = r, lt;
+  }, ae = e, ae;
 }
-var ot = { exports: {} }, er;
-function Mj() {
-  return er || (er = 1, (function(n) {
+var se = { exports: {} }, it;
+function zr() {
+  return it || (it = 1, (function(n) {
     var A = {
-      single_source_shortest_paths: function(r, t, j) {
-        var e = {}, s = {};
-        s[t] = 0;
-        var i = A.PriorityQueue.make();
-        i.push(t, 0);
-        for (var l, u, c, d, C, k, $, q, y; !i.empty(); ) {
-          l = i.pop(), u = l.value, d = l.cost, C = r[u] || {};
-          for (c in C)
-            C.hasOwnProperty(c) && (k = C[c], $ = d + k, q = s[c], y = typeof s[c] > "u", (y || q > $) && (s[c] = $, i.push(c, $), e[c] = u));
+      single_source_shortest_paths: function(e, t, r) {
+        var o = {}, i = {};
+        i[t] = 0;
+        var l = A.PriorityQueue.make();
+        l.push(t, 0);
+        for (var a, c, u, d, f, m, b, h, B; !l.empty(); ) {
+          a = l.pop(), c = a.value, d = a.cost, f = e[c] || {};
+          for (u in f)
+            f.hasOwnProperty(u) && (m = f[u], b = d + m, h = i[u], B = typeof i[u] > "u", (B || h > b) && (i[u] = b, l.push(u, b), o[u] = c));
         }
-        if (typeof j < "u" && typeof s[j] > "u") {
-          var a = ["Could not find a path from ", t, " to ", j, "."].join("");
-          throw new Error(a);
+        if (typeof r < "u" && typeof i[r] > "u") {
+          var q = ["Could not find a path from ", t, " to ", r, "."].join("");
+          throw new Error(q);
         }
-        return e;
+        return o;
       },
-      extract_shortest_path_from_predecessor_list: function(r, t) {
-        for (var j = [], e = t; e; )
-          j.push(e), r[e], e = r[e];
-        return j.reverse(), j;
+      extract_shortest_path_from_predecessor_list: function(e, t) {
+        for (var r = [], o = t; o; )
+          r.push(o), e[o], o = e[o];
+        return r.reverse(), r;
       },
-      find_path: function(r, t, j) {
-        var e = A.single_source_shortest_paths(r, t, j);
+      find_path: function(e, t, r) {
+        var o = A.single_source_shortest_paths(e, t, r);
         return A.extract_shortest_path_from_predecessor_list(
-          e,
-          j
+          o,
+          r
         );
       },
       /**
        * A very naive priority queue implementation.
        */
       PriorityQueue: {
-        make: function(r) {
-          var t = A.PriorityQueue, j = {}, e;
-          r = r || {};
-          for (e in t)
-            t.hasOwnProperty(e) && (j[e] = t[e]);
-          return j.queue = [], j.sorter = r.sorter || t.default_sorter, j;
+        make: function(e) {
+          var t = A.PriorityQueue, r = {}, o;
+          e = e || {};
+          for (o in t)
+            t.hasOwnProperty(o) && (r[o] = t[o]);
+          return r.queue = [], r.sorter = e.sorter || t.default_sorter, r;
         },
-        default_sorter: function(r, t) {
-          return r.cost - t.cost;
+        default_sorter: function(e, t) {
+          return e.cost - t.cost;
         },
         /**
          * Add a new item to the queue and ensure the highest priority element
          * is at the front of the queue.
          */
-        push: function(r, t) {
-          var j = { value: r, cost: t };
-          this.queue.push(j), this.queue.sort(this.sorter);
+        push: function(e, t) {
+          var r = { value: e, cost: t };
+          this.queue.push(r), this.queue.sort(this.sorter);
         },
         /**
          * Return the highest priority element in the queue.
@@ -1974,307 +2016,307 @@ function Mj() {
       }
     };
     n.exports = A;
-  })(ot)), ot.exports;
+  })(se)), se.exports;
 }
-var sr;
-function xj() {
-  return sr || (sr = 1, (function(n) {
-    const A = sA(), r = Dj(), t = Ij(), j = Oj(), e = Sj(), s = _r(), i = eA(), l = Mj();
-    function u(a) {
-      return unescape(encodeURIComponent(a)).length;
+var lt;
+function Tr() {
+  return lt || (lt = 1, (function(n) {
+    const A = iA(), e = Sr(), t = Or(), r = Mr(), o = Pr(), i = Et(), l = oA(), a = zr();
+    function c(q) {
+      return unescape(encodeURIComponent(q)).length;
     }
-    function c(a, p, h) {
-      const m = [];
-      let v;
-      for (; (v = a.exec(h)) !== null; )
-        m.push({
-          data: v[0],
-          index: v.index,
-          mode: p,
-          length: v[0].length
+    function u(q, _, j) {
+      const g = [];
+      let x;
+      for (; (x = q.exec(j)) !== null; )
+        g.push({
+          data: x[0],
+          index: x.index,
+          mode: _,
+          length: x[0].length
         });
-      return m;
+      return g;
     }
-    function d(a) {
-      const p = c(s.NUMERIC, A.NUMERIC, a), h = c(s.ALPHANUMERIC, A.ALPHANUMERIC, a);
-      let m, v;
-      return i.isKanjiModeEnabled() ? (m = c(s.BYTE, A.BYTE, a), v = c(s.KANJI, A.KANJI, a)) : (m = c(s.BYTE_KANJI, A.BYTE, a), v = []), p.concat(h, m, v).sort(function(F, b) {
-        return F.index - b.index;
-      }).map(function(F) {
+    function d(q) {
+      const _ = u(i.NUMERIC, A.NUMERIC, q), j = u(i.ALPHANUMERIC, A.ALPHANUMERIC, q);
+      let g, x;
+      return l.isKanjiModeEnabled() ? (g = u(i.BYTE, A.BYTE, q), x = u(i.KANJI, A.KANJI, q)) : (g = u(i.BYTE_KANJI, A.BYTE, q), x = []), _.concat(j, g, x).sort(function(p, C) {
+        return p.index - C.index;
+      }).map(function(p) {
         return {
-          data: F.data,
-          mode: F.mode,
-          length: F.length
+          data: p.data,
+          mode: p.mode,
+          length: p.length
         };
       });
     }
-    function C(a, p) {
-      switch (p) {
+    function f(q, _) {
+      switch (_) {
         case A.NUMERIC:
-          return r.getBitsLength(a);
+          return e.getBitsLength(q);
         case A.ALPHANUMERIC:
-          return t.getBitsLength(a);
+          return t.getBitsLength(q);
         case A.KANJI:
-          return e.getBitsLength(a);
+          return o.getBitsLength(q);
         case A.BYTE:
-          return j.getBitsLength(a);
+          return r.getBitsLength(q);
       }
     }
-    function k(a) {
-      return a.reduce(function(p, h) {
-        const m = p.length - 1 >= 0 ? p[p.length - 1] : null;
-        return m && m.mode === h.mode ? (p[p.length - 1].data += h.data, p) : (p.push(h), p);
+    function m(q) {
+      return q.reduce(function(_, j) {
+        const g = _.length - 1 >= 0 ? _[_.length - 1] : null;
+        return g && g.mode === j.mode ? (_[_.length - 1].data += j.data, _) : (_.push(j), _);
       }, []);
     }
-    function $(a) {
-      const p = [];
-      for (let h = 0; h < a.length; h++) {
-        const m = a[h];
-        switch (m.mode) {
+    function b(q) {
+      const _ = [];
+      for (let j = 0; j < q.length; j++) {
+        const g = q[j];
+        switch (g.mode) {
           case A.NUMERIC:
-            p.push([
-              m,
-              { data: m.data, mode: A.ALPHANUMERIC, length: m.length },
-              { data: m.data, mode: A.BYTE, length: m.length }
+            _.push([
+              g,
+              { data: g.data, mode: A.ALPHANUMERIC, length: g.length },
+              { data: g.data, mode: A.BYTE, length: g.length }
             ]);
             break;
           case A.ALPHANUMERIC:
-            p.push([
-              m,
-              { data: m.data, mode: A.BYTE, length: m.length }
+            _.push([
+              g,
+              { data: g.data, mode: A.BYTE, length: g.length }
             ]);
             break;
           case A.KANJI:
-            p.push([
-              m,
-              { data: m.data, mode: A.BYTE, length: u(m.data) }
+            _.push([
+              g,
+              { data: g.data, mode: A.BYTE, length: c(g.data) }
             ]);
             break;
           case A.BYTE:
-            p.push([
-              { data: m.data, mode: A.BYTE, length: u(m.data) }
+            _.push([
+              { data: g.data, mode: A.BYTE, length: c(g.data) }
             ]);
         }
       }
-      return p;
+      return _;
     }
-    function q(a, p) {
-      const h = {}, m = { start: {} };
-      let v = ["start"];
-      for (let f = 0; f < a.length; f++) {
-        const F = a[f], b = [];
-        for (let G = 0; G < F.length; G++) {
-          const w = F[G], _ = "" + f + G;
-          b.push(_), h[_] = { node: w, lastCount: 0 }, m[_] = {};
-          for (let H = 0; H < v.length; H++) {
-            const L = v[H];
-            h[L] && h[L].node.mode === w.mode ? (m[L][_] = C(h[L].lastCount + w.length, w.mode) - C(h[L].lastCount, w.mode), h[L].lastCount += w.length) : (h[L] && (h[L].lastCount = w.length), m[L][_] = C(w.length, w.mode) + 4 + A.getCharCountIndicator(w.mode, p));
+    function h(q, _) {
+      const j = {}, g = { start: {} };
+      let x = ["start"];
+      for (let k = 0; k < q.length; k++) {
+        const p = q[k], C = [];
+        for (let v = 0; v < p.length; v++) {
+          const F = p[v], y = "" + k + v;
+          C.push(y), j[y] = { node: F, lastCount: 0 }, g[y] = {};
+          for (let E = 0; E < x.length; E++) {
+            const G = x[E];
+            j[G] && j[G].node.mode === F.mode ? (g[G][y] = f(j[G].lastCount + F.length, F.mode) - f(j[G].lastCount, F.mode), j[G].lastCount += F.length) : (j[G] && (j[G].lastCount = F.length), g[G][y] = f(F.length, F.mode) + 4 + A.getCharCountIndicator(F.mode, _));
           }
         }
-        v = b;
+        x = C;
       }
-      for (let f = 0; f < v.length; f++)
-        m[v[f]].end = 0;
-      return { map: m, table: h };
+      for (let k = 0; k < x.length; k++)
+        g[x[k]].end = 0;
+      return { map: g, table: j };
     }
-    function y(a, p) {
-      let h;
-      const m = A.getBestModeForData(a);
-      if (h = A.from(p, m), h !== A.BYTE && h.bit < m.bit)
-        throw new Error('"' + a + '" cannot be encoded with mode ' + A.toString(h) + `.
- Suggested mode is: ` + A.toString(m));
-      switch (h === A.KANJI && !i.isKanjiModeEnabled() && (h = A.BYTE), h) {
+    function B(q, _) {
+      let j;
+      const g = A.getBestModeForData(q);
+      if (j = A.from(_, g), j !== A.BYTE && j.bit < g.bit)
+        throw new Error('"' + q + '" cannot be encoded with mode ' + A.toString(j) + `.
+ Suggested mode is: ` + A.toString(g));
+      switch (j === A.KANJI && !l.isKanjiModeEnabled() && (j = A.BYTE), j) {
         case A.NUMERIC:
-          return new r(a);
+          return new e(q);
         case A.ALPHANUMERIC:
-          return new t(a);
+          return new t(q);
         case A.KANJI:
-          return new e(a);
+          return new o(q);
         case A.BYTE:
-          return new j(a);
+          return new r(q);
       }
     }
-    n.fromArray = function(p) {
-      return p.reduce(function(h, m) {
-        return typeof m == "string" ? h.push(y(m, null)) : m.data && h.push(y(m.data, m.mode)), h;
+    n.fromArray = function(_) {
+      return _.reduce(function(j, g) {
+        return typeof g == "string" ? j.push(B(g, null)) : g.data && j.push(B(g.data, g.mode)), j;
       }, []);
-    }, n.fromString = function(p, h) {
-      const m = d(p, i.isKanjiModeEnabled()), v = $(m), f = q(v, h), F = l.find_path(f.map, "start", "end"), b = [];
-      for (let G = 1; G < F.length - 1; G++)
-        b.push(f.table[F[G]].node);
-      return n.fromArray(k(b));
-    }, n.rawSplit = function(p) {
+    }, n.fromString = function(_, j) {
+      const g = d(_, l.isKanjiModeEnabled()), x = b(g), k = h(x, j), p = a.find_path(k.map, "start", "end"), C = [];
+      for (let v = 1; v < p.length - 1; v++)
+        C.push(k.table[p[v]].node);
+      return n.fromArray(m(C));
+    }, n.rawSplit = function(_) {
       return n.fromArray(
-        d(p, i.isKanjiModeEnabled())
+        d(_, l.isKanjiModeEnabled())
       );
     };
-  })(nt)), nt;
+  })(ne)), ne;
 }
-var ir;
-function Pj() {
-  if (ir) return UA;
-  ir = 1;
-  const n = eA(), A = qt(), r = vj(), t = _j(), j = Lj(), e = bj(), s = Hj(), i = Fr(), l = Jj(), u = yj(), c = Nj(), d = sA(), C = xj();
-  function k(f, F) {
-    const b = f.size, G = e.getPositions(F);
-    for (let w = 0; w < G.length; w++) {
-      const _ = G[w][0], H = G[w][1];
-      for (let L = -1; L <= 7; L++)
-        if (!(_ + L <= -1 || b <= _ + L))
-          for (let B = -1; B <= 7; B++)
-            H + B <= -1 || b <= H + B || (L >= 0 && L <= 6 && (B === 0 || B === 6) || B >= 0 && B <= 6 && (L === 0 || L === 6) || L >= 2 && L <= 4 && B >= 2 && B <= 4 ? f.set(_ + L, H + B, !0, !0) : f.set(_ + L, H + B, !1, !0));
+var at;
+function Rr() {
+  if (at) return RA;
+  at = 1;
+  const n = oA(), A = be(), e = xr(), t = Fr(), r = _r(), o = Lr(), i = Hr(), l = yt(), a = Nr(), c = Dr(), u = Ir(), d = iA(), f = Tr();
+  function m(k, p) {
+    const C = k.size, v = o.getPositions(p);
+    for (let F = 0; F < v.length; F++) {
+      const y = v[F][0], E = v[F][1];
+      for (let G = -1; G <= 7; G++)
+        if (!(y + G <= -1 || C <= y + G))
+          for (let H = -1; H <= 7; H++)
+            E + H <= -1 || C <= E + H || (G >= 0 && G <= 6 && (H === 0 || H === 6) || H >= 0 && H <= 6 && (G === 0 || G === 6) || G >= 2 && G <= 4 && H >= 2 && H <= 4 ? k.set(y + G, E + H, !0, !0) : k.set(y + G, E + H, !1, !0));
     }
   }
-  function $(f) {
-    const F = f.size;
-    for (let b = 8; b < F - 8; b++) {
-      const G = b % 2 === 0;
-      f.set(b, 6, G, !0), f.set(6, b, G, !0);
+  function b(k) {
+    const p = k.size;
+    for (let C = 8; C < p - 8; C++) {
+      const v = C % 2 === 0;
+      k.set(C, 6, v, !0), k.set(6, C, v, !0);
     }
   }
-  function q(f, F) {
-    const b = j.getPositions(F);
-    for (let G = 0; G < b.length; G++) {
-      const w = b[G][0], _ = b[G][1];
-      for (let H = -2; H <= 2; H++)
-        for (let L = -2; L <= 2; L++)
-          H === -2 || H === 2 || L === -2 || L === 2 || H === 0 && L === 0 ? f.set(w + H, _ + L, !0, !0) : f.set(w + H, _ + L, !1, !0);
+  function h(k, p) {
+    const C = r.getPositions(p);
+    for (let v = 0; v < C.length; v++) {
+      const F = C[v][0], y = C[v][1];
+      for (let E = -2; E <= 2; E++)
+        for (let G = -2; G <= 2; G++)
+          E === -2 || E === 2 || G === -2 || G === 2 || E === 0 && G === 0 ? k.set(F + E, y + G, !0, !0) : k.set(F + E, y + G, !1, !0);
     }
   }
-  function y(f, F) {
-    const b = f.size, G = u.getEncodedBits(F);
-    let w, _, H;
-    for (let L = 0; L < 18; L++)
-      w = Math.floor(L / 3), _ = L % 3 + b - 8 - 3, H = (G >> L & 1) === 1, f.set(w, _, H, !0), f.set(_, w, H, !0);
+  function B(k, p) {
+    const C = k.size, v = c.getEncodedBits(p);
+    let F, y, E;
+    for (let G = 0; G < 18; G++)
+      F = Math.floor(G / 3), y = G % 3 + C - 8 - 3, E = (v >> G & 1) === 1, k.set(F, y, E, !0), k.set(y, F, E, !0);
   }
-  function a(f, F, b) {
-    const G = f.size, w = c.getEncodedBits(F, b);
-    let _, H;
-    for (_ = 0; _ < 15; _++)
-      H = (w >> _ & 1) === 1, _ < 6 ? f.set(_, 8, H, !0) : _ < 8 ? f.set(_ + 1, 8, H, !0) : f.set(G - 15 + _, 8, H, !0), _ < 8 ? f.set(8, G - _ - 1, H, !0) : _ < 9 ? f.set(8, 15 - _ - 1 + 1, H, !0) : f.set(8, 15 - _ - 1, H, !0);
-    f.set(G - 8, 8, 1, !0);
+  function q(k, p, C) {
+    const v = k.size, F = u.getEncodedBits(p, C);
+    let y, E;
+    for (y = 0; y < 15; y++)
+      E = (F >> y & 1) === 1, y < 6 ? k.set(y, 8, E, !0) : y < 8 ? k.set(y + 1, 8, E, !0) : k.set(v - 15 + y, 8, E, !0), y < 8 ? k.set(8, v - y - 1, E, !0) : y < 9 ? k.set(8, 15 - y - 1 + 1, E, !0) : k.set(8, 15 - y - 1, E, !0);
+    k.set(v - 8, 8, 1, !0);
   }
-  function p(f, F) {
-    const b = f.size;
-    let G = -1, w = b - 1, _ = 7, H = 0;
-    for (let L = b - 1; L > 0; L -= 2)
-      for (L === 6 && L--; ; ) {
-        for (let B = 0; B < 2; B++)
-          if (!f.isReserved(w, L - B)) {
+  function _(k, p) {
+    const C = k.size;
+    let v = -1, F = C - 1, y = 7, E = 0;
+    for (let G = C - 1; G > 0; G -= 2)
+      for (G === 6 && G--; ; ) {
+        for (let H = 0; H < 2; H++)
+          if (!k.isReserved(F, G - H)) {
             let P = !1;
-            H < F.length && (P = (F[H] >>> _ & 1) === 1), f.set(w, L - B, P), _--, _ === -1 && (H++, _ = 7);
+            E < p.length && (P = (p[E] >>> y & 1) === 1), k.set(F, G - H, P), y--, y === -1 && (E++, y = 7);
           }
-        if (w += G, w < 0 || b <= w) {
-          w -= G, G = -G;
+        if (F += v, F < 0 || C <= F) {
+          F -= v, v = -v;
           break;
         }
       }
   }
-  function h(f, F, b) {
-    const G = new r();
-    b.forEach(function(B) {
-      G.put(B.mode.bit, 4), G.put(B.getLength(), d.getCharCountIndicator(B.mode, f)), B.write(G);
+  function j(k, p, C) {
+    const v = new e();
+    C.forEach(function(H) {
+      v.put(H.mode.bit, 4), v.put(H.getLength(), d.getCharCountIndicator(H.mode, k)), H.write(v);
     });
-    const w = n.getSymbolTotalCodewords(f), _ = i.getTotalCodewordsCount(f, F), H = (w - _) * 8;
-    for (G.getLengthInBits() + 4 <= H && G.put(0, 4); G.getLengthInBits() % 8 !== 0; )
-      G.putBit(0);
-    const L = (H - G.getLengthInBits()) / 8;
-    for (let B = 0; B < L; B++)
-      G.put(B % 2 ? 17 : 236, 8);
-    return m(G, f, F);
+    const F = n.getSymbolTotalCodewords(k), y = l.getTotalCodewordsCount(k, p), E = (F - y) * 8;
+    for (v.getLengthInBits() + 4 <= E && v.put(0, 4); v.getLengthInBits() % 8 !== 0; )
+      v.putBit(0);
+    const G = (E - v.getLengthInBits()) / 8;
+    for (let H = 0; H < G; H++)
+      v.put(H % 2 ? 17 : 236, 8);
+    return g(v, k, p);
   }
-  function m(f, F, b) {
-    const G = n.getSymbolTotalCodewords(F), w = i.getTotalCodewordsCount(F, b), _ = G - w, H = i.getBlocksCount(F, b), L = G % H, B = H - L, P = Math.floor(G / H), X = Math.floor(_ / H), vA = X + 1, hA = P - X, xA = new l(hA);
-    let CA = 0;
-    const R = new Array(H), _A = new Array(H);
+  function g(k, p, C) {
+    const v = n.getSymbolTotalCodewords(p), F = l.getTotalCodewordsCount(p, C), y = v - F, E = l.getBlocksCount(p, C), G = v % E, H = E - G, P = Math.floor(v / E), X = Math.floor(y / E), yA = X + 1, hA = P - X, MA = new a(hA);
+    let mA = 0;
+    const T = new Array(E), GA = new Array(E);
     let Z = 0;
-    const PA = new Uint8Array(f.buffer);
-    for (let Q = 0; Q < H; Q++) {
-      const iA = Q < B ? X : vA;
-      R[Q] = PA.slice(CA, CA + iA), _A[Q] = xA.encode(R[Q]), CA += iA, Z = Math.max(Z, iA);
+    const PA = new Uint8Array(k.buffer);
+    for (let Q = 0; Q < E; Q++) {
+      const lA = Q < H ? X : yA;
+      T[Q] = PA.slice(mA, mA + lA), GA[Q] = MA.encode(T[Q]), mA += lA, Z = Math.max(Z, lA);
     }
-    const pA = new Uint8Array(G);
-    let LA = 0, S, M;
+    const fA = new Uint8Array(v);
+    let EA = 0, S, O;
     for (S = 0; S < Z; S++)
-      for (M = 0; M < H; M++)
-        S < R[M].length && (pA[LA++] = R[M][S]);
+      for (O = 0; O < E; O++)
+        S < T[O].length && (fA[EA++] = T[O][S]);
     for (S = 0; S < hA; S++)
-      for (M = 0; M < H; M++)
-        pA[LA++] = _A[M][S];
-    return pA;
+      for (O = 0; O < E; O++)
+        fA[EA++] = GA[O][S];
+    return fA;
   }
-  function v(f, F, b, G) {
-    let w;
-    if (Array.isArray(f))
-      w = C.fromArray(f);
-    else if (typeof f == "string") {
-      let P = F;
+  function x(k, p, C, v) {
+    let F;
+    if (Array.isArray(k))
+      F = f.fromArray(k);
+    else if (typeof k == "string") {
+      let P = p;
       if (!P) {
-        const X = C.rawSplit(f);
-        P = u.getBestVersionForData(X, b);
+        const X = f.rawSplit(k);
+        P = c.getBestVersionForData(X, C);
       }
-      w = C.fromString(f, P || 40);
+      F = f.fromString(k, P || 40);
     } else
       throw new Error("Invalid data");
-    const _ = u.getBestVersionForData(w, b);
-    if (!_)
+    const y = c.getBestVersionForData(F, C);
+    if (!y)
       throw new Error("The amount of data is too big to be stored in a QR Code");
-    if (!F)
-      F = _;
-    else if (F < _)
+    if (!p)
+      p = y;
+    else if (p < y)
       throw new Error(
         `
 The chosen QR Code version cannot contain this amount of data.
-Minimum version required to store current data is: ` + _ + `.
+Minimum version required to store current data is: ` + y + `.
 `
       );
-    const H = h(F, b, w), L = n.getSymbolSize(F), B = new t(L);
-    return k(B, F), $(B), q(B, F), a(B, b, 0), F >= 7 && y(B, F), p(B, H), isNaN(G) && (G = s.getBestMask(
-      B,
-      a.bind(null, B, b)
-    )), s.applyMask(G, B), a(B, b, G), {
-      modules: B,
-      version: F,
-      errorCorrectionLevel: b,
-      maskPattern: G,
-      segments: w
+    const E = j(p, C, F), G = n.getSymbolSize(p), H = new t(G);
+    return m(H, p), b(H), h(H, p), q(H, C, 0), p >= 7 && B(H, p), _(H, E), isNaN(v) && (v = i.getBestMask(
+      H,
+      q.bind(null, H, C)
+    )), i.applyMask(v, H), q(H, C, v), {
+      modules: H,
+      version: p,
+      errorCorrectionLevel: C,
+      maskPattern: v,
+      segments: F
     };
   }
-  return UA.create = function(F, b) {
-    if (typeof F > "u" || F === "")
+  return RA.create = function(p, C) {
+    if (typeof p > "u" || p === "")
       throw new Error("No input text");
-    let G = A.M, w, _;
-    return typeof b < "u" && (G = A.from(b.errorCorrectionLevel, A.M), w = u.from(b.version), _ = s.from(b.maskPattern), b.toSJISFunc && n.setToSJISFunction(b.toSJISFunc)), v(F, w, G, _);
-  }, UA;
+    let v = A.M, F, y;
+    return typeof C < "u" && (v = A.from(C.errorCorrectionLevel, A.M), F = c.from(C.version), y = i.from(C.maskPattern), C.toSJISFunc && n.setToSJISFunction(C.toSJISFunc)), x(p, F, v, y);
+  }, RA;
 }
-var at = {}, ut = {}, lr;
-function Lr() {
-  return lr || (lr = 1, (function(n) {
-    function A(r) {
-      if (typeof r == "number" && (r = r.toString()), typeof r != "string")
+var je = {}, ce = {}, st;
+function xt() {
+  return st || (st = 1, (function(n) {
+    function A(e) {
+      if (typeof e == "number" && (e = e.toString()), typeof e != "string")
         throw new Error("Color should be defined as hex string");
-      let t = r.slice().replace("#", "").split("");
+      let t = e.slice().replace("#", "").split("");
       if (t.length < 3 || t.length === 5 || t.length > 8)
-        throw new Error("Invalid hex color: " + r);
-      (t.length === 3 || t.length === 4) && (t = Array.prototype.concat.apply([], t.map(function(e) {
-        return [e, e];
+        throw new Error("Invalid hex color: " + e);
+      (t.length === 3 || t.length === 4) && (t = Array.prototype.concat.apply([], t.map(function(o) {
+        return [o, o];
       }))), t.length === 6 && t.push("F", "F");
-      const j = parseInt(t.join(""), 16);
+      const r = parseInt(t.join(""), 16);
       return {
-        r: j >> 24 & 255,
-        g: j >> 16 & 255,
-        b: j >> 8 & 255,
-        a: j & 255,
+        r: r >> 24 & 255,
+        g: r >> 16 & 255,
+        b: r >> 8 & 255,
+        a: r & 255,
         hex: "#" + t.slice(0, 6).join("")
       };
     }
     n.getOptions = function(t) {
       t || (t = {}), t.color || (t.color = {});
-      const j = typeof t.margin > "u" || t.margin === null || t.margin < 0 ? 4 : t.margin, e = t.width && t.width >= 21 ? t.width : void 0, s = t.scale || 4;
+      const r = typeof t.margin > "u" || t.margin === null || t.margin < 0 ? 4 : t.margin, o = t.width && t.width >= 21 ? t.width : void 0, i = t.scale || 4;
       return {
-        width: e,
-        scale: e ? 4 : s,
-        margin: j,
+        width: o,
+        scale: o ? 4 : i,
+        margin: r,
         color: {
           dark: A(t.color.dark || "#000000ff"),
           light: A(t.color.light || "#ffffffff")
@@ -2282,31 +2324,31 @@ function Lr() {
         type: t.type,
         rendererOpts: t.rendererOpts || {}
       };
-    }, n.getScale = function(t, j) {
-      return j.width && j.width >= t + j.margin * 2 ? j.width / (t + j.margin * 2) : j.scale;
-    }, n.getImageWidth = function(t, j) {
-      const e = n.getScale(t, j);
-      return Math.floor((t + j.margin * 2) * e);
-    }, n.qrToImageData = function(t, j, e) {
-      const s = j.modules.size, i = j.modules.data, l = n.getScale(s, e), u = Math.floor((s + e.margin * 2) * l), c = e.margin * l, d = [e.color.light, e.color.dark];
-      for (let C = 0; C < u; C++)
-        for (let k = 0; k < u; k++) {
-          let $ = (C * u + k) * 4, q = e.color.light;
-          if (C >= c && k >= c && C < u - c && k < u - c) {
-            const y = Math.floor((C - c) / l), a = Math.floor((k - c) / l);
-            q = d[i[y * s + a] ? 1 : 0];
+    }, n.getScale = function(t, r) {
+      return r.width && r.width >= t + r.margin * 2 ? r.width / (t + r.margin * 2) : r.scale;
+    }, n.getImageWidth = function(t, r) {
+      const o = n.getScale(t, r);
+      return Math.floor((t + r.margin * 2) * o);
+    }, n.qrToImageData = function(t, r, o) {
+      const i = r.modules.size, l = r.modules.data, a = n.getScale(i, o), c = Math.floor((i + o.margin * 2) * a), u = o.margin * a, d = [o.color.light, o.color.dark];
+      for (let f = 0; f < c; f++)
+        for (let m = 0; m < c; m++) {
+          let b = (f * c + m) * 4, h = o.color.light;
+          if (f >= u && m >= u && f < c - u && m < c - u) {
+            const B = Math.floor((f - u) / a), q = Math.floor((m - u) / a);
+            h = d[l[B * i + q] ? 1 : 0];
           }
-          t[$++] = q.r, t[$++] = q.g, t[$++] = q.b, t[$] = q.a;
+          t[b++] = h.r, t[b++] = h.g, t[b++] = h.b, t[b] = h.a;
         }
     };
-  })(ut)), ut;
+  })(ce)), ce;
 }
-var or;
-function Tj() {
-  return or || (or = 1, (function(n) {
-    const A = Lr();
-    function r(j, e, s) {
-      j.clearRect(0, 0, e.width, e.height), e.style || (e.style = {}), e.height = s, e.width = s, e.style.height = s + "px", e.style.width = s + "px";
+var jt;
+function Ur() {
+  return jt || (jt = 1, (function(n) {
+    const A = xt();
+    function e(r, o, i) {
+      r.clearRect(0, 0, o.width, o.height), o.style || (o.style = {}), o.height = i, o.width = i, o.style.height = i + "px", o.style.width = i + "px";
     }
     function t() {
       try {
@@ -2315,181 +2357,181 @@ function Tj() {
         throw new Error("You need to specify a canvas element");
       }
     }
-    n.render = function(e, s, i) {
-      let l = i, u = s;
-      typeof l > "u" && (!s || !s.getContext) && (l = s, s = void 0), s || (u = t()), l = A.getOptions(l);
-      const c = A.getImageWidth(e.modules.size, l), d = u.getContext("2d"), C = d.createImageData(c, c);
-      return A.qrToImageData(C.data, e, l), r(d, u, c), d.putImageData(C, 0, 0), u;
-    }, n.renderToDataURL = function(e, s, i) {
-      let l = i;
-      typeof l > "u" && (!s || !s.getContext) && (l = s, s = void 0), l || (l = {});
-      const u = n.render(e, s, l), c = l.type || "image/png", d = l.rendererOpts || {};
-      return u.toDataURL(c, d.quality);
+    n.render = function(o, i, l) {
+      let a = l, c = i;
+      typeof a > "u" && (!i || !i.getContext) && (a = i, i = void 0), i || (c = t()), a = A.getOptions(a);
+      const u = A.getImageWidth(o.modules.size, a), d = c.getContext("2d"), f = d.createImageData(u, u);
+      return A.qrToImageData(f.data, o, a), e(d, c, u), d.putImageData(f, 0, 0), c;
+    }, n.renderToDataURL = function(o, i, l) {
+      let a = l;
+      typeof a > "u" && (!i || !i.getContext) && (a = i, i = void 0), a || (a = {});
+      const c = n.render(o, i, a), u = a.type || "image/png", d = a.rendererOpts || {};
+      return c.toDataURL(u, d.quality);
     };
-  })(at)), at;
+  })(je)), je;
 }
-var ct = {}, ar;
-function Rj() {
-  if (ar) return ct;
-  ar = 1;
-  const n = Lr();
-  function A(j, e) {
-    const s = j.a / 255, i = e + '="' + j.hex + '"';
-    return s < 1 ? i + " " + e + '-opacity="' + s.toFixed(2).slice(1) + '"' : i;
+var ue = {}, ct;
+function Kr() {
+  if (ct) return ue;
+  ct = 1;
+  const n = xt();
+  function A(r, o) {
+    const i = r.a / 255, l = o + '="' + r.hex + '"';
+    return i < 1 ? l + " " + o + '-opacity="' + i.toFixed(2).slice(1) + '"' : l;
   }
-  function r(j, e, s) {
-    let i = j + e;
-    return typeof s < "u" && (i += " " + s), i;
+  function e(r, o, i) {
+    let l = r + o;
+    return typeof i < "u" && (l += " " + i), l;
   }
-  function t(j, e, s) {
-    let i = "", l = 0, u = !1, c = 0;
-    for (let d = 0; d < j.length; d++) {
-      const C = Math.floor(d % e), k = Math.floor(d / e);
-      !C && !u && (u = !0), j[d] ? (c++, d > 0 && C > 0 && j[d - 1] || (i += u ? r("M", C + s, 0.5 + k + s) : r("m", l, 0), l = 0, u = !1), C + 1 < e && j[d + 1] || (i += r("h", c), c = 0)) : l++;
+  function t(r, o, i) {
+    let l = "", a = 0, c = !1, u = 0;
+    for (let d = 0; d < r.length; d++) {
+      const f = Math.floor(d % o), m = Math.floor(d / o);
+      !f && !c && (c = !0), r[d] ? (u++, d > 0 && f > 0 && r[d - 1] || (l += c ? e("M", f + i, 0.5 + m + i) : e("m", a, 0), a = 0, c = !1), f + 1 < o && r[d + 1] || (l += e("h", u), u = 0)) : a++;
     }
-    return i;
+    return l;
   }
-  return ct.render = function(e, s, i) {
-    const l = n.getOptions(s), u = e.modules.size, c = e.modules.data, d = u + l.margin * 2, C = l.color.light.a ? "<path " + A(l.color.light, "fill") + ' d="M0 0h' + d + "v" + d + 'H0z"/>' : "", k = "<path " + A(l.color.dark, "stroke") + ' d="' + t(c, u, l.margin) + '"/>', $ = 'viewBox="0 0 ' + d + " " + d + '"', y = '<svg xmlns="http://www.w3.org/2000/svg" ' + (l.width ? 'width="' + l.width + '" height="' + l.width + '" ' : "") + $ + ' shape-rendering="crispEdges">' + C + k + `</svg>
+  return ue.render = function(o, i, l) {
+    const a = n.getOptions(i), c = o.modules.size, u = o.modules.data, d = c + a.margin * 2, f = a.color.light.a ? "<path " + A(a.color.light, "fill") + ' d="M0 0h' + d + "v" + d + 'H0z"/>' : "", m = "<path " + A(a.color.dark, "stroke") + ' d="' + t(u, c, a.margin) + '"/>', b = 'viewBox="0 0 ' + d + " " + d + '"', B = '<svg xmlns="http://www.w3.org/2000/svg" ' + (a.width ? 'width="' + a.width + '" height="' + a.width + '" ' : "") + b + ' shape-rendering="crispEdges">' + f + m + `</svg>
 `;
-    return typeof i == "function" && i(null, y), y;
-  }, ct;
+    return typeof l == "function" && l(null, B), B;
+  }, ue;
 }
-var ur;
-function Uj() {
-  if (ur) return uA;
-  ur = 1;
-  const n = Fj(), A = Pj(), r = Tj(), t = Rj();
-  function j(e, s, i, l, u) {
-    const c = [].slice.call(arguments, 1), d = c.length, C = typeof c[d - 1] == "function";
-    if (!C && !n())
+var ut;
+function Vr() {
+  if (ut) return cA;
+  ut = 1;
+  const n = Er(), A = Rr(), e = Ur(), t = Kr();
+  function r(o, i, l, a, c) {
+    const u = [].slice.call(arguments, 1), d = u.length, f = typeof u[d - 1] == "function";
+    if (!f && !n())
       throw new Error("Callback required as last argument");
-    if (C) {
+    if (f) {
       if (d < 2)
         throw new Error("Too few arguments provided");
-      d === 2 ? (u = i, i = s, s = l = void 0) : d === 3 && (s.getContext && typeof u > "u" ? (u = l, l = void 0) : (u = l, l = i, i = s, s = void 0));
+      d === 2 ? (c = l, l = i, i = a = void 0) : d === 3 && (i.getContext && typeof c > "u" ? (c = a, a = void 0) : (c = a, a = l, l = i, i = void 0));
     } else {
       if (d < 1)
         throw new Error("Too few arguments provided");
-      return d === 1 ? (i = s, s = l = void 0) : d === 2 && !s.getContext && (l = i, i = s, s = void 0), new Promise(function(k, $) {
+      return d === 1 ? (l = i, i = a = void 0) : d === 2 && !i.getContext && (a = l, l = i, i = void 0), new Promise(function(m, b) {
         try {
-          const q = A.create(i, l);
-          k(e(q, s, l));
-        } catch (q) {
-          $(q);
+          const h = A.create(l, a);
+          m(o(h, i, a));
+        } catch (h) {
+          b(h);
         }
       });
     }
     try {
-      const k = A.create(i, l);
-      u(null, e(k, s, l));
-    } catch (k) {
-      u(k);
+      const m = A.create(l, a);
+      c(null, o(m, i, a));
+    } catch (m) {
+      c(m);
     }
   }
-  return uA.create = A.create, uA.toCanvas = j.bind(null, r.render), uA.toDataURL = j.bind(null, r.renderToDataURL), uA.toString = j.bind(null, function(e, s, i) {
-    return t.render(e, i);
-  }), uA;
+  return cA.create = A.create, cA.toCanvas = r.bind(null, e.render), cA.toDataURL = r.bind(null, e.renderToDataURL), cA.toString = r.bind(null, function(o, i, l) {
+    return t.render(o, l);
+  }), cA;
 }
-var Kj = Uj();
-const zj = /* @__PURE__ */ gj(Kj), Vj = "Intercom", Wj = "Devices", Xj = "Profiles", Zj = "History", Qj = "Settings", Yj = "Live call", An = "Ready to call", tn = "Call destination", rn = "All phones", jn = "Select phones", nn = "Start call", en = "Join", sn = "Hang up", ln = "Microphone", on = "Remote audio", an = "Mute", un = "Push to talk", cn = "Hold to speak", kn = "Volume", dn = "Codec", hn = "Buffer", Cn = "Dropped", pn = "Round trip", fn = "No entries yet", $n = "Pair a phone", qn = "Select the Android Companion notification service. Open the link on that phone or scan the code in CallBridge within five minutes.", mn = "Create pairing code", Gn = "Open CallBridge", En = "Device name", gn = "Companion service", Fn = "Test wake-up", vn = "Revoke", _n = "Confirm removal?", Ln = "Last contact", bn = "Wake tier", Hn = "Wake time", wn = "Profile ID", Bn = "Call profile", Jn = "Title", yn = "Subtitle", Nn = "Color", Dn = "Icon", In = "Audio mode", On = "Two-way audio", Sn = "Spoken message", Mn = "Alert only", xn = "Ring time (s)", Pn = "Camera (optional)", Tn = "Ringtone URI or silent", Rn = "Vibration pattern (ms, comma separated)", Un = "Request Do Not Disturb override", Kn = "Read aloud when ringing", zn = "Speech text", Vn = "Call buttons", Wn = "Button ID", Xn = "Label", Zn = "Save", Qn = "Download anonymous diagnostics", Yn = "Time", Ae = "Result", te = "Language", re = "Automatic", je = "English", ne = "German", ee = "Target buffer (ms)", se = "History retention (days)", ie = "Audio relay URL (optional)", le = "Maximum duration (s)", oe = "Concurrent calls", ae = "Operation failed. Check the connection, permissions and input.", ue = "Idle", ce = "Connected", ke = "Ringing", de = "Offline", he = "Answered", Ce = "Declined", pe = "Missed", fe = "Busy", $e = "Answered elsewhere", qe = "Ended", me = "Saved", Ge = "Open menu", Ee = "Search by name or ID", ge = "No matches", Fe = "Clear", ve = "Cancel", _e = "Discard unsaved changes?", Le = "Button", be = "Remove", He = "Add button", we = "Add up to three buttons to the phone screen to run scripts or other actions.", Be = "When pressed", Je = "Send event only", ye = "Use this option with an existing automation or blueprint.", Ne = "Any phone receiving this call can run this action once per call. The event is also sent.", De = "Other Home Assistant action", Ie = "Home Assistant action", Oe = "Target entity", Se = "Target entity (optional)", Me = "End call after pressing", xe = "Button ID, icon and options", Pe = "Action data (optional JSON object)", Te = "Appearance, ringtone and speech", Re = "Enter a title and a valid profile ID with up to 64 letters, digits, hyphens or underscores.", Ue = "This ID is in use. Choose another profile ID.", Ke = "Check the button labels and unique button IDs.", ze = "Enter up to 16 times between 0 and 5000 ms.", Ve = "Select the action and its target from the search results.", We = "Enter a JSON object without entity_id. Choose the target separately.", Xe = {
-  intercom: Vj,
-  devices: Wj,
-  profiles: Xj,
-  history: Zj,
-  settings: Qj,
-  live: Yj,
-  ready: An,
-  target: tn,
-  all: rn,
-  group: jn,
-  call: nn,
-  join: en,
-  end: sn,
-  microphone: ln,
-  remote: on,
-  mute: an,
-  ptt: un,
-  talk: cn,
-  volume: kn,
-  codec: dn,
-  buffer: hn,
-  drops: Cn,
-  rtt: pn,
-  empty: fn,
-  pair: $n,
-  pairHint: qn,
-  createLink: mn,
-  open: Gn,
-  name: En,
-  notify: gn,
-  test: Fn,
-  revoke: vn,
-  confirm: _n,
-  last: Ln,
-  tier: bn,
+var Wr = Vr();
+const Xr = /* @__PURE__ */ Gr(Wr), Zr = "Intercom", Qr = "Devices", Yr = "Profiles", An = "History", en = "Settings", tn = "Live call", rn = "Ready to call", nn = "Call destination", on = "All phones", ln = "Select phones", an = "Start call", sn = "Join", jn = "Hang up", cn = "Microphone", un = "Remote audio", dn = "Mute", pn = "Push to talk", hn = "Hold to speak", mn = "Volume", fn = "Codec", kn = "Buffer", gn = "Dropped", bn = "Round trip", vn = "No entries yet", wn = "Pair a phone", Cn = "Select the Android Companion notification service. Open the link on that phone or scan the code in CallBridge within five minutes.", qn = "Create pairing code", $n = "Open CallBridge", yn = "Device name", Gn = "Companion service", En = "Test wake-up", xn = "Revoke", Fn = "Confirm removal?", _n = "Last contact", Ln = "Wake tier", Hn = "Wake time", Bn = "Profile ID", Jn = "Call profile", Nn = "Title", Dn = "Subtitle", In = "Color", Sn = "Icon", On = "Audio mode", Mn = "Two-way audio", Pn = "Spoken message", zn = "Alert only", Tn = "Ring time (s)", Rn = "Camera (optional)", Un = "Ringtone", Kn = "Vibration pattern (ms, comma separated)", Vn = "Request Do Not Disturb override", Wn = "Read aloud when ringing", Xn = "Speech text", Zn = "Call buttons", Qn = "Button ID", Yn = "Label", Ao = "Save", eo = "Download anonymous diagnostics", to = "Time", ro = "Result", no = "Language", oo = "Automatic", io = "English", lo = "German", ao = "Target buffer (ms)", so = "History retention (days)", jo = "Audio relay URL (optional)", co = "Maximum duration (s)", uo = "Concurrent calls", po = "Operation failed. Check the connection, permissions and input.", ho = "Idle", mo = "Connected", fo = "Ringing", ko = "Offline", go = "Answered", bo = "Declined", vo = "Missed", wo = "Busy", Co = "Answered elsewhere", qo = "Ended", $o = "Saved", yo = "Open menu", Go = "Search by name or ID", Eo = "No matches", xo = "Clear", Fo = "Cancel", _o = "Discard unsaved changes?", Lo = "Button", Ho = "Remove", Bo = "Add button", Jo = "Add up to three buttons to the phone screen to run scripts or other actions.", No = "When pressed", Do = "Send event only", Io = "Use this option with an existing automation or blueprint.", So = "Any phone receiving this call can run this action once per call. The event is also sent.", Oo = "Other Home Assistant action", Mo = "Home Assistant action", Po = "Target entity", zo = "Target entity (optional)", To = "End call after pressing", Ro = "Button ID, icon and options", Uo = "Action data (optional JSON object)", Ko = "Appearance, ringtone and speech", Vo = "Enter a title and a valid profile ID with up to 64 letters, digits, hyphens or underscores.", Wo = "This ID is in use. Choose another profile ID.", Xo = "Check the button labels and unique button IDs.", Zo = "Enter up to 16 times between 0 and 5000 ms.", Qo = "Select the action and its target from the search results.", Yo = "Enter a JSON object without entity_id. Choose the target separately.", Ai = "Phone ringtone", ei = "Notification sound", ti = "Alarm sound", ri = "Vibration only", ni = "Previously selected sound", oi = "Default audio output", ii = "Speaker", li = "Earpiece", ai = "Headset / Bluetooth", si = "Speaker for cameras and announcements, earpiece for other calls.", ji = "Talk to", ci = "Camera", ui = "Browser", di = "On answer, the phone connects directly to the camera audio. Requires a two-way camera stream in Home Assistant.", pi = "The camera supplies images. Audio connects the phone and browser.", hi = "Phone ↔ camera · browser microphone off", mi = "Selected on phone", fi = {
+  intercom: Zr,
+  devices: Qr,
+  profiles: Yr,
+  history: An,
+  settings: en,
+  live: tn,
+  ready: rn,
+  target: nn,
+  all: on,
+  group: ln,
+  call: an,
+  join: sn,
+  end: jn,
+  microphone: cn,
+  remote: un,
+  mute: dn,
+  ptt: pn,
+  talk: hn,
+  volume: mn,
+  codec: fn,
+  buffer: kn,
+  drops: gn,
+  rtt: bn,
+  empty: vn,
+  pair: wn,
+  pairHint: Cn,
+  createLink: qn,
+  open: $n,
+  name: yn,
+  notify: Gn,
+  test: En,
+  revoke: xn,
+  confirm: Fn,
+  last: _n,
+  tier: Ln,
   latency: Hn,
   new: "New profile",
-  id: wn,
-  profile: Bn,
-  title: Jn,
-  subtitle: yn,
-  color: Nn,
-  icon: Dn,
-  audio_mode: In,
-  two_way: On,
-  one_way_in: Sn,
-  alert_only: Mn,
-  timeout_s: xn,
-  camera_entity: Pn,
-  ringtone: Tn,
-  vibration: Rn,
-  dnd: Un,
-  announce: Kn,
-  tts_message: zn,
-  actions: Vn,
-  action: Wn,
-  label: Xn,
-  save: Zn,
+  id: Bn,
+  profile: Jn,
+  title: Nn,
+  subtitle: Dn,
+  color: In,
+  icon: Sn,
+  audio_mode: On,
+  two_way: Mn,
+  one_way_in: Pn,
+  alert_only: zn,
+  timeout_s: Tn,
+  camera_entity: Rn,
+  ringtone: Un,
+  vibration: Kn,
+  dnd: Vn,
+  announce: Wn,
+  tts_message: Xn,
+  actions: Zn,
+  action: Qn,
+  label: Yn,
+  save: Ao,
   delete: "Delete",
-  diagnostics: Qn,
-  time: Yn,
-  result: Ae,
-  language: te,
-  auto: re,
-  en: je,
-  de: ne,
-  jitter_ms: ee,
-  retention_days: se,
-  relay_base_url: ie,
-  max_duration_s: le,
-  max_calls: oe,
-  error: ae,
-  idle: ue,
-  active: ce,
-  ringing: ke,
-  offline: de,
-  answered: he,
-  declined: Ce,
-  missed: pe,
-  busy: fe,
-  answered_elsewhere: $e,
-  remote_hangup: qe,
-  saved: me,
-  menu: Ge,
-  search: Ee,
-  noMatches: ge,
-  clear: Fe,
-  cancel: ve,
-  discard: _e,
-  button: Le,
-  remove: be,
-  addButton: He,
-  buttonHint: we,
-  behavior: Be,
-  eventOnly: Je,
-  eventHint: ye,
-  directHint: Ne,
+  diagnostics: eo,
+  time: to,
+  result: ro,
+  language: no,
+  auto: oo,
+  en: io,
+  de: lo,
+  jitter_ms: ao,
+  retention_days: so,
+  relay_base_url: jo,
+  max_duration_s: co,
+  max_calls: uo,
+  error: po,
+  idle: ho,
+  active: mo,
+  ringing: fo,
+  offline: ko,
+  answered: go,
+  declined: bo,
+  missed: vo,
+  busy: wo,
+  answered_elsewhere: Co,
+  remote_hangup: qo,
+  saved: $o,
+  menu: yo,
+  search: Go,
+  noMatches: Eo,
+  clear: xo,
+  cancel: Fo,
+  discard: _o,
+  button: Lo,
+  remove: Ho,
+  addButton: Bo,
+  buttonHint: Jo,
+  behavior: No,
+  eventOnly: Do,
+  eventHint: Io,
+  directHint: So,
   "script.turn_on": "Run script",
   "scene.turn_on": "Activate scene",
   "automation.trigger": "Trigger automation",
@@ -2501,118 +2543,135 @@ const zj = /* @__PURE__ */ gj(Kj), Vj = "Intercom", Wj = "Devices", Xj = "Profil
   "switch.turn_off": "Turn switch off",
   "light.turn_on": "Turn light on",
   "light.turn_off": "Turn light off",
-  custom: De,
-  service: Ie,
-  entity: Oe,
-  optionalEntity: Se,
-  afterPress: Me,
-  buttonOptions: xe,
-  parameters: Pe,
-  more: Te,
-  invalidId: Re,
-  duplicateId: Ue,
-  invalidButton: Ke,
-  invalidVibration: ze,
-  missingAction: Ve,
-  invalidData: We
-}, Ze = "Gegensprechen", Qe = "Geräte", Ye = "Profile", As = "Verlauf", ts = "Einstellungen", rs = "Live-Anruf", js = "Anrufbereit", ns = "Anrufziel", es = "Alle Telefone", ss = "Telefone auswählen", is = "Anrufen", ls = "Beitreten", os = "Auflegen", as = "Mikrofon", us = "Gegenseite", cs = "Stumm", ks = "Sprechtaste", ds = "Zum Sprechen halten", hs = "Lautstärke", Cs = "Codec", ps = "Puffer", fs = "Verworfen", $s = "Laufzeit", qs = "Noch keine Einträge", ms = "Telefon koppeln", Gs = "Android-Benachrichtigungsdienst der Companion-App auswählen. Link auf dem Telefon öffnen oder Code innerhalb von fünf Minuten mit CallBridge scannen.", Es = "Kopplungscode erstellen", gs = "CallBridge öffnen", Fs = "Gerätename", vs = "Companion-Dienst", _s = "Weckruf testen", Ls = "Widerrufen", bs = "Entfernen bestätigen?", Hs = "Letzter Kontakt", ws = "Weckstufe", Bs = "Weckzeit", Js = "Profil-ID", ys = "Anrufprofil", Ns = "Titel", Ds = "Untertitel", Is = "Farbe", Os = "Symbol", Ss = "Audiomodus", Ms = "Gegensprechen", xs = "Sprachnachricht", Ps = "Nur Alarm", Ts = "Klingeldauer (s)", Rs = "Kamera (optional)", Us = "Klingelton-URI oder silent", Ks = "Vibrationsmuster (ms, durch Kommas getrennt)", zs = "Nicht stören umgehen", Vs = "Beim Klingeln vorlesen", Ws = "Sprachtext", Xs = "Anruftasten", Zs = "Tasten-ID", Qs = "Beschriftung", Ys = "Speichern", Ai = "Anonymisierte Diagnose herunterladen", ti = "Zeit", ri = "Ergebnis", ji = "Sprache", ni = "Automatisch", ei = "Englisch", si = "Deutsch", ii = "Zielpuffer (ms)", li = "Aufbewahrung (Tage)", oi = "Audio-Relay-URL (optional)", ai = "Maximale Dauer (s)", ui = "Parallele Anrufe", ci = "Vorgang fehlgeschlagen. Verbindung, Berechtigungen und Eingaben prüfen.", ki = "Bereit", di = "Verbunden", hi = "Klingelt", Ci = "Offline", pi = "Angenommen", fi = "Abgelehnt", $i = "Verpasst", qi = "Besetzt", mi = "Anderweitig angenommen", Gi = "Beendet", Ei = "Gespeichert", gi = "Menü öffnen", Fi = "Nach Name oder ID suchen", vi = "Keine Treffer", _i = "Entfernen", Li = "Abbrechen", bi = "Ungespeicherte Änderungen verwerfen?", Hi = "Taste", wi = "Entfernen", Bi = "Taste hinzufügen", Ji = "Mit bis zu drei Tasten auf dem Anrufbildschirm lassen sich Skripte und andere Aktionen auslösen.", yi = "Beim Drücken", Ni = "Nur Ereignis senden", Di = "Für eine vorhandene Automation oder einen Blueprint geeignet.", Ii = "Jedes angerufene Gerät kann diese Aktion auslösen. Sie läuft einmal pro Anruf. Das Ereignis wird zusätzlich gesendet.", Oi = "Andere Home-Assistant-Aktion", Si = "Home-Assistant-Aktion", Mi = "Zielentität", xi = "Zielentität (optional)", Pi = "Danach auflegen", Ti = "Tasten-ID, Symbol und Optionen", Ri = "Aktionsdaten (optionales JSON-Objekt)", Ui = "Darstellung, Klingelton und Sprache", Ki = "Titel und gültige Profil-ID eingeben. Bis zu 64 Zeichen aus A–Z, a–z, 0–9, Bindestrich und Unterstrich.", zi = "Diese Profil-ID ist schon vergeben. Bitte eine andere wählen.", Vi = "Bitte Beschriftungen und eindeutige Tasten-IDs prüfen.", Wi = "Bis zu 16 Zeiten zwischen 0 und 5000 ms eingeben.", Xi = "Aktion und Ziel aus den Suchergebnissen auswählen.", Zi = "Ein JSON-Objekt ohne entity_id eingeben. Das Ziel separat auswählen.", Qi = {
-  intercom: Ze,
-  devices: Qe,
-  profiles: Ye,
-  history: As,
-  settings: ts,
-  live: rs,
-  ready: js,
-  target: ns,
-  all: es,
-  group: ss,
-  call: is,
-  join: ls,
-  end: os,
-  microphone: as,
-  remote: us,
-  mute: cs,
-  ptt: ks,
-  talk: ds,
-  volume: hs,
-  codec: Cs,
-  buffer: ps,
-  drops: fs,
-  rtt: $s,
-  empty: qs,
-  pair: ms,
-  pairHint: Gs,
-  createLink: Es,
-  open: gs,
-  name: Fs,
-  notify: vs,
-  test: _s,
-  revoke: Ls,
-  confirm: bs,
-  last: Hs,
-  tier: ws,
-  latency: Bs,
+  custom: Oo,
+  service: Mo,
+  entity: Po,
+  optionalEntity: zo,
+  afterPress: To,
+  buttonOptions: Ro,
+  parameters: Uo,
+  more: Ko,
+  invalidId: Vo,
+  duplicateId: Wo,
+  invalidButton: Xo,
+  invalidVibration: Zo,
+  missingAction: Qo,
+  invalidData: Yo,
+  ringDefault: Ai,
+  notification: ei,
+  alarm: ti,
+  silent: ri,
+  savedTone: ni,
+  output: oi,
+  speaker: ii,
+  earpiece: li,
+  headset: ai,
+  outputHint: si,
+  audio_peer: ji,
+  camera: ci,
+  panel: ui,
+  talkbackHint: di,
+  browserHint: pi,
+  cameraCall: hi,
+  device: mi
+}, ki = "Gegensprechen", gi = "Geräte", bi = "Profile", vi = "Verlauf", wi = "Einstellungen", Ci = "Live-Anruf", qi = "Anrufbereit", $i = "Anrufziel", yi = "Alle Telefone", Gi = "Telefone auswählen", Ei = "Anrufen", xi = "Beitreten", Fi = "Auflegen", _i = "Mikrofon", Li = "Gegenseite", Hi = "Stumm", Bi = "Sprechtaste", Ji = "Zum Sprechen halten", Ni = "Lautstärke", Di = "Codec", Ii = "Puffer", Si = "Verworfen", Oi = "Laufzeit", Mi = "Noch keine Einträge", Pi = "Telefon koppeln", zi = "Android-Benachrichtigungsdienst der Companion-App auswählen. Link auf dem Telefon öffnen oder Code innerhalb von fünf Minuten mit CallBridge scannen.", Ti = "Kopplungscode erstellen", Ri = "CallBridge öffnen", Ui = "Gerätename", Ki = "Companion-Dienst", Vi = "Weckruf testen", Wi = "Widerrufen", Xi = "Entfernen bestätigen?", Zi = "Letzter Kontakt", Qi = "Weckstufe", Yi = "Weckzeit", Al = "Profil-ID", el = "Anrufprofil", tl = "Titel", rl = "Untertitel", nl = "Farbe", ol = "Symbol", il = "Audiomodus", ll = "Gegensprechen", al = "Sprachnachricht", sl = "Nur Alarm", jl = "Klingeldauer (s)", cl = "Kamera (optional)", ul = "Klingelton", dl = "Vibrationsmuster (ms, durch Kommas getrennt)", pl = "Nicht stören umgehen", hl = "Beim Klingeln vorlesen", ml = "Sprachtext", fl = "Anruftasten", kl = "Tasten-ID", gl = "Beschriftung", bl = "Speichern", vl = "Anonymisierte Diagnose herunterladen", wl = "Zeit", Cl = "Ergebnis", ql = "Sprache", $l = "Automatisch", yl = "Englisch", Gl = "Deutsch", El = "Zielpuffer (ms)", xl = "Aufbewahrung (Tage)", Fl = "Audio-Relay-URL (optional)", _l = "Maximale Dauer (s)", Ll = "Parallele Anrufe", Hl = "Vorgang fehlgeschlagen. Verbindung, Berechtigungen und Eingaben prüfen.", Bl = "Bereit", Jl = "Verbunden", Nl = "Klingelt", Dl = "Offline", Il = "Angenommen", Sl = "Abgelehnt", Ol = "Verpasst", Ml = "Besetzt", Pl = "Anderweitig angenommen", zl = "Beendet", Tl = "Gespeichert", Rl = "Menü öffnen", Ul = "Nach Name oder ID suchen", Kl = "Keine Treffer", Vl = "Entfernen", Wl = "Abbrechen", Xl = "Ungespeicherte Änderungen verwerfen?", Zl = "Taste", Ql = "Entfernen", Yl = "Taste hinzufügen", Aa = "Mit bis zu drei Tasten auf dem Anrufbildschirm lassen sich Skripte und andere Aktionen auslösen.", ea = "Beim Drücken", ta = "Nur Ereignis senden", ra = "Für eine vorhandene Automation oder einen Blueprint geeignet.", na = "Jedes angerufene Gerät kann diese Aktion auslösen. Sie läuft einmal pro Anruf. Das Ereignis wird zusätzlich gesendet.", oa = "Andere Home-Assistant-Aktion", ia = "Home-Assistant-Aktion", la = "Zielentität", aa = "Zielentität (optional)", sa = "Danach auflegen", ja = "Tasten-ID, Symbol und Optionen", ca = "Aktionsdaten (optionales JSON-Objekt)", ua = "Darstellung, Klingelton und Sprache", da = "Titel und gültige Profil-ID eingeben. Bis zu 64 Zeichen aus A–Z, a–z, 0–9, Bindestrich und Unterstrich.", pa = "Diese Profil-ID ist schon vergeben. Bitte eine andere wählen.", ha = "Bitte Beschriftungen und eindeutige Tasten-IDs prüfen.", ma = "Bis zu 16 Zeiten zwischen 0 und 5000 ms eingeben.", fa = "Aktion und Ziel aus den Suchergebnissen auswählen.", ka = "Ein JSON-Objekt ohne entity_id eingeben. Das Ziel separat auswählen.", ga = "Telefonklingelton", ba = "Benachrichtigungston", va = "Weckton", wa = "Nur Vibration", Ca = "Bisheriger Klingelton", qa = "Standard-Audioausgabe", $a = "Lautsprecher", ya = "Hörer", Ga = "Headset / Bluetooth", Ea = "Lautsprecher bei Kamera und Ansagen, sonst Hörer.", xa = "Gegensprechen mit", Fa = "Kamera", _a = "Browser", La = "Nach dem Annehmen spricht das Telefon direkt mit der Kamera. Der Kamerastream in Home Assistant muss Gegensprechen unterstützen.", Ha = "Die Kamera liefert das Bild. Der Ton läuft zwischen Telefon und Browser.", Ba = "Telefon ↔ Kamera · Browser-Mikrofon aus", Ja = "Auf dem Telefon gewählt", Na = {
+  intercom: ki,
+  devices: gi,
+  profiles: bi,
+  history: vi,
+  settings: wi,
+  live: Ci,
+  ready: qi,
+  target: $i,
+  all: yi,
+  group: Gi,
+  call: Ei,
+  join: xi,
+  end: Fi,
+  microphone: _i,
+  remote: Li,
+  mute: Hi,
+  ptt: Bi,
+  talk: Ji,
+  volume: Ni,
+  codec: Di,
+  buffer: Ii,
+  drops: Si,
+  rtt: Oi,
+  empty: Mi,
+  pair: Pi,
+  pairHint: zi,
+  createLink: Ti,
+  open: Ri,
+  name: Ui,
+  notify: Ki,
+  test: Vi,
+  revoke: Wi,
+  confirm: Xi,
+  last: Zi,
+  tier: Qi,
+  latency: Yi,
   new: "Neues Profil",
-  id: Js,
-  profile: ys,
-  title: Ns,
-  subtitle: Ds,
-  color: Is,
-  icon: Os,
-  audio_mode: Ss,
-  two_way: Ms,
-  one_way_in: xs,
-  alert_only: Ps,
-  timeout_s: Ts,
-  camera_entity: Rs,
-  ringtone: Us,
-  vibration: Ks,
-  dnd: zs,
-  announce: Vs,
-  tts_message: Ws,
-  actions: Xs,
-  action: Zs,
-  label: Qs,
-  save: Ys,
+  id: Al,
+  profile: el,
+  title: tl,
+  subtitle: rl,
+  color: nl,
+  icon: ol,
+  audio_mode: il,
+  two_way: ll,
+  one_way_in: al,
+  alert_only: sl,
+  timeout_s: jl,
+  camera_entity: cl,
+  ringtone: ul,
+  vibration: dl,
+  dnd: pl,
+  announce: hl,
+  tts_message: ml,
+  actions: fl,
+  action: kl,
+  label: gl,
+  save: bl,
   delete: "Löschen",
-  diagnostics: Ai,
-  time: ti,
-  result: ri,
-  language: ji,
-  auto: ni,
-  en: ei,
-  de: si,
-  jitter_ms: ii,
-  retention_days: li,
-  relay_base_url: oi,
-  max_duration_s: ai,
-  max_calls: ui,
-  error: ci,
-  idle: ki,
-  active: di,
-  ringing: hi,
-  offline: Ci,
-  answered: pi,
-  declined: fi,
-  missed: $i,
-  busy: qi,
-  answered_elsewhere: mi,
-  remote_hangup: Gi,
-  saved: Ei,
-  menu: gi,
-  search: Fi,
-  noMatches: vi,
-  clear: _i,
-  cancel: Li,
-  discard: bi,
-  button: Hi,
-  remove: wi,
-  addButton: Bi,
-  buttonHint: Ji,
-  behavior: yi,
-  eventOnly: Ni,
-  eventHint: Di,
-  directHint: Ii,
+  diagnostics: vl,
+  time: wl,
+  result: Cl,
+  language: ql,
+  auto: $l,
+  en: yl,
+  de: Gl,
+  jitter_ms: El,
+  retention_days: xl,
+  relay_base_url: Fl,
+  max_duration_s: _l,
+  max_calls: Ll,
+  error: Hl,
+  idle: Bl,
+  active: Jl,
+  ringing: Nl,
+  offline: Dl,
+  answered: Il,
+  declined: Sl,
+  missed: Ol,
+  busy: Ml,
+  answered_elsewhere: Pl,
+  remote_hangup: zl,
+  saved: Tl,
+  menu: Rl,
+  search: Ul,
+  noMatches: Kl,
+  clear: Vl,
+  cancel: Wl,
+  discard: Xl,
+  button: Zl,
+  remove: Ql,
+  addButton: Yl,
+  buttonHint: Aa,
+  behavior: ea,
+  eventOnly: ta,
+  eventHint: ra,
+  directHint: na,
   "script.turn_on": "Skript ausführen",
   "scene.turn_on": "Szene aktivieren",
   "automation.trigger": "Automation auslösen",
@@ -2624,68 +2683,85 @@ const zj = /* @__PURE__ */ gj(Kj), Vj = "Intercom", Wj = "Devices", Xj = "Profil
   "switch.turn_off": "Schalter ausschalten",
   "light.turn_on": "Licht einschalten",
   "light.turn_off": "Licht ausschalten",
-  custom: Oi,
-  service: Si,
-  entity: Mi,
-  optionalEntity: xi,
-  afterPress: Pi,
-  buttonOptions: Ti,
-  parameters: Ri,
-  more: Ui,
-  invalidId: Ki,
-  duplicateId: zi,
-  invalidButton: Vi,
-  invalidVibration: Wi,
-  missingAction: Xi,
-  invalidData: Zi
+  custom: oa,
+  service: ia,
+  entity: la,
+  optionalEntity: aa,
+  afterPress: sa,
+  buttonOptions: ja,
+  parameters: ca,
+  more: ua,
+  invalidId: da,
+  duplicateId: pa,
+  invalidButton: ha,
+  invalidVibration: ma,
+  missingAction: fa,
+  invalidData: ka,
+  ringDefault: ga,
+  notification: ba,
+  alarm: va,
+  silent: wa,
+  savedTone: Ca,
+  output: qa,
+  speaker: $a,
+  earpiece: ya,
+  headset: Ga,
+  outputHint: Ea,
+  audio_peer: xa,
+  camera: Fa,
+  panel: _a,
+  talkbackHint: La,
+  browserHint: Ha,
+  cameraCall: Ba,
+  device: Ja
 };
-async function Yi(n = {}) {
-  var A = n, r = !!globalThis.window, t = !!globalThis.WorkerGlobalScope, j = globalThis.process?.versions?.node && globalThis.process?.type != "renderer";
-  if (j) {
-    const { createRequire: o } = await Promise.resolve().then(() => Fl);
-    var e = o(import.meta.url);
+async function Da(n = {}) {
+  var A = n, e = !!globalThis.window, t = !!globalThis.WorkerGlobalScope, r = globalThis.process?.versions?.node && globalThis.process?.type != "renderer";
+  if (r) {
+    const { createRequire: s } = await Promise.resolve().then(() => ss);
+    var o = s(import.meta.url);
   }
-  var s = (o, E) => {
-    throw E;
-  }, i = import.meta.url;
-  if (j)
-    e("node:fs"), i.startsWith("file:") && e("node:path").dirname(e("node:url").fileURLToPath(i)) + "", process.argv.length > 1 && process.argv[1].replace(/\\/g, "/"), process.argv.slice(2), s = (o, E) => {
-      throw process.exitCode = o, E;
+  var i = (s, $) => {
+    throw $;
+  }, l = import.meta.url;
+  if (r)
+    o("node:fs"), l.startsWith("file:") && o("node:path").dirname(o("node:url").fileURLToPath(l)) + "", process.argv.length > 1 && process.argv[1].replace(/\\/g, "/"), process.argv.slice(2), i = (s, $) => {
+      throw process.exitCode = s, $;
     };
-  else if (r || t)
+  else if (e || t)
     try {
-      new URL(".", i).href;
+      new URL(".", l).href;
     } catch {
     }
-  var l = console.log.bind(console), u = console.error.bind(console), c = !1, d;
-  function C(o) {
-    for (var E, N = 0, I = o.length, D = new Uint8Array(I); N < I; ++N)
-      E = o.charCodeAt(N), D[N] = ~E >> 8 & E;
-    return D;
+  var a = console.log.bind(console), c = console.error.bind(console), u = !1, d;
+  function f(s) {
+    for (var $, J = 0, D = s.length, N = new Uint8Array(D); J < D; ++J)
+      $ = s.charCodeAt(J), N[J] = ~$ >> 8 & $;
+    return N;
   }
-  function k() {
-    return bA.buffer;
+  function m() {
+    return xA.buffer;
   }
-  function $() {
-    if (!w?.buffer?.resizable) {
-      var o = k();
-      w = new Int8Array(o), A.HEAP16 = new Int16Array(o), A.HEAPU8 = Z = new Uint8Array(o), A.HEAP32 = new Int32Array(o), S = new Uint32Array(o), A.HEAPF32 = new Float32Array(o);
+  function b() {
+    if (!F?.buffer?.resizable) {
+      var s = m();
+      F = new Int8Array(s), A.HEAP16 = new Int16Array(s), A.HEAPU8 = Z = new Uint8Array(s), A.HEAP32 = new Int32Array(s), S = new Uint32Array(s), A.HEAPF32 = new Float32Array(s);
     }
   }
-  function q() {
-    var o = A.preRun;
-    o && (typeof o == "function" && (o = [o]), L.push(...o)), _(L);
-  }
-  function y() {
-    var o = A.postRun;
-    o && (typeof o == "function" && (o = [o]), H.push(...o)), _(H);
-  }
-  function a(o) {
-    throw A.onAbort?.(o), o = `Aborted(${o})`, u(o), c = !0, o += ". Build with -sASSERTIONS for more info.", new WebAssembly.RuntimeError(o);
-  }
-  var p;
   function h() {
-    return C(`\0asm\0\0\0¾/\`\0\`\`\0\`\0\`\0\`\`\`\0\`\`\`||\`\0\`\`\x07\0\`\0\0\`\x07\`	\0\`}\0\`|||\`\b\0\`\b\`|\`|\`\v}\`\v}}\0\`	}\`|\`||\`\v\`\f\0\`\v\0\`\0\`\`}\`\b}\`	}}\0\`\f\`
+    var s = A.preRun;
+    s && (typeof s == "function" && (s = [s]), G.push(...s)), y(G);
+  }
+  function B() {
+    var s = A.postRun;
+    s && (typeof s == "function" && (s = [s]), E.push(...s)), y(E);
+  }
+  function q(s) {
+    throw A.onAbort?.(s), s = `Aborted(${s})`, c(s), u = !0, s += ". Build with -sASSERTIONS for more info.", new WebAssembly.RuntimeError(s);
+  }
+  var _;
+  function j() {
+    return f(`\0asm\0\0\0¾/\`\0\`\`\0\`\0\`\0\`\`\`\0\`\`\`||\`\0\`\`\x07\0\`\0\0\`\x07\`	\0\`}\0\`|||\`\b\0\`\b\`|\`|\`\v}\`\v}}\0\`	}\`|\`||\`\v\`\f\0\`\v\0\`\0\`\`}\`\b}\`	}}\0\`\f\`
 \`}}\`}\0\`}\`\0\`|\0\`~~\`}\`}\0\`|\0%aa\0ab\0ac\0\0ad\0ae\0	af\0¶´	
 \x07
 \b\0
@@ -5243,176 +5319,176 @@ Z\0mm\0Ï~6\0	Ë'\0FO·\0f?\0-ê_\0º'u\0åëÇ\0={ñ\0÷9\x07\0R\0ûk�
 \x07\0\0	\v\0\0	\v\0\0\v\0\0\0\0\0AÑÖ\v!\0\0\0\0\0\0\0\0\0\v\r\0\r\0\0\0	\0\0\0	\0\0\0\0A×\v\f\0A×\v\0\0\0\0\0\0\0\0	\f\0\0\0\0\0\f\0\0\f\0AÅ×\v\0AÑ×\v\0\0\0\0\0\0\0	\0\0\0\0\0\0\0\0Aÿ×\v\0AØ\v\0\0\0\0\0\0\0\0	\0\0\0\0\0\0\0\0\0\0\0\0\0AÂØ\v\0\0\0\0\0\0\0\0\0	\0AóØ\v\0AÿØ\v\0\0\0\0\0\0\0\0	\0\0\0\0\0\0\0\0A­Ù\v\0A¹Ù\vd\0\0\0\0\0\0\0\0	\0\0\0\0\0\0\0\0\x000123456789ABCDEF\0\0\0\0\0\0\0\0\0\0\x07\0\0\0\x07\0\0\0\x07\0\0\0\x07\0\0\0\x07\0\0\0\x07\0\0\0\0\0\0\0\0\0\x07\0\0\0\0\0\0\0\0\0\0\0\0\0AÀÚ\v\x07\0\0\0\x07\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x07\0AèÛ\v	àð\0\0\0\0\0\0AüÛ\v\0AÜ\v
 \0\0\0\0\0\0ð\0A¬Ü\v\0A¼Ü\v\bÿÿÿÿÿÿÿÿ`);
   }
-  function m(o) {
-    return o;
+  function g(s) {
+    return s;
   }
-  async function v(o) {
-    return o;
+  async function x(s) {
+    return s;
   }
-  async function f(o, E) {
+  async function k(s, $) {
     try {
-      var N = await v(o), I = await WebAssembly.instantiate(N, E);
-      return I;
-    } catch (D) {
-      u(`failed to asynchronously prepare wasm: ${D}`), a(D);
+      var J = await x(s), D = await WebAssembly.instantiate(J, $);
+      return D;
+    } catch (N) {
+      c(`failed to asynchronously prepare wasm: ${N}`), q(N);
     }
   }
-  async function F(o, E, N) {
-    return f(E, N);
+  async function p(s, $, J) {
+    return k($, J);
   }
-  function b() {
-    var o = { a: zr };
-    return o;
+  function C() {
+    var s = { a: Vt };
+    return s;
   }
-  class G {
+  class v {
     name = "ExitStatus";
-    constructor(E) {
-      this.message = `Program terminated with exit(${E})`, this.status = E;
+    constructor($) {
+      this.message = `Program terminated with exit(${$})`, this.status = $;
     }
   }
-  var w, _ = (o) => {
-    for (; o.length > 0; ) o.shift()(A);
-  }, H = [], L = [], B = !0, P = 0, X = (o) => {
-    if (o instanceof G || o == "unwind") return d;
-    s(1, o);
-  }, vA = () => B || P > 0, hA = (o) => {
-    d = o, vA() || (A.onExit?.(o), c = !0), s(o, new G(o));
-  }, xA = () => {
-    if (!vA()) try {
-      Ur(d);
-    } catch (o) {
-      X(o);
+  var F, y = (s) => {
+    for (; s.length > 0; ) s.shift()(A);
+  }, E = [], G = [], H = !0, P = 0, X = (s) => {
+    if (s instanceof v || s == "unwind") return d;
+    i(1, s);
+  }, yA = () => H || P > 0, hA = (s) => {
+    d = s, yA() || (A.onExit?.(s), u = !0), i(s, new v(s));
+  }, MA = () => {
+    if (!yA()) try {
+      Ut(d);
+    } catch (s) {
+      X(s);
     }
-  }, CA = (o, ...E) => {
-    if (!c)
+  }, mA = (s, ...$) => {
+    if (!u)
       try {
-        return o(...E);
-      } catch (N) {
-        X(N);
+        return s(...$);
+      } catch (J) {
+        X(J);
       } finally {
-        xA();
+        MA();
       }
-  }, R = /* @__PURE__ */ new Map(), _A = () => performance.now(), Z, PA = (o, E) => Math.ceil(o / E) * E, pA = () => 2147483648, LA = (o) => {
-    var E = bA.buffer.byteLength, N = (o - E + 65535) / 65536 | 0;
+  }, T = /* @__PURE__ */ new Map(), GA = () => performance.now(), Z, PA = (s, $) => Math.ceil(s / $) * $, fA = () => 2147483648, EA = (s) => {
+    var $ = xA.buffer.byteLength, J = (s - $ + 65535) / 65536 | 0;
     try {
-      return bA.grow(N), $(), 1;
+      return xA.grow(J), b(), 1;
     } catch {
     }
-  }, S, M = globalThis.TextDecoder && new TextDecoder(), Q = (o, E, N, I) => {
-    var D = E + N;
-    if (I) return D;
-    for (; o[E] && !(E >= D); ) ++E;
-    return E;
-  }, iA = (o, E = 0, N, I) => {
-    var D = Q(o, E, N, I);
-    if (D - E > 16 && o.buffer && M) return M.decode(o.subarray(E, D));
-    for (var x = ""; E < D; ) {
-      var O = o[E++];
-      if (!(O & 128)) {
-        x += String.fromCharCode(O);
+  }, S, O = globalThis.TextDecoder && new TextDecoder(), Q = (s, $, J, D) => {
+    var N = $ + J;
+    if (D) return N;
+    for (; s[$] && !($ >= N); ) ++$;
+    return $;
+  }, lA = (s, $ = 0, J, D) => {
+    var N = Q(s, $, J, D);
+    if (N - $ > 16 && s.buffer && O) return O.decode(s.subarray($, N));
+    for (var M = ""; $ < N; ) {
+      var I = s[$++];
+      if (!(I & 128)) {
+        M += String.fromCharCode(I);
         continue;
       }
-      var oA = o[E++] & 63;
-      if ((O & 224) == 192) {
-        x += String.fromCharCode((O & 31) << 6 | oA);
+      var sA = s[$++] & 63;
+      if ((I & 224) == 192) {
+        M += String.fromCharCode((I & 31) << 6 | sA);
         continue;
       }
-      var aA = o[E++] & 63;
-      if ((O & 240) == 224 ? O = (O & 15) << 12 | oA << 6 | aA : O = (O & 7) << 18 | oA << 12 | aA << 6 | o[E++] & 63, O < 65536) x += String.fromCharCode(O);
+      var jA = s[$++] & 63;
+      if ((I & 240) == 224 ? I = (I & 15) << 12 | sA << 6 | jA : I = (I & 7) << 18 | sA << 12 | jA << 6 | s[$++] & 63, I < 65536) M += String.fromCharCode(I);
       else {
-        var gt = O - 65536;
-        x += String.fromCharCode(55296 | gt >> 10, 56320 | gt & 1023);
+        var qe = I - 65536;
+        M += String.fromCharCode(55296 | qe >> 10, 56320 | qe & 1023);
       }
     }
-    return x;
-  }, Tr = [null, [], []], Rr = (o, E) => {
-    var N = Tr[o];
-    !E || E === 10 ? ((o === 1 ? l : u)(iA(N)), N.length = 0) : N.push(E);
-  }, Gt = {}, Ur = (o) => {
-    d = o, hA(o);
+    return M;
+  }, Tt = [null, [], []], Rt = (s, $) => {
+    var J = Tt[s];
+    !$ || $ === 10 ? ((s === 1 ? a : c)(lA(J)), J.length = 0) : J.push($);
+  }, we = {}, Ut = (s) => {
+    d = s, hA(s);
   };
-  A.noExitRuntime && (B = A.noExitRuntime), A.print && (l = A.print), A.printErr && (u = A.printErr), A.arguments && A.arguments, A.thisProgram && A.thisProgram;
-  var lA = A.preInit;
-  if (lA)
-    for (typeof lA == "function" && (A.preInit = lA = [lA]); lA.length > 0; ) lA.shift()();
-  A.UTF8ToString = (o, E, N) => {
-    var I = E == null && o >= 1024 && o < 60900;
-    if (I) {
-      var D = Gt[o];
-      if (D != null) return D;
+  A.noExitRuntime && (H = A.noExitRuntime), A.print && (a = A.print), A.printErr && (c = A.printErr), A.arguments && A.arguments, A.thisProgram && A.thisProgram;
+  var aA = A.preInit;
+  if (aA)
+    for (typeof aA == "function" && (A.preInit = aA = [aA]); aA.length > 0; ) aA.shift()();
+  A.UTF8ToString = (s, $, J) => {
+    var D = $ == null && s >= 1024 && s < 60900;
+    if (D) {
+      var N = we[s];
+      if (N != null) return N;
     }
-    return D = o ? iA(Z, o, E, N) : "", I && (Gt[o] = D), D;
+    return N = s ? lA(Z, s, $, J) : "", D && (we[s] = N), N;
   };
-  var Et, bA;
-  function Kr(o) {
-    A._oc_reset_encoder = o.h, A._oc_encoder_ctl = o.i, A._oc_encoder_ctl_get_bitrate = o.j, A._oc_encoder_ctl_get_lookahead = o.k, A._oc_encoder_ctl_get_in_dtx = o.l, A._oc_reset_decoder = o.m, A._oc_packet_validate_decode = o.n, A._opus_packet_get_nb_channels = o.o, A._opus_decoder_create = o.p, A._opus_decode = o.q, A._opus_decoder_destroy = o.r, A._oc_decoder_ctl = o.s, A._opus_strerror = o.t, A._opus_get_version_string = o.u, A._opus_packet_get_samples_per_frame = o.v, A._malloc = o.w, A._free = o.x, A._opus_packet_get_bandwidth = o.y, A._opus_decode_float = o.z, A._opus_encoder_create = o.A, A._opus_encode = o.B, A._opus_encode_float = o.C, A._opus_encoder_destroy = o.D, Et = o.E, bA = o.g, o.__indirect_function_table;
+  var Ce, xA;
+  function Kt(s) {
+    A._oc_reset_encoder = s.h, A._oc_encoder_ctl = s.i, A._oc_encoder_ctl_get_bitrate = s.j, A._oc_encoder_ctl_get_lookahead = s.k, A._oc_encoder_ctl_get_in_dtx = s.l, A._oc_reset_decoder = s.m, A._oc_packet_validate_decode = s.n, A._opus_packet_get_nb_channels = s.o, A._opus_decoder_create = s.p, A._opus_decode = s.q, A._opus_decoder_destroy = s.r, A._oc_decoder_ctl = s.s, A._opus_strerror = s.t, A._opus_get_version_string = s.u, A._opus_packet_get_samples_per_frame = s.v, A._malloc = s.w, A._free = s.x, A._opus_packet_get_bandwidth = s.y, A._opus_decode_float = s.z, A._opus_encoder_create = s.A, A._opus_encode = s.B, A._opus_encode_float = s.C, A._opus_encoder_destroy = s.D, Ce = s.E, xA = s.g, s.__indirect_function_table;
   }
-  var zr = { f: () => a(""), d: () => {
-    B = !1, P = 0;
-  }, a: (o, E) => {
-    if (R.has(o) && (clearTimeout(R.get(o)), R.delete(o)), !E) return 0;
-    var N = setTimeout(() => {
-      R.delete(o), CA(Et, o, _A());
-    }, E);
-    return R.set(o, N), 0;
-  }, b: (o) => {
-    var E = Z.length;
-    o >>>= 0;
-    var N = pA();
-    if (o > N) return !1;
-    for (var I = 1; I <= 4; I *= 2) {
-      var D = E * (1 + 0.2 / I);
-      D = Math.min(D, o + 100663296);
-      var x = Math.min(N, PA(Math.max(o, D), 65536)), O = LA(x);
-      if (O) return !0;
+  var Vt = { f: () => q(""), d: () => {
+    H = !1, P = 0;
+  }, a: (s, $) => {
+    if (T.has(s) && (clearTimeout(T.get(s)), T.delete(s)), !$) return 0;
+    var J = setTimeout(() => {
+      T.delete(s), mA(Ce, s, GA());
+    }, $);
+    return T.set(s, J), 0;
+  }, b: (s) => {
+    var $ = Z.length;
+    s >>>= 0;
+    var J = fA();
+    if (s > J) return !1;
+    for (var D = 1; D <= 4; D *= 2) {
+      var N = $ * (1 + 0.2 / D);
+      N = Math.min(N, s + 100663296);
+      var M = Math.min(J, PA(Math.max(s, N), 65536)), I = EA(M);
+      if (I) return !0;
     }
     return !1;
-  }, e: (o, E, N, I) => {
-    for (var D = 0, x = 0; x < N; x++) {
-      var O = S[E >> 2], oA = S[E + 4 >> 2];
-      E += 8;
-      for (var aA = 0; aA < oA; aA++) Rr(o, Z[O + aA]);
-      D += oA;
+  }, e: (s, $, J, D) => {
+    for (var N = 0, M = 0; M < J; M++) {
+      var I = S[$ >> 2], sA = S[$ + 4 >> 2];
+      $ += 8;
+      for (var jA = 0; jA < sA; jA++) Rt(s, Z[I + jA]);
+      N += sA;
     }
-    return S[I >> 2] = D, 0;
-  }, c: hA }, HA;
-  return HA = await (async function() {
-    function o(D) {
-      return HA = D.exports, Kr(HA), $(), HA;
+    return S[D >> 2] = N, 0;
+  }, c: hA }, FA;
+  return FA = await (async function() {
+    function s(N) {
+      return FA = N.exports, Kt(FA), b(), FA;
     }
-    var E = b(), N = A.instantiateWasm;
-    if (N) return new Promise((D) => {
-      N(E, (x, O) => {
-        D(o(x));
+    var $ = C(), J = A.instantiateWasm;
+    if (J) return new Promise((N) => {
+      J($, (M, I) => {
+        N(s(M));
       });
     });
-    p ??= h();
-    var I = await F(0, p, E);
-    return I.module, o(I.instance);
+    _ ??= j();
+    var D = await p(0, _, $);
+    return D.module, s(D.instance);
   })(), await (async function() {
-    q();
-    var o = A.setStatus;
-    o && (o("Running..."), await new Promise((E) => setTimeout(E, 1)), setTimeout(o, 1, "")), !c && (A.onRuntimeInitialized?.(), y());
+    h();
+    var s = A.setStatus;
+    s && (s("Running..."), await new Promise(($) => setTimeout($, 1)), setTimeout(s, 1, "")), !u && (A.onRuntimeInitialized?.(), B());
   })(), A;
 }
-const br = {
+const Ft = {
   Voip: 2048,
   Audio: 2049,
   RestrictedLowDelay: 2051
-}, Hr = {
+}, _t = {
   Auto: -1e3,
   Voice: 3001,
   Music: 3002
-}, BA = {
+}, LA = {
   Auto: -1e3,
   Max: -1
-}, Al = {
+}, Ia = {
   Narrowband: 1101,
   Mediumband: 1102,
   Wideband: 1103,
   Superwideband: 1104,
   Fullband: 1105
-}, T = {
+}, z = {
   SetApplication: 4e3,
   SetBitrate: 4002,
   SetMaxBandwidth: 4004,
@@ -5429,205 +5505,205 @@ const br = {
   SetExpertFrameDuration: 4040,
   SetPredictionDisabled: 4042,
   SetPhaseInversionDisabled: 4046
-}, tl = {
+}, Sa = {
   SetGain: 4034,
   SetPhaseInversionDisabled: 4046
-}, rl = 2, NA = 20, mt = 120, jl = 4e3, nl = 1276 * 6, el = -2147483648, MA = 2147483647, sl = 48e3, il = new Set(Object.values(tl)), ll = new Set(Object.values(T)), cr = [2.5, 5, 10, 20, 40, 60], ol = [8e3, 12e3, 16e3, 24e3, 48e3];
-let kr;
-async function al(n = {}) {
-  const A = await wr();
-  return new cl(A, pl(n));
+}, Oa = 2, JA = 20, ve = 120, Ma = 4e3, Pa = 1276 * 6, za = -2147483648, OA = 2147483647, Ta = 48e3, Ra = new Set(Object.values(Sa)), Ua = new Set(Object.values(z)), dt = [2.5, 5, 10, 20, 40, 60], Ka = [8e3, 12e3, 16e3, 24e3, 48e3];
+let pt;
+async function Va(n = {}) {
+  const A = await Lt();
+  return new Xa(A, es(n));
 }
-async function ul(n = {}) {
-  const A = await wr();
-  return new kl(A, n);
+async function Wa(n = {}) {
+  const A = await Lt();
+  return new Za(A, n);
 }
-class IA {
+class DA {
   module;
   #A = 0;
-  #r = 0;
+  #t = 0;
   constructor(A) {
     this.module = A;
   }
   ensure(A) {
-    if (this.#r !== 0 && this.#A >= A)
-      return this.#r;
-    const r = xr(this.module, A);
-    return this.free(), this.#r = r, this.#A = A, this.#r;
+    if (this.#t !== 0 && this.#A >= A)
+      return this.#t;
+    const e = Pt(this.module, A);
+    return this.free(), this.#t = e, this.#A = A, this.#t;
   }
   free() {
-    this.#r !== 0 && this.module._free(this.#r), this.#r = 0, this.#A = 0;
+    this.#t !== 0 && this.module._free(this.#t), this.#t = 0, this.#A = 0;
   }
 }
-class cl {
+class Xa {
   application;
   channels;
   frameSize;
   sampleRate;
   #A;
-  #r;
-  #n;
   #t;
-  constructor(A, r) {
-    this.#A = A, this.#r = new IA(A), this.#n = new IA(A), this.application = r.application, this.channels = r.channels, this.frameSize = r.frameSize, this.sampleRate = r.sampleRate, this.#t = Mr(A, "createEncoder", (t) => A._opus_encoder_create(r.sampleRate, r.channels, r.application, t));
+  #n;
+  #e;
+  constructor(A, e) {
+    this.#A = A, this.#t = new DA(A), this.#n = new DA(A), this.application = e.application, this.channels = e.channels, this.frameSize = e.frameSize, this.sampleRate = e.sampleRate, this.#e = Mt(A, "createEncoder", (t) => A._opus_encoder_create(e.sampleRate, e.channels, e.application, t));
     try {
-      this.setBitrate(r.bitrate), this.setComplexity(r.complexity), this.setDtx(r.dtx), this.setFec(r.fec), r.maxBandwidth !== void 0 && this.setMaxBandwidth(r.maxBandwidth), this.setPacketLossPercent(r.packetLossPercent), this.setSignal(r.signal), r.vbr !== void 0 && this.setVbr(r.vbr), r.vbrConstraint !== void 0 && this.setVbrConstraint(r.vbrConstraint);
+      this.setBitrate(e.bitrate), this.setComplexity(e.complexity), this.setDtx(e.dtx), this.setFec(e.fec), e.maxBandwidth !== void 0 && this.setMaxBandwidth(e.maxBandwidth), this.setPacketLossPercent(e.packetLossPercent), this.setSignal(e.signal), e.vbr !== void 0 && this.setVbr(e.vbr), e.vbrConstraint !== void 0 && this.setVbrConstraint(e.vbrConstraint);
     } catch (t) {
       throw this.free(), t;
     }
   }
-  encode(A, r = {}) {
-    return this.#e(A, r, !1);
+  encode(A, e = {}) {
+    return this.#o(A, e, !1);
   }
-  encodeFloat(A, r = {}) {
-    return this.#e(A, r, !0);
+  encodeFloat(A, e = {}) {
+    return this.#o(A, e, !0);
   }
-  #e(A, r, t) {
-    this.#j();
-    const j = r.frameSize ?? this.frameSize;
-    Or(j, this.sampleRate);
-    const e = t || A instanceof Uint8Array ? A : new Uint8Array(A.buffer, A.byteOffset, A.byteLength), s = j * this.channels;
+  #o(A, e, t) {
+    this.#r();
+    const r = e.frameSize ?? this.frameSize;
+    St(r, this.sampleRate);
+    const o = t || A instanceof Uint8Array ? A : new Uint8Array(A.buffer, A.byteOffset, A.byteLength), i = r * this.channels;
     if (t) {
-      if (e.length !== s)
-        throw new RangeError(`Float32 PCM frame has ${e.length} samples; expected ${s} for ${j} samples and ${this.channels} channel(s)`);
-    } else if (e.byteLength !== s * 2)
-      throw new RangeError(`PCM frame has ${e.byteLength} bytes; expected ${s * 2} for ${j} samples and ${this.channels} channel(s)`);
-    const i = r.maxPacketBytes ?? jl;
-    tA(i, 1, MA, "maxPacketBytes");
-    const l = Math.min(i, nl), u = this.#n.ensure(e.byteLength), c = this.#r.ensure(l);
-    t ? this.#A.HEAPF32.set(e, u >> 2) : this.#A.HEAPU8.set(e, u);
-    const d = V(this.#A, this.#A[t ? "_opus_encode_float" : "_opus_encode"](this.#t, u, j, c, l), t ? "encodeFloat" : "encode");
-    return this.#A.HEAPU8.slice(c, c + d);
+      if (o.length !== i)
+        throw new RangeError(`Float32 PCM frame has ${o.length} samples; expected ${i} for ${r} samples and ${this.channels} channel(s)`);
+    } else if (o.byteLength !== i * 2)
+      throw new RangeError(`PCM frame has ${o.byteLength} bytes; expected ${i * 2} for ${r} samples and ${this.channels} channel(s)`);
+    const l = e.maxPacketBytes ?? Ma;
+    eA(l, 1, OA, "maxPacketBytes");
+    const a = Math.min(l, Pa), c = this.#n.ensure(o.byteLength), u = this.#t.ensure(a);
+    t ? this.#A.HEAPF32.set(o, c >> 2) : this.#A.HEAPU8.set(o, c);
+    const d = V(this.#A, this.#A[t ? "_opus_encode_float" : "_opus_encode"](this.#e, c, r, u, a), t ? "encodeFloat" : "encode");
+    return this.#A.HEAPU8.slice(u, u + d);
   }
-  encodeFrames(A, r = {}) {
-    return this.#j(), A.map((t) => this.encode(t, r));
+  encodeFrames(A, e = {}) {
+    return this.#r(), A.map((t) => this.encode(t, e));
   }
-  encodeFloatFrames(A, r = {}) {
-    return this.#j(), A.map((t) => this.encodeFloat(t, r));
+  encodeFloatFrames(A, e = {}) {
+    return this.#r(), A.map((t) => this.encodeFloat(t, e));
   }
-  encoderCtl(A, r) {
-    this.#j(), Sr("encoderCtl", A, r), V(this.#A, this.#A._oc_encoder_ctl(this.#t, A, r), "encoderCtl"), A === T.SetApplication && Jr(r) && (this.application = r);
+  encoderCtl(A, e) {
+    this.#r(), Ot("encoderCtl", A, e), V(this.#A, this.#A._oc_encoder_ctl(this.#e, A, e), "encoderCtl"), A === z.SetApplication && Bt(e) && (this.application = e);
   }
   setBitrate(A) {
-    this.encoderCtl(T.SetBitrate, Nr(A));
+    this.encoderCtl(z.SetBitrate, Nt(A));
   }
   getBitrate() {
-    return this.#j(), V(this.#A, this.#A._oc_encoder_ctl_get_bitrate(this.#t), "getBitrate");
+    return this.#r(), V(this.#A, this.#A._oc_encoder_ctl_get_bitrate(this.#e), "getBitrate");
   }
   getLookahead() {
-    return this.#j(), V(this.#A, this.#A._oc_encoder_ctl_get_lookahead(this.#t), "getLookahead");
+    return this.#r(), V(this.#A, this.#A._oc_encoder_ctl_get_lookahead(this.#e), "getLookahead");
   }
   getInDtx() {
-    return this.#j(), V(this.#A, this.#A._oc_encoder_ctl_get_in_dtx(this.#t), "getInDtx") !== 0;
+    return this.#r(), V(this.#A, this.#A._oc_encoder_ctl_get_in_dtx(this.#e), "getInDtx") !== 0;
   }
   setComplexity(A) {
-    tA(A, 0, 10, "complexity"), this.encoderCtl(T.SetComplexity, A);
+    eA(A, 0, 10, "complexity"), this.encoderCtl(z.SetComplexity, A);
   }
   setDtx(A) {
-    this.encoderCtl(T.SetDtx, A ? 1 : 0);
+    this.encoderCtl(z.SetDtx, A ? 1 : 0);
   }
   setFec(A) {
-    this.encoderCtl(T.SetInBandFec, A ? 1 : 0);
+    this.encoderCtl(z.SetInBandFec, A ? 1 : 0);
   }
   setMaxBandwidth(A) {
-    Ir(A, "maxBandwidth"), this.encoderCtl(T.SetMaxBandwidth, A);
+    It(A, "maxBandwidth"), this.encoderCtl(z.SetMaxBandwidth, A);
   }
   setPacketLossPercent(A) {
-    tA(A, 0, 100, "packetLossPercent"), this.encoderCtl(T.SetPacketLossPercent, A);
+    eA(A, 0, 100, "packetLossPercent"), this.encoderCtl(z.SetPacketLossPercent, A);
   }
   setSignal(A) {
-    Dr(A), this.encoderCtl(T.SetSignal, A);
+    Dt(A), this.encoderCtl(z.SetSignal, A);
   }
   setVbr(A) {
-    this.encoderCtl(T.SetVbr, A ? 1 : 0);
+    this.encoderCtl(z.SetVbr, A ? 1 : 0);
   }
   setVbrConstraint(A) {
-    this.encoderCtl(T.SetVbrConstraint, A ? 1 : 0);
+    this.encoderCtl(z.SetVbrConstraint, A ? 1 : 0);
   }
   reset() {
-    this.#j(), V(this.#A, this.#A._oc_reset_encoder(this.#t), "resetEncoder");
+    this.#r(), V(this.#A, this.#A._oc_reset_encoder(this.#e), "resetEncoder");
   }
   free() {
-    this.#t && (this.#r.free(), this.#n.free(), this.#A._opus_encoder_destroy(this.#t), this.#t = 0);
+    this.#e && (this.#t.free(), this.#n.free(), this.#A._opus_encoder_destroy(this.#e), this.#e = 0);
   }
   [Symbol.dispose]() {
     this.free();
   }
-  #j() {
-    if (!this.#t)
+  #r() {
+    if (!this.#e)
       throw new Error("OpusEncoder has been freed");
   }
 }
-class kl {
+class Za {
   channels;
   maxFrameSize;
   sampleRate;
   #A;
-  #r;
-  #n;
   #t;
-  constructor(A, r) {
-    const { channels: t, sampleRate: j } = yr(r);
-    this.channels = t, this.sampleRate = j, this.maxFrameSize = r.maxFrameSize ?? W(j, mt), dr(this.maxFrameSize, j), this.#A = A, this.#r = new IA(A), this.#n = new IA(A), this.#t = Mr(A, "createDecoder", (e) => A._opus_decoder_create(j, t, e));
+  #n;
+  #e;
+  constructor(A, e) {
+    const { channels: t, sampleRate: r } = Jt(e);
+    this.channels = t, this.sampleRate = r, this.maxFrameSize = e.maxFrameSize ?? W(r, ve), ht(this.maxFrameSize, r), this.#A = A, this.#t = new DA(A), this.#n = new DA(A), this.#e = Mt(A, "createDecoder", (o) => A._opus_decoder_create(r, t, o));
   }
-  decode(A, r = {}) {
-    return this.#e(A, r, !1);
+  decode(A, e = {}) {
+    return this.#o(A, e, !1);
   }
-  decodeFloat(A, r = {}) {
-    return this.#e(A, r, !0);
+  decodeFloat(A, e = {}) {
+    return this.#o(A, e, !0);
   }
-  #e(A, r, t) {
-    this.#j();
-    const { decodeFec: j } = r;
-    let e;
-    if (A === null || j ? (e = r.frameSize ?? r.maxFrameSize ?? W(this.sampleRate, NA), $l(e, this.sampleRate)) : (e = r.maxFrameSize ?? this.maxFrameSize, dr(e, this.sampleRate)), A === null && j)
+  #o(A, e, t) {
+    this.#r();
+    const { decodeFec: r } = e;
+    let o;
+    if (A === null || r ? (o = e.frameSize ?? e.maxFrameSize ?? W(this.sampleRate, JA), rs(o, this.sampleRate)) : (o = e.maxFrameSize ?? this.maxFrameSize, ht(o, this.sampleRate)), A === null && r)
       throw new RangeError("decodeFec requires a packet");
     if (A?.byteLength === 0)
       throw new RangeError("packet must not be empty; use null or decodePacketLoss() for PLC");
-    const s = this.#n.ensure(e * this.channels * (t ? 4 : 2));
-    let i = 0;
-    A !== null && (i = this.#r.ensure(A.byteLength), this.#A.HEAPU8.set(A, i));
-    const l = A === null ? t ? "decodePacketLossFloat" : "decodePacketLoss" : t ? "decodeFloat" : "decode", c = V(this.#A, this.#A[t ? "_opus_decode_float" : "_opus_decode"](this.#t, i, A?.byteLength ?? 0, s, e, j ? 1 : 0), l) * this.channels;
-    return t ? this.#A.HEAPF32.slice(s >> 2, (s >> 2) + c) : this.#A.HEAP16.slice(s >> 1, (s >> 1) + c);
+    const i = this.#n.ensure(o * this.channels * (t ? 4 : 2));
+    let l = 0;
+    A !== null && (l = this.#t.ensure(A.byteLength), this.#A.HEAPU8.set(A, l));
+    const a = A === null ? t ? "decodePacketLossFloat" : "decodePacketLoss" : t ? "decodeFloat" : "decode", u = V(this.#A, this.#A[t ? "_opus_decode_float" : "_opus_decode"](this.#e, l, A?.byteLength ?? 0, i, o, r ? 1 : 0), a) * this.channels;
+    return t ? this.#A.HEAPF32.slice(i >> 2, (i >> 2) + u) : this.#A.HEAP16.slice(i >> 1, (i >> 1) + u);
   }
-  decodeFrames(A, r = {}) {
-    return this.#j(), A.map((t) => this.decode(t, r));
+  decodeFrames(A, e = {}) {
+    return this.#r(), A.map((t) => this.decode(t, e));
   }
-  decodeFloatFrames(A, r = {}) {
-    return this.#j(), A.map((t) => this.decodeFloat(t, r));
+  decodeFloatFrames(A, e = {}) {
+    return this.#r(), A.map((t) => this.decodeFloat(t, e));
   }
-  decodePacketLoss(A = W(this.sampleRate, NA)) {
+  decodePacketLoss(A = W(this.sampleRate, JA)) {
     return this.decode(null, { frameSize: A });
   }
-  decodePacketLossFloat(A = W(this.sampleRate, NA)) {
+  decodePacketLossFloat(A = W(this.sampleRate, JA)) {
     return this.decodeFloat(null, { frameSize: A });
   }
-  decoderCtl(A, r) {
-    this.#j(), Sr("decoderCtl", A, r), V(this.#A, this.#A._oc_decoder_ctl(this.#t, A, r), "decoderCtl");
+  decoderCtl(A, e) {
+    this.#r(), Ot("decoderCtl", A, e), V(this.#A, this.#A._oc_decoder_ctl(this.#e, A, e), "decoderCtl");
   }
   reset() {
-    this.#j(), V(this.#A, this.#A._oc_reset_decoder(this.#t), "resetDecoder");
+    this.#r(), V(this.#A, this.#A._oc_reset_decoder(this.#e), "resetDecoder");
   }
   free() {
-    this.#t && (this.#r.free(), this.#n.free(), this.#A._opus_decoder_destroy(this.#t), this.#t = 0);
+    this.#e && (this.#t.free(), this.#n.free(), this.#A._opus_decoder_destroy(this.#e), this.#e = 0);
   }
   [Symbol.dispose]() {
     this.free();
   }
-  #j() {
-    if (!this.#t)
+  #r() {
+    if (!this.#e)
       throw new Error("OpusDecoder has been freed");
   }
 }
-class dl extends Error {
+class Qa extends Error {
   code;
   codeName;
   operation;
-  constructor(A, r, t) {
-    super(r), this.name = "OpusError", this.code = A, this.codeName = Cl(A), this.operation = t;
+  constructor(A, e, t) {
+    super(e), this.name = "OpusError", this.code = A, this.codeName = As(A), this.operation = t;
   }
 }
-const hl = {
+const Ya = {
   BadArg: -1,
   BufferTooSmall: -2,
   InternalError: -3,
@@ -5636,49 +5712,49 @@ const hl = {
   InvalidState: -6,
   AllocFail: -7
 };
-function wr() {
-  return kr ??= Yi(), kr;
+function Lt() {
+  return pt ??= Da(), pt;
 }
-function Cl(n) {
-  for (const [A, r] of Object.entries(hl))
-    if (r === n)
+function As(n) {
+  for (const [A, e] of Object.entries(Ya))
+    if (e === n)
       return A;
 }
-function Br(n, A, r) {
+function Ht(n, A, e) {
   const t = n.UTF8ToString(n._opus_strerror(A));
-  return new dl(A, `libopus ${r} failed (${A}): ${t}`, r);
+  return new Qa(A, `libopus ${e} failed (${A}): ${t}`, e);
 }
-function V(n, A, r) {
+function V(n, A, e) {
   if (A < 0)
-    throw Br(n, A, r);
+    throw Ht(n, A, e);
   return A;
 }
-function Jr(n) {
-  return Object.values(br).some((A) => A === n);
+function Bt(n) {
+  return Object.values(Ft).some((A) => A === n);
 }
-function pl(n) {
-  const { sampleRate: A, channels: r } = yr(n), t = n.application ?? br.Audio;
-  if (!Jr(t))
+function es(n) {
+  const { sampleRate: A, channels: e } = Jt(n), t = n.application ?? Ft.Audio;
+  if (!Bt(t))
     throw new RangeError("application must be Application.Voip, Application.Audio, or Application.RestrictedLowDelay");
-  const j = n.frameSize ?? W(A, NA);
-  Or(j, A), n.maxBandwidth !== void 0 && Ir(n.maxBandwidth, "maxBandwidth");
-  const e = n.complexity ?? 10;
-  tA(e, 0, 10, "complexity");
-  const s = n.packetLossPercent ?? 0;
-  tA(s, 0, 100, "packetLossPercent");
-  const i = n.signal ?? Hr.Auto;
-  return Dr(i), {
+  const r = n.frameSize ?? W(A, JA);
+  St(r, A), n.maxBandwidth !== void 0 && It(n.maxBandwidth, "maxBandwidth");
+  const o = n.complexity ?? 10;
+  eA(o, 0, 10, "complexity");
+  const i = n.packetLossPercent ?? 0;
+  eA(i, 0, 100, "packetLossPercent");
+  const l = n.signal ?? _t.Auto;
+  return Dt(l), {
     application: t,
-    bitrate: Nr(n.bitrate ?? 64e3),
-    channels: r,
-    complexity: e,
+    bitrate: Nt(n.bitrate ?? 64e3),
+    channels: e,
+    complexity: o,
     dtx: n.dtx ?? !1,
     fec: n.fec ?? !1,
-    frameSize: j,
+    frameSize: r,
     maxBandwidth: n.maxBandwidth,
-    packetLossPercent: s,
+    packetLossPercent: i,
     sampleRate: A,
-    signal: i,
+    signal: l,
     vbr: n.vbr,
     vbrConstraint: n.vbrConstraint
   };
@@ -5686,74 +5762,74 @@ function pl(n) {
 function W(n, A) {
   return n / 1e3 * A;
 }
-function fl(n) {
-  const A = n ?? sl;
-  if (!ol.includes(A))
+function ts(n) {
+  const A = n ?? Ta;
+  if (!Ka.includes(A))
     throw new RangeError("sampleRate must be 8000, 12000, 16000, 24000, or 48000");
   return A;
 }
-function yr(n) {
-  const A = fl(n.sampleRate), r = n.channels ?? rl;
-  if (r !== 1 && r !== 2)
+function Jt(n) {
+  const A = ts(n.sampleRate), e = n.channels ?? Oa;
+  if (e !== 1 && e !== 2)
     throw new RangeError("channels must be 1 or 2");
-  return { sampleRate: A, channels: r };
+  return { sampleRate: A, channels: e };
 }
-function Nr(n) {
-  return n === "auto" ? BA.Auto : n === "max" ? BA.Max : (n === BA.Auto || n === BA.Max || tA(n, 1, MA, "bitrate"), n);
+function Nt(n) {
+  return n === "auto" ? LA.Auto : n === "max" ? LA.Max : (n === LA.Auto || n === LA.Max || eA(n, 1, OA, "bitrate"), n);
 }
-function Dr(n) {
-  if (!Object.values(Hr).includes(n))
+function Dt(n) {
+  if (!Object.values(_t).includes(n))
     throw new RangeError("signal must be Signal.Auto, Signal.Voice, or Signal.Music");
 }
-function Ir(n, A) {
-  if (!Object.values(Al).some((r) => r === n))
+function It(n, A) {
+  if (!Object.values(Ia).some((e) => e === n))
     throw new RangeError(`${A} must be Bandwidth.Narrowband, Bandwidth.Mediumband, Bandwidth.Wideband, Bandwidth.Superwideband, or Bandwidth.Fullband`);
 }
-function Or(n, A) {
-  if (!Number.isInteger(n) || !cr.includes(n / (A / 1e3))) {
-    const r = cr.map((t) => W(A, t));
-    throw new RangeError(`frameSize must be one of ${r.join(", ")} samples at ${A} Hz`);
+function St(n, A) {
+  if (!Number.isInteger(n) || !dt.includes(n / (A / 1e3))) {
+    const e = dt.map((t) => W(A, t));
+    throw new RangeError(`frameSize must be one of ${e.join(", ")} samples at ${A} Hz`);
   }
 }
-function dr(n, A) {
-  const r = W(A, mt);
-  if (!Number.isInteger(n) || n <= 0 || n > r)
-    throw new RangeError(`maxFrameSize must be an integer from 1 to ${r} samples at ${A} Hz`);
+function ht(n, A) {
+  const e = W(A, ve);
+  if (!Number.isInteger(n) || n <= 0 || n > e)
+    throw new RangeError(`maxFrameSize must be an integer from 1 to ${e} samples at ${A} Hz`);
 }
-function $l(n, A) {
-  const r = W(A, 2.5), t = W(A, mt);
-  if (!Number.isInteger(n) || n < r || n > t || n % r !== 0)
-    throw new RangeError(`frameSize must be a multiple of ${r} samples from ${r} to ${t} at ${A} Hz`);
+function rs(n, A) {
+  const e = W(A, 2.5), t = W(A, ve);
+  if (!Number.isInteger(n) || n < e || n > t || n % e !== 0)
+    throw new RangeError(`frameSize must be a multiple of ${e} samples from ${e} to ${t} at ${A} Hz`);
 }
-function Sr(n, A, r) {
+function Ot(n, A, e) {
   if (!Number.isInteger(A))
     throw new RangeError("request must be an integer");
-  if (tA(r, el, MA, "value"), !(n === "encoderCtl" ? ll : il).has(A))
+  if (eA(e, za, OA, "value"), !(n === "encoderCtl" ? Ua : Ra).has(A))
     throw new RangeError(`${n} only supports integer setter requests`);
 }
-function tA(n, A, r, t) {
-  if (!Number.isInteger(n) || n < A || n > r)
-    throw new RangeError(`${t} must be an integer from ${A} to ${r}`);
+function eA(n, A, e, t) {
+  if (!Number.isInteger(n) || n < A || n > e)
+    throw new RangeError(`${t} must be an integer from ${A} to ${e}`);
 }
-function Mr(n, A, r) {
-  const t = xr(n, 4);
+function Mt(n, A, e) {
+  const t = Pt(n, 4);
   try {
-    const j = r(t), e = n.HEAP32[t >> 2] ?? 0;
-    if (!j || e !== 0)
-      throw Br(n, e, A);
-    return j;
+    const r = e(t), o = n.HEAP32[t >> 2] ?? 0;
+    if (!r || o !== 0)
+      throw Ht(n, o, A);
+    return r;
   } finally {
     n._free(t);
   }
 }
-function xr(n, A) {
-  tA(A, 1, MA, "malloc size");
-  const r = n._malloc(A);
-  if (r === 0)
+function Pt(n, A) {
+  eA(A, 1, OA, "malloc size");
+  const e = n._malloc(A);
+  if (e === 0)
     throw new Error(`WASM malloc failed for ${A} bytes`);
-  return r;
+  return e;
 }
-class hr {
+class mt {
   constructor(A) {
     this.base = A;
   }
@@ -5770,15 +5846,15 @@ class hr {
   get target() {
     return Math.min(120, Math.max(60, this.base + 2 * this.variation));
   }
-  push(A, r, t) {
+  push(A, e, t) {
     if (this.last >= 0 && (this.variation += (Math.abs(t - this.last - 20) - this.variation) / 16), this.last = t, this.seq >= 0) {
-      const j = A - this.seq - 1 & 65535;
-      if (j > 32767) return;
-      this.dropped += j;
-      for (let e = 0; e < Math.min(3, j); e++)
+      const r = A - this.seq - 1 & 65535;
+      if (r > 32767) return;
+      this.dropped += r;
+      for (let o = 0; o < Math.min(3, r); o++)
         this.queue.push(new Uint8Array());
     }
-    for (this.seq = A, this.queue.push(r); this.buffer > this.target + 40; )
+    for (this.seq = A, this.queue.push(e); this.buffer > this.target + 40; )
       this.queue.shift(), this.dropped++;
   }
   pull() {
@@ -5786,11 +5862,11 @@ class hr {
       return this.playing = !!this.queue.length, this.playing || this.dropped++, this.queue.shift() ?? new Uint8Array();
   }
 }
-const Pr = (n, A = location.origin) => A.replace(/^http/, "ws") + "/api/callbridge/ws/" + n, dt = (n, A = "", r = {}) => JSON.stringify({ ...r, type: n, v: 1, call_id: A, ts_ms: Date.now() });
-function Cr(n) {
-  return Math.sqrt(n.reduce((A, r) => A + r * r, 0) / n.length);
+const zt = (n, A = location.origin) => A.replace(/^http/, "ws") + "/api/callbridge/ws/" + n, pe = (n, A = "", e = {}) => JSON.stringify({ ...e, type: n, v: 1, call_id: A, ts_ms: Date.now() });
+function ft(n) {
+  return Math.sqrt(n.reduce((A, e) => A + e * e, 0) / n.length);
 }
-class ql {
+class ns {
   context = new AudioContext({ sampleRate: 16e3, latencyHint: "interactive" });
   stream;
   gain = this.context.createGain();
@@ -5803,7 +5879,7 @@ class ql {
   stopped = !1;
   levels = [0, 0];
   rtt = 0;
-  jitter = new hr(80);
+  jitter = new mt(80);
   async prepare() {
     await this.context.resume(), await this.context.audioWorklet.addModule("/callbridge-assets/voice.js"), this.stream = await navigator.mediaDevices.getUserMedia({
       audio: {
@@ -5814,72 +5890,72 @@ class ql {
       }
     }), this.stopped && this.close();
   }
-  async start(A, r) {
-    const t = { sampleRate: 16e3, channels: 1 }, j = A.codec === "opus" ? 1 : 2, e = j === 1 ? await al({ ...t, bitrate: 24e3, frameSize: 320 }) : null, s = j === 1 ? await ul({ ...t, maxFrameSize: 320 }) : null;
+  async start(A, e) {
+    const t = { sampleRate: 16e3, channels: 1 }, r = A.codec === "opus" ? 1 : 2, o = r === 1 ? await Va({ ...t, bitrate: 24e3, frameSize: 320 }) : null, i = r === 1 ? await Wa({ ...t, maxFrameSize: 320 }) : null;
     if (this.free = () => {
-      e?.free(), s?.free();
+      o?.free(), i?.free();
     }, this.stopped) {
       this.free();
       return;
     }
-    const i = this.jitter = new hr(A.jitter_ms), l = this.socket = new WebSocket(
-      Pr("audio/" + A.call_id, A.relay_base_url || location.origin)
+    const l = this.jitter = new mt(A.jitter_ms), a = this.socket = new WebSocket(
+      zt("audio/" + A.call_id, A.relay_base_url || location.origin)
     );
-    l.binaryType = "arraybuffer";
-    const u = new AudioWorkletNode(this.context, "voice", {
+    a.binaryType = "arraybuffer";
+    const c = new AudioWorkletNode(this.context, "voice", {
       outputChannelCount: [1]
     });
-    l.onopen = () => {
-      l.send(dt("auth", A.call_id, { token: A.audio_token })), this.context.createMediaStreamSource(this.stream).connect(u), u.connect(this.gain).connect(this.context.destination);
-    }, l.onclose = () => {
-      this.stopped || r();
+    a.onopen = () => {
+      a.send(pe("auth", A.call_id, { token: A.audio_token })), this.context.createMediaStreamSource(this.stream).connect(c), c.connect(this.gain).connect(this.context.destination);
+    }, a.onclose = () => {
+      this.stopped || e();
     };
-    let c = 0, d = 0;
-    const C = performance.now(), k = ($, q = new Uint8Array()) => {
-      const y = new ArrayBuffer(q.length + 12), a = new DataView(y), p = this.muted || this.ptt && !this.held;
-      return new Uint8Array(y).set([
+    let u = 0, d = 0;
+    const f = performance.now(), m = (b, h = new Uint8Array()) => {
+      const B = new ArrayBuffer(h.length + 12), q = new DataView(B), _ = this.muted || this.ptt && !this.held;
+      return new Uint8Array(B).set([
         1,
-        $,
-        j,
-        +this.ptt + 2 * +p + 4 * +this.muted
-      ]), a.setUint16(4, $ === 1 ? c++ : 0), a.setUint32(6, performance.now() - C), a.setUint16(10, q.length), new Uint8Array(y, 12).set(q), y;
+        b,
+        r,
+        +this.ptt + 2 * +_ + 4 * +this.muted
+      ]), q.setUint16(4, b === 1 ? u++ : 0), q.setUint32(6, performance.now() - f), q.setUint16(10, h.length), new Uint8Array(B, 12).set(h), B;
     };
-    l.onmessage = ({ data: $ }) => {
-      if (!($ instanceof ArrayBuffer) || $.byteLength < 12) return;
-      const q = new DataView($);
-      q.getUint8(0) !== 1 || q.getUint8(2) !== j || q.getUint16(10) !== $.byteLength - 12 || (q.getUint8(1) === 1 && i.push(
-        q.getUint16(4),
-        new Uint8Array($, 12),
+    a.onmessage = ({ data: b }) => {
+      if (!(b instanceof ArrayBuffer) || b.byteLength < 12) return;
+      const h = new DataView(b);
+      h.getUint8(0) !== 1 || h.getUint8(2) !== r || h.getUint16(10) !== b.byteLength - 12 || (h.getUint8(1) === 1 && l.push(
+        h.getUint16(4),
+        new Uint8Array(b, 12),
         performance.now()
-      ), q.getUint8(1) === 4 && (this.rtt = Math.round(performance.now() - C - q.getUint32(6))));
-    }, u.port.onmessage = ({ data: $ }) => {
-      if (l.readyState !== 1 || this.stopped) return;
-      if ((this.muted || this.ptt && !this.held) && $.fill(0), this.levels[0] = Cr($), l.bufferedAmount < (j === 1 ? 512 : 4096)) {
-        const a = e ? e.encodeFloat($) : new Uint8Array(
+      ), h.getUint8(1) === 4 && (this.rtt = Math.round(performance.now() - f - h.getUint32(6))));
+    }, c.port.onmessage = ({ data: b }) => {
+      if (a.readyState !== 1 || this.stopped) return;
+      if ((this.muted || this.ptt && !this.held) && b.fill(0), this.levels[0] = ft(b), a.bufferedAmount < (r === 1 ? 512 : 4096)) {
+        const q = o ? o.encodeFloat(b) : new Uint8Array(
           Int16Array.from(
-            $,
-            (p) => Math.max(-32768, Math.min(32767, Math.round(p * 32767)))
+            b,
+            (_) => Math.max(-32768, Math.min(32767, Math.round(_ * 32767)))
           ).buffer
         );
-        l.send(k(1, a));
+        a.send(m(1, q));
       } else
-        i.dropped++, c++;
-      ++d % 150 === 1 && l.send(k(3));
-      const q = i.pull();
-      if (!q) {
+        l.dropped++, u++;
+      ++d % 150 === 1 && a.send(m(3));
+      const h = l.pull();
+      if (!h) {
         this.levels[1] = 0;
         return;
       }
-      let y = new Float32Array(320);
+      let B = new Float32Array(320);
       try {
-        s ? y = q.length ? s.decodeFloat(q, { frameSize: 320 }) : s.decodePacketLossFloat(320) : q.length === 640 && (y = Float32Array.from(
-          new Int16Array(q.buffer, q.byteOffset, 320),
-          (a) => a / 32768
+        i ? B = h.length ? i.decodeFloat(h, { frameSize: 320 }) : i.decodePacketLossFloat(320) : h.length === 640 && (B = Float32Array.from(
+          new Int16Array(h.buffer, h.byteOffset, 320),
+          (q) => q / 32768
         ));
       } catch {
-        i.dropped++;
+        l.dropped++;
       }
-      this.levels[1] = Cr(y), u.port.postMessage(y);
+      this.levels[1] = ft(B), c.port.postMessage(B);
     };
   }
   stats() {
@@ -5895,7 +5971,7 @@ class ql {
     };
   }
 }
-const ml = Wr`
+const os = Xt`
   :host {
     display: block;
     color: var(--primary-text-color, #202f37);
@@ -6272,6 +6348,11 @@ const ml = Wr`
   .matches button:focus {
     background: var(--secondary-background-color, #e4f2f1);
   }
+  .matches button.symbol {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
   .matches small {
     font-weight: 400;
   }
@@ -6346,22 +6427,22 @@ const ml = Wr`
       min-height: 200px;
     }
   }
-`, Gl = ["intercom", "devices", "profiles", "history", "settings"], El = [
+`, is = ["intercom", "devices", "profiles", "history", "settings"], ls = [
   "phone-in-talk",
   "cellphone",
   "card-account-details-outline",
   "history",
   "cog-outline"
-], z = (n) => g`<ha-icon .icon=${"mdi:" + n}></ha-icon>`, pr = (n) => n ? new Date(Number(n) * 1e3).toLocaleString() : "—", fr = (n) => (n.preventDefault(), Object.fromEntries(new FormData(n.target)));
-class gl extends mA {
-  static styles = ml;
+], K = (n) => w`<ha-icon .icon=${"mdi:" + n}></ha-icon>`, kt = (n) => n ? new Date(Number(n) * 1e3).toLocaleString() : "—", gt = (n) => (n.preventDefault(), Object.fromEntries(new FormData(n.target)));
+class as extends vA {
+  static styles = os;
   home;
   state;
   tab = 0;
   profile = "intercom";
   destination = "all";
   members = /* @__PURE__ */ new Set();
-  editor = new Ej(() => this.requestUpdate());
+  editor = new yr(() => this.requestUpdate());
   ws;
   timer = 0;
   tick = 0;
@@ -6373,16 +6454,17 @@ class gl extends mA {
   call;
   audio;
   snapshot = "";
+  video;
   connecting = !1;
   set hass(A) {
-    const r = !this.home, t = A.language !== this.home?.language || A.themes?.darkMode !== this.home?.themes?.darkMode;
-    this.home = A, r && this.isConnected && this.start(), t && this.requestUpdate();
+    const e = !this.home, t = A.language !== this.home?.language || A.themes?.darkMode !== this.home?.themes?.darkMode;
+    this.home = A, e && this.isConnected && this.start(), t && this.requestUpdate();
   }
   get lang() {
     const A = this.state?.settings.language;
     return (A === "auto" || !A ? this.home?.language : A)?.toString().startsWith("de") ? "de" : "en";
   }
-  t = (A) => (this.lang === "de" ? Qi : Xe)[A] ?? A;
+  t = (A) => (this.lang === "de" ? Na : fi)[A] ?? A;
   connectedCallback() {
     super.connectedCallback(), this.home && this.start();
   }
@@ -6394,8 +6476,8 @@ class gl extends mA {
       this.tick++, this.audio && this.requestUpdate(), this.tick % 12 === 0 && (this.refresh(), this.ready || this.connect(), this.call && this.audio?.socket && this.send("audio.stats", this.audio.stats())), this.tick % 88 === 0 && this.ready && this.send("ping");
     }, 250);
   }
-  control(A, r = {}) {
-    return this.home.callApi("POST", "callbridge/control", { op: A, ...r });
+  control(A, e = {}) {
+    return this.home.callApi("POST", "callbridge/control", { op: A, ...e });
   }
   async refresh() {
     try {
@@ -6425,10 +6507,10 @@ class gl extends mA {
           this.connecting = !1;
           return;
         }
-        const r = this.ws = new WebSocket(Pr("signal"));
-        r.onopen = () => r.send(dt("auth", "", { token: A })), r.onclose = () => {
+        const e = this.ws = new WebSocket(zt("signal"));
+        e.onopen = () => e.send(pe("auth", "", { token: A })), e.onclose = () => {
           this.ready = this.connecting = !1, this.stop();
-        }, r.onmessage = (t) => {
+        }, e.onmessage = (t) => {
           this.receive(JSON.parse(t.data));
         };
       } catch {
@@ -6436,25 +6518,32 @@ class gl extends mA {
       }
     }
   }
-  send(A, r = {}, t = this.call?.call_id) {
+  send(A, e = {}, t = this.call?.call_id) {
     if (this.ws?.readyState !== 1) throw Error();
-    this.ws.send(dt(A, t, r));
+    this.ws.send(pe(A, t, e));
   }
   async receive(A) {
     if (A.type === "ready" && (this.ready = !0, this.connecting = !1), A.type === "error" && (this.call || this.stop(), this.fail()), A.type === "call.hangup" && A.call_id === this.call?.call_id && this.stop(), A.type === "call.update" && this.call?.call_id === A.call_id && (A.type = this.call.type), ["call.invite", "call.active"].includes(A.type)) {
-      if (this.pending = !1, this.call = A, A.type === "call.active" && this.audio && !this.audio.socket)
+      if (this.pending = !1, this.call = A, A.camera_audio && this.audio && (this.audio.close(), this.audio = void 0), A.type === "call.active" && this.audio && !this.audio.socket)
         try {
           await this.audio.start(A, () => this.hangup(!0));
         } catch {
           this.hangup(!0);
         }
-      if (this.snapshot && URL.revokeObjectURL(this.snapshot), this.snapshot = "", A.snapshot_url)
+      if (this.snapshot && URL.revokeObjectURL(this.snapshot), this.snapshot = "", this.video?.close(), A.video_url && A.video_url.startsWith("/api/callbridge/ws/video/")) {
+        const e = this.video = new WebSocket(
+          new URL(A.video_url, location.origin).href.replace(/^http/, "ws")
+        );
+        e.onopen = () => e.send(JSON.stringify({ token: A.audio_token })), e.onmessage = (t) => {
+          this.call !== A || !(t.data instanceof Blob) || (this.snapshot && URL.revokeObjectURL(this.snapshot), this.snapshot = URL.createObjectURL(t.data), this.requestUpdate());
+        };
+      } else if (A.snapshot_url)
         try {
-          const r = await fetch(A.snapshot_url, {
+          const e = await fetch(A.snapshot_url, {
             headers: { Authorization: "Bearer " + A.audio_token },
             cache: "no-store"
           });
-          r.ok && A === this.call && (this.snapshot = URL.createObjectURL(await r.blob()));
+          e.ok && A === this.call && (this.snapshot = URL.createObjectURL(await e.blob()));
         } catch {
           this.fail();
         }
@@ -6462,7 +6551,7 @@ class gl extends mA {
     this.requestUpdate();
   }
   stop() {
-    this.audio?.close(), this.audio = this.call = void 0, this.pending = !1, this.snapshot && URL.revokeObjectURL(this.snapshot), this.snapshot = "", this.requestUpdate();
+    this.video?.close(), this.video = void 0, this.audio?.close(), this.audio = this.call = void 0, this.pending = !1, this.snapshot && URL.revokeObjectURL(this.snapshot), this.snapshot = "", this.requestUpdate();
   }
   hangup(A = !1) {
     this.ready && this.call && this.send("call.hangup", { reason: A ? "error" : "remote_hangup" }), this.stop(), A && this.fail();
@@ -6471,10 +6560,10 @@ class gl extends mA {
     if (!(this.call || this.pending)) {
       this.pending = !0, this.notice = "", this.requestUpdate();
       try {
-        const r = this.state.profiles[this.profile];
-        if (A || !r.audio_mode || r.audio_mode === "two_way") {
-          const t = this.audio = new ql();
-          if (await t.prepare(), t !== this.audio) return;
+        const e = this.state.profiles[this.profile], t = e.camera_entity && e.audio_peer !== "panel";
+        if (A || !t && (!e.audio_mode || e.audio_mode === "two_way")) {
+          const r = this.audio = new ns();
+          if (await r.prepare(), r !== this.audio) return;
         }
         A ? this.send("call.join", {}, A) : this.send(
           "call.start",
@@ -6495,27 +6584,28 @@ class gl extends mA {
     this.tab = A, this.notice = "", this.requestUpdate();
   }
   live(A) {
-    const r = this.t, t = this.audio, j = this.call, e = j ?? A.profiles[this.profile] ?? {}, s = t?.stats();
-    return g`<section class="split">
+    const e = this.t, t = this.audio, r = this.call, o = r ?? A.profiles[this.profile] ?? {}, i = t?.stats();
+    return w`<section class="split">
       <section>
         <article class="hero">
-          ${this.snapshot ? g`<img src=${this.snapshot} alt=${r("live")} />` : g`<ha-icon .icon=${e.icon || "mdi:phone-in-talk"}></ha-icon>`}
-          <h2>${j ? K(j.title, this.lang) : r("ready")}</h2>
+          ${this.snapshot ? w`<img src=${this.snapshot} alt=${e("live")} />` : w`<ha-icon .icon=${o.icon || "mdi:phone-in-talk"}></ha-icon>`}
+          <h2>${r ? U(r.title, this.lang) : e("ready")}</h2>
           <p>
-            ${j ? K(j.subtitle, this.lang) + " · " + r(j.type === "call.active" ? "active" : "ringing") : K(e.title, this.lang)}
+            ${r ? U(r.subtitle, this.lang) + " · " + e(r.type === "call.active" ? "active" : "ringing") : U(o.title, this.lang)}
           </p>
-          ${j ? g`<button class="stop" @click=${() => this.hangup()}>${z("phone-hangup")}${r("end")}</button>` : J}
+          ${r?.camera_audio ? w`<p>${e("cameraCall")}</p>` : L}
+          ${r ? w`<button class="stop" @click=${() => this.hangup()}>${K("phone-hangup")}${e("end")}</button>` : L}
         </article>
-        ${t ? g`<article>
+        ${t ? w`<article>
                 <section class="two">
-                  ${["microphone", "remote"].map((i, l) => g`<label>${r(i)}<meter min="0" max=".4" .value=${t.levels[l]}></meter></label>`)}
+                  ${["microphone", "remote"].map((l, a) => w`<label>${e(l)}<meter min="0" max=".4" .value=${t.levels[a]}></meter></label>`)}
                 </section>
                 <div class="row">
                   <button
                     class=${t.muted ? "on" : ""}
                     @click=${() => t.muted = !t.muted}
                   >
-                    ${z("microphone-off")}${r("mute")}
+                    ${K("microphone-off")}${e("mute")}
                   </button>
                   <button
                     class=${t.ptt ? "on" : ""}
@@ -6523,85 +6613,85 @@ class gl extends mA {
       t.ptt = !t.ptt, t.held = !1;
     }}
                   >
-                    ${r("ptt")}
+                    ${e("ptt")}
                   </button>
-                  ${t.ptt ? g`<button
+                  ${t.ptt ? w`<button
                           class="hold"
-                          @pointerdown=${(i) => {
-      i.currentTarget.setPointerCapture(
-        i.pointerId
+                          @pointerdown=${(l) => {
+      l.currentTarget.setPointerCapture(
+        l.pointerId
       ), t.held = !0;
     }}
                           @lostpointercapture=${() => t.held = !1}
                         >
-                          ${r("talk")}
-                        </button>` : J}
+                          ${e("talk")}
+                        </button>` : L}
                 </div>
                 <label
-                  >${r("volume")}<input
+                  >${e("volume")}<input
                     type="range"
                     min="0"
                     max="1.5"
                     step=".05"
                     value="1"
-                    @input=${(i) => t.gain.gain.value = Number(i.target.value)}
+                    @input=${(l) => t.gain.gain.value = Number(l.target.value)}
                 /></label>
                 <div class="metrics">
-                  ${Object.entries({ codec: j?.codec, rtt: s?.rtt_ms + " ms", buffer: s?.buffer_ms + " ms", drops: s?.dropped_frames }).map(([i, l]) => g`<span><small>${r(i)}</small><b>${l}</b></span>`)}
+                  ${Object.entries({ codec: r?.codec, rtt: i?.rtt_ms + " ms", buffer: i?.buffer_ms + " ms", drops: i?.dropped_frames }).map(([l, a]) => w`<span><small>${e(l)}</small><b>${a}</b></span>`)}
                 </div>
-              </article>` : J}
+              </article>` : L}
       </section>
       <section>
         <article>
-          <h2>${r("intercom")}</h2>
-          ${A.devices.length ? g` <label
-                    >${r("target")}<select
-                      @change=${(i) => {
-      this.destination = i.target.value, this.requestUpdate();
+          <h2>${e("intercom")}</h2>
+          ${A.devices.length ? w` <label
+                    >${e("target")}<select
+                      @change=${(l) => {
+      this.destination = l.target.value, this.requestUpdate();
     }}
                     >
-                      ${["all", "group", ...A.devices.map((i) => i.device_id)].map((i) => g`<option value=${i} ?selected=${i === this.destination}>${A.devices.find((l) => l.device_id === i)?.name ?? r(i)}</option>`)}
+                      ${["all", "group", ...A.devices.map((l) => l.device_id)].map((l) => w`<option value=${l} ?selected=${l === this.destination}>${A.devices.find((a) => a.device_id === l)?.name ?? e(l)}</option>`)}
                     </select></label
                   >
                   ${this.destination === "group" ? A.devices.map(
-      (i) => g`<label class="row"
+      (l) => w`<label class="row"
                               ><input
                                 type="checkbox"
-                                .checked=${this.members.has(i.device_id)}
+                                .checked=${this.members.has(l.device_id)}
                                 @change=${() => {
-        this.members.has(i.device_id) ? this.members.delete(i.device_id) : this.members.add(i.device_id);
+        this.members.has(l.device_id) ? this.members.delete(l.device_id) : this.members.add(l.device_id);
       }}
-                              />${i.name}</label
+                              />${l.name}</label
                             >`
-    ) : J}
+    ) : L}
                   <label
-                    >${r("profile")}<select
-                      @change=${(i) => {
-      this.profile = i.target.value, this.requestUpdate();
+                    >${e("profile")}<select
+                      @change=${(l) => {
+      this.profile = l.target.value, this.requestUpdate();
     }}
                     >
-                      ${Object.entries(A.profiles).map(([i, l]) => g`<option value=${i} ?selected=${i === this.profile}>${K(l.title, this.lang) || i}</option>`)}
+                      ${Object.entries(A.profiles).map(([l, a]) => w`<option value=${l} ?selected=${l === this.profile}>${U(a.title, this.lang) || l}</option>`)}
                     </select></label
                   >
                   <button
                     class="on"
-                    ?disabled=${!this.ready || this.pending || !!j}
+                    ?disabled=${!this.ready || this.pending || !!r}
                     @click=${() => this.dial()}
                   >
-                    ${z("phone")}${r("call")}
-                  </button>` : g`<button class="on" @click=${() => this.change(1)}>
-                  ${z("cellphone-plus")}${r("pair")}
+                    ${K("phone")}${e("call")}
+                  </button>` : w`<button class="on" @click=${() => this.change(1)}>
+                  ${K("cellphone-plus")}${e("pair")}
                 </button>`}
         </article>
-        ${A.calls.filter((i) => i.call_id !== j?.call_id).map(
-      (i) => g`<article>
-                <b>${i.profile} · ${r(i.active ? "active" : "ringing")}</b>
-                ${i.available ? g`<button @click=${() => this.dial(i.call_id)}>${r("join")}</button>` : J}
+        ${A.calls.filter((l) => l.call_id !== r?.call_id).map(
+      (l) => w`<article>
+                <b>${l.profile} · ${e(l.active ? "active" : "ringing")}</b>
+                ${l.available ? w`<button @click=${() => this.dial(l.call_id)}>${e("join")}</button>` : L}
                 <button
                   class="danger"
-                  @click=${() => this.run(() => this.control("end", { call_id: i.call_id }))}
+                  @click=${() => this.run(() => this.control("end", { call_id: l.call_id }))}
                 >
-                  ${r("end")}
+                  ${e("end")}
                 </button>
               </article>`
     )}
@@ -6609,57 +6699,57 @@ class gl extends mA {
     </section>`;
   }
   devices(A) {
-    const r = this.t, t = (j) => {
-      const e = fr(j);
+    const e = this.t, t = (r) => {
+      const o = gt(r);
       this.run(async () => {
-        const { link: s } = await this.control("pair", {
-          ...e,
+        const { link: i } = await this.control("pair", {
+          ...o,
           origin: location.origin
         });
-        this.qr = await zj.toDataURL(s, { width: 280, margin: 2 }), this.link = s, setTimeout(() => {
-          s === this.link && (this.qr = this.link = "", this.requestUpdate());
+        this.qr = await Xr.toDataURL(i, { width: 280, margin: 2 }), this.link = i, setTimeout(() => {
+          i === this.link && (this.qr = this.link = "", this.requestUpdate());
         }, 3e5);
       });
     };
-    return g`<section class="split">
+    return w`<section class="split">
       <section>
         ${A.devices.map(
-      (j) => g`<article>
+      (r) => w`<article>
               <div class="between">
-                <h2>${j.name}</h2>
+                <h2>${r.name}</h2>
                 <span class="row"
-                  ><i class=${"dot " + (j.online ? "ok" : "")}></i
-                  >${r(j.status)}</span
+                  ><i class=${"dot " + (r.online ? "ok" : "")}></i
+                  >${e(r.status)}</span
                 >
               </div>
-              <small>${j.notify}<br /><code>${j.device_id}</code></small>
+              <small>${r.notify}<br /><code>${r.device_id}</code></small>
               <div class="metrics">
-                <span><small>${r("last")}</small>${pr(j.last_seen)}</span
+                <span><small>${e("last")}</small>${kt(r.last_seen)}</span
                 ><span
-                  ><small>${r("tier")}</small>${j.online ? 2 : 1} ·
-                  ${j.mode || "—"}</span
+                  ><small>${e("tier")}</small>${r.online ? 2 : 1} ·
+                  ${r.mode || "—"}</span
                 ><span
-                  ><small>${r("latency")}</small>${j.wake_ms ?? "—"} ms</span
+                  ><small>${e("latency")}</small>${r.wake_ms ?? "—"} ms</span
                 >
               </div>
               <div class="row">
                 <button
-                  @click=${() => this.run(() => this.control("test", { device_id: j.device_id }))}
+                  @click=${() => this.run(() => this.control("test", { device_id: r.device_id }))}
                 >
-                  ${z("bell-ring-outline")}${r("test")}
+                  ${K("bell-ring-outline")}${e("test")}
                 </button>
                 <button
                   class="danger"
                   @click=${() => {
-        confirm(r("confirm")) && this.run(
+        confirm(e("confirm")) && this.run(
           () => this.home.callApi(
             "DELETE",
-            "callbridge/devices?device_id=" + encodeURIComponent(j.device_id)
+            "callbridge/devices?device_id=" + encodeURIComponent(r.device_id)
           )
         );
       }}
                 >
-                  ${r("revoke")}
+                  ${e("revoke")}
                 </button>
               </div>
             </article>`
@@ -6667,36 +6757,36 @@ class gl extends mA {
       </section>
       <form @submit=${t}>
         <article>
-          <h2>${r("pair")}</h2>
-          <p>${r("pairHint")}</p>
+          <h2>${e("pair")}</h2>
+          <p>${e("pairHint")}</p>
           <label
-            >${r("name")}<input name="name" required maxlength="64"
+            >${e("name")}<input name="name" required maxlength="64"
           /></label>
           <label
-            >${r("notify")}<select name="notify" required>
-              ${A.notify.map((j) => g`<option>${j}</option>`)}
+            >${e("notify")}<select name="notify" required>
+              ${A.notify.map((r) => w`<option>${r}</option>`)}
             </select></label
           >
           <button class="on" ?disabled=${!A.notify.length}>
-            ${z("qrcode")}${r("createLink")}
+            ${K("qrcode")}${e("createLink")}
           </button>
-          ${this.link ? g`<img src=${this.qr} alt=${r("pair")} /><a href=${this.link}>${r("open")}</a><input readonly .value=${this.link} @click=${(j) => j.target.select()} />` : J}
+          ${this.link ? w`<img src=${this.qr} alt=${e("pair")} /><a href=${this.link}>${e("open")}</a><input readonly .value=${this.link} @click=${(r) => r.target.select()} />` : L}
         </article>
       </form>
     </section>`;
   }
-  input(A, r = "", t = "text", j = A, e = "") {
-    return g`<label
-      >${this.t(j)} ${e}<input
+  input(A, e = "", t = "text", r = A, o = "") {
+    return w`<label
+      >${this.t(r)} ${o}<input
         name=${A}
         type=${t}
-        .value=${String(r)}
+        .value=${String(e)}
     /></label>`;
   }
-  select(A, r, t) {
-    return g`<label
+  select(A, e, t) {
+    return w`<label
       >${this.t(A)}<select name=${A}>
-        ${r.map((j) => g`<option value=${j} ?selected=${t === j}>${this.t(j)}</option>`)}
+        ${e.map((r) => w`<option value=${r} ?selected=${t === r}>${this.t(r)}</option>`)}
       </select></label
     >`;
   }
@@ -6706,43 +6796,43 @@ class gl extends mA {
       this.home,
       this.t,
       this.lang,
-      async (r, t, j) => {
+      async (e, t, r) => {
         await this.control(t ? "profile" : "delete", {
-          id: r,
+          id: e,
           fields: t,
-          create: j
-        }), !t && this.profile === r && (this.profile = "intercom"), await this.refresh();
+          create: r
+        }), !t && this.profile === e && (this.profile = "intercom"), await this.refresh();
       }
     );
   }
   history(A) {
-    const r = async () => {
-      const t = await this.control("diagnostics"), j = document.createElement("a");
-      j.href = URL.createObjectURL(
+    const e = async () => {
+      const t = await this.control("diagnostics"), r = document.createElement("a");
+      r.href = URL.createObjectURL(
         new Blob([JSON.stringify(t, null, 2)], { type: "application/json" })
-      ), j.download = "callbridge.json", j.click(), setTimeout(() => URL.revokeObjectURL(j.href), 1e3);
+      ), r.download = "callbridge.json", r.click(), setTimeout(() => URL.revokeObjectURL(r.href), 1e3);
     };
-    return g`<article>
+    return w`<article>
       <div class="between">
         <h2>${this.t("history")}</h2>
-        <button @click=${r}>
-          ${z("download")}${this.t("diagnostics")}
+        <button @click=${e}>
+          ${K("download")}${this.t("diagnostics")}
         </button>
       </div>
-      ${A.history.length ? g`<div class="table">
+      ${A.history.length ? w`<div class="table">
               <table>
                 <thead>
                   <tr>
-                    ${["time", "profile", "name", "tier", "latency", "result", "actions", "rtt"].map((t) => g`<th>${this.t(t)}</th>`)}
+                    ${["time", "profile", "name", "tier", "latency", "result", "actions", "rtt"].map((t) => w`<th>${this.t(t)}</th>`)}
                   </tr>
                 </thead>
                 <tbody>
                   ${A.history.slice().reverse().map(
-      (t) => g`<tr>
-                          <td>${pr(t.time)}</td>
+      (t) => w`<tr>
+                          <td>${kt(t.time)}</td>
                           <td>${t.profile}</td>
                           <td>
-                            ${A.devices.find((j) => j.device_id === t.device_id)?.name ?? "—"}
+                            ${A.devices.find((r) => r.device_id === t.device_id)?.name ?? "—"}
                           </td>
                           <td>${t.tier}</td>
                           <td>${t.wake_ms ?? "—"} ms</td>
@@ -6753,21 +6843,21 @@ class gl extends mA {
     )}
                 </tbody>
               </table>
-            </div>` : g`<p>${this.t("empty")}</p>`}
+            </div>` : w`<p>${this.t("empty")}</p>`}
     </article>`;
   }
   settings(A) {
-    const r = ["jitter_ms", "retention_days", "max_duration_s", "max_calls"];
-    return g`<form @submit=${(j) => {
-      const e = fr(j);
-      r.forEach((s) => e[s] = Number(e[s])), this.run(() => this.control("settings", { fields: e }));
+    const e = ["jitter_ms", "retention_days", "max_duration_s", "max_calls"];
+    return w`<form @submit=${(r) => {
+      const o = gt(r);
+      e.forEach((i) => o[i] = Number(o[i])), this.run(() => this.control("settings", { fields: o }));
     }}>
       <article>
         <h2>${this.t("settings")}</h2>
         <section class="two">
           ${this.select("language", ["auto", "en", "de"], String(A.settings.language))}
           ${this.select("codec", ["opus", "pcm16"], String(A.settings.codec))}
-          ${r.map((j) => this.input(j, A.settings[j], "number"))}
+          ${e.map((r) => this.input(r, A.settings[r], "number"))}
         </section>
         ${this.input("relay_base_url", A.settings.relay_base_url, "url")}
         <div><button class="on">${this.t("save")}</button></div>
@@ -6776,32 +6866,32 @@ class gl extends mA {
   }
   render() {
     const A = this.state;
-    return g`<main>
+    return w`<main>
       <header>
         <button
           aria-label=${this.t("menu")}
           @click=${() => this.dispatchEvent(new CustomEvent("hass-toggle-menu", { bubbles: !0, composed: !0 }))}
         >
-          ${z("menu")}
+          ${K("menu")}
         </button>
         <h1>
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.2" : "/callbridge-brand/logo.png?v=0.1.2"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.3" : "/callbridge-brand/logo.png?v=0.1.3"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>
       </header>
       <nav>
-        ${Gl.map((r, t) => g`<button aria-current=${String(t === this.tab)} @click=${() => this.change(t)}>${z(El[t])}${this.t(r)}</button>`)}
+        ${is.map((e, t) => w`<button aria-current=${String(t === this.tab)} @click=${() => this.change(t)}>${K(ls[t])}${this.t(e)}</button>`)}
       </nav>
-      ${this.notice ? g`<p role="status" class=${"note " + (this.notice === "error" ? "danger" : "")}>${this.t(this.notice)}</p>` : J}
-      ${A ? [this.live, this.devices, this.profiles, this.history, this.settings][this.tab].call(this, A) : J}
+      ${this.notice ? w`<p role="status" class=${"note " + (this.notice === "error" ? "danger" : "")}>${this.t(this.notice)}</p>` : L}
+      ${A ? [this.live, this.devices, this.profiles, this.history, this.settings][this.tab].call(this, A) : L}
     </main>`;
   }
 }
-customElements.get("callbridge-panel") || customElements.define("callbridge-panel", gl);
-const Fl = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+customElements.get("callbridge-panel") || customElements.define("callbridge-panel", as);
+const ss = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null
 }, Symbol.toStringTag, { value: "Module" }));

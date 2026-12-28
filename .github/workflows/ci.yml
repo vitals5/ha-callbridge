@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.14'
       - uses: astral-sh/setup-uv@v6
-      - run: uv pip install --system homeassistant==2026.12.3 pytest pytest-asyncio ruff mypy
+      - run: uv pip install --system homeassistant==2026.12.3 aiortc==1.18.0 pytest pytest-asyncio ruff mypy
       - run: ruff check custom_components scripts tests
       - run: mypy custom_components/callbridge
       - run: python -m pytest -q

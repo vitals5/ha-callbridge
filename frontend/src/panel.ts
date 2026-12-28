@@ -40,7 +40,13 @@ type State = {
   }[];
   history: Dict[];
 };
-type Call = Session & Profile & { type: string; snapshot_url: string };
+type Call = Session &
+  Profile & {
+    type: string;
+    snapshot_url: string;
+    video_url?: string;
+    camera_audio?: boolean;
+  };
 const tabs = ["intercom", "devices", "profiles", "history", "settings"];
 const icons = [
   "phone-in-talk",
@@ -76,6 +82,7 @@ class Panel extends LitElement {
   private call?: Call;
   private audio?: Duplex;
   private snapshot = "";
+  private video?: WebSocket;
   private connecting = false;
   set hass(value: Hass) {
     const first = !this.home;
@@ -194,6 +201,10 @@ class Panel extends LitElement {
     if (["call.invite", "call.active"].includes(m.type)) {
       this.pending = false;
       this.call = m;
+      if (m.camera_audio && this.audio) {
+        this.audio.close();
+        this.audio = undefined;
+      }
       if (m.type === "call.active" && this.audio && !this.audio.socket) {
         try {
           await this.audio.start(m, () => this.hangup(true));
@@ -203,7 +214,19 @@ class Panel extends LitElement {
       }
       if (this.snapshot) URL.revokeObjectURL(this.snapshot);
       this.snapshot = "";
-      if (m.snapshot_url) {
+      this.video?.close();
+      if (m.video_url && m.video_url.startsWith("/api/callbridge/ws/video/")) {
+        const ws = (this.video = new WebSocket(
+          new URL(m.video_url, location.origin).href.replace(/^http/, "ws"),
+        ));
+        ws.onopen = () => ws.send(JSON.stringify({ token: m.audio_token }));
+        ws.onmessage = (e) => {
+          if (this.call !== m || !(e.data instanceof Blob)) return;
+          if (this.snapshot) URL.revokeObjectURL(this.snapshot);
+          this.snapshot = URL.createObjectURL(e.data);
+          this.requestUpdate();
+        };
+      } else if (m.snapshot_url) {
         try {
           const r = await fetch(m.snapshot_url, {
             headers: { Authorization: "Bearer " + m.audio_token },
@@ -219,6 +242,8 @@ class Panel extends LitElement {
     this.requestUpdate();
   }
   private stop() {
+    this.video?.close();
+    this.video = undefined;
     this.audio?.close();
     this.audio = this.call = undefined;
     this.pending = false;
@@ -239,7 +264,12 @@ class Panel extends LitElement {
     this.requestUpdate();
     try {
       const profile = this.state!.profiles[this.profile];
-      if (id || !profile.audio_mode || profile.audio_mode === "two_way") {
+      const useCamera = profile.camera_entity && profile.audio_peer !== "panel";
+      if (
+        id ||
+        (!useCamera &&
+          (!profile.audio_mode || profile.audio_mode === "two_way"))
+      ) {
         const a = (this.audio = new Duplex());
         await a.prepare();
         if (a !== this.audio) return;
@@ -283,6 +313,7 @@ class Panel extends LitElement {
           <p>
             ${c ? label(c.subtitle, this.lang) + " · " + t(c.type === "call.active" ? "active" : "ringing") : label(p.title, this.lang)}
           </p>
+          ${c?.camera_audio ? html`<p>${t("cameraCall")}</p>` : nothing}
           ${c ? html`<button class="stop" @click=${() => this.hangup()}>${icon("phone-hangup")}${t("end")}</button>` : nothing}
         </article>
         ${
@@ -626,7 +657,7 @@ class Panel extends LitElement {
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.2" : "/callbridge-brand/logo.png?v=0.1.2"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.3" : "/callbridge-brand/logo.png?v=0.1.3"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>

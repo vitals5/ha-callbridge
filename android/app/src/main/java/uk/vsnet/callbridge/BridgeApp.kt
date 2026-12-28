@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -15,7 +17,9 @@ import java.util.Locale
 import kotlin.concurrent.thread
 import okhttp3.*
 import org.json.JSONObject
+import uk.vsnet.callbridge.audio.CallOutput
 import uk.vsnet.callbridge.audio.Duplex
+import uk.vsnet.callbridge.audio.preferredRoute
 import uk.vsnet.callbridge.data.Vault
 import uk.vsnet.callbridge.network.Transport
 import uk.vsnet.callbridge.telecom.*
@@ -40,6 +44,11 @@ class BridgeApp : Application() {
     var stats by mutableStateOf(JSONObject())
     var image by mutableStateOf<Bitmap?>(null)
     var engine by mutableStateOf<Duplex?>(null)
+    var actionFeedback by mutableIntStateOf(0)
+    var pendingAction by mutableStateOf("")
+    var cameraStatus by mutableStateOf("")
+    private var video: WebSocket? = null
+    private var announcement: CallOutput? = null
     private var socket: WebSocket? = null
     private var url = ""
     private var dialDeadline = 0L
@@ -172,6 +181,36 @@ class BridgeApp : Application() {
         val body = data.put("type", type).put("v", 1).put("call_id", cid).put("ts_ms", System.currentTimeMillis())
         if (socket?.send(body.toString()) != true) problem = true
     }
+    fun press(cid: String, actionId: String) {
+        if (cid != id || pendingAction.isNotEmpty() || !connected) return
+        pendingAction = actionId
+        actionFeedback = R.string.action_pending
+        send("call.action", JSONObject().put("action_id", actionId), cid)
+        main.postDelayed({
+            if (id == cid && pendingAction == actionId) {
+                pendingAction = ""
+                actionFeedback = R.string.action_unknown
+            }
+        }, 12000)
+    }
+
+    private fun startVideo(m: JSONObject) {
+        video?.cancel()
+        video = null
+        val path = m.optString("video_url")
+        if (!path.startsWith("/api/callbridge/ws/video/")) return
+        video = Transport.client.newWebSocket(
+            Transport.request(url + path, m.getString("audio_token")),
+            object : WebSocketListener() {
+                override fun onMessage(webSocket: WebSocket, bytes: okio.ByteString) {
+                    if (bytes.size !in 1..3000000) return
+                    val frame = BitmapFactory.decodeByteArray(bytes.toByteArray(), 0, bytes.size) ?: return
+                    main.post { if (video === webSocket) image = frame }
+                }
+            }
+        )
+    }
+
     private fun handle(m: JSONObject) {
         val cid = m.getString("call_id")
         when (m.getString("type")) {
@@ -186,6 +225,17 @@ class BridgeApp : Application() {
                 if (calls?.length() == 0 && !visible && !persistent) main.postDelayed({ idle() }, 1500)
             }
             "error" -> problem = true
+            "camera.status" -> if (cid == id) cameraStatus = m.optString("status")
+            "action.result" -> if (cid == id && m.optString("action_id") == pendingAction) {
+                pendingAction = ""
+                actionFeedback = when (m.optString("status")) {
+                    "sent" -> R.string.action_sent
+                    "duplicate" -> R.string.action_duplicate
+                    "event" -> R.string.action_event
+                    else -> R.string.action_failed
+                }
+                android.widget.Toast.makeText(this, text(actionFeedback), android.widget.Toast.LENGTH_SHORT).show()
+            }
             "wake.stats" -> if (cid == id && call?.optBoolean("wake_test", true) == true) {
                 latency = m.getInt("wake_ms")
             }
@@ -206,7 +256,11 @@ class BridgeApp : Application() {
                     }
                     dialDeadline = 0
                 }
+                val refreshVideo =
+                    first || m.optString("camera_entity") != call?.optString("camera_entity") ||
+                        m.getString("type") != call?.optString("type")
                 call = m
+                if (refreshVideo) startVideo(m)
                 val path = m.optString("snapshot_url")
                 if (path.startsWith("/api/callbridge/snapshot/")) {
                     val request = Transport.request(url + path, m.getString("audio_token"))
@@ -215,7 +269,7 @@ class BridgeApp : Application() {
                             val result = Transport.client.newCall(request).execute().use {
                                 if (it.isSuccessful) BitmapFactory.decodeStream(it.body?.byteStream()) else null
                             }
-                            main.post { if (call === m) image = result }
+                            main.post { if (call === m && result != null && (image == null || video == null)) image = result }
                         }
                     }
                 } else {
@@ -230,6 +284,8 @@ class BridgeApp : Application() {
                     if (engine == null) {
                         stopRinging()
                         val base = m.optString("relay_base_url").ifBlank { url }
+                        announcement?.close()
+                        announcement = null
                         engine = Duplex(this, m, base) { main.post { if (cid == id) end(true) } }
                         report(cid)
                         if (m.optString("tts_message").isNotEmpty()) speak(m.getString("tts_message"))
@@ -256,6 +312,16 @@ class BridgeApp : Application() {
         speech?.shutdown()
         speech = TextToSpeech(this) { status ->
             if (status == TextToSpeech.SUCCESS) {
+                if (call == null) return@TextToSpeech
+                if (engine == null) {
+                    announcement?.close()
+                    announcement = CallOutput(getSystemService(AudioManager::class.java)).apply { start(preferredRoute(call!!)) }
+                }
+                speech?.setAudioAttributes(
+                    AudioAttributes.Builder().setUsage(
+                        AudioAttributes.USAGE_VOICE_COMMUNICATION
+                    ).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+                )
                 speech?.language = localized.resources.configuration.locales[0]
                 speech?.speak(value, TextToSpeech.QUEUE_FLUSH, null, id)
             }
@@ -310,6 +376,13 @@ class BridgeApp : Application() {
         clear()
     }
     fun clear() {
+        video?.cancel()
+        video = null
+        cameraStatus = ""
+        pendingAction = ""
+        actionFeedback = 0
+        announcement?.close()
+        announcement = null
         engine?.close()
         engine = null
         consentId = ""

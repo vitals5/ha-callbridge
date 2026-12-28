@@ -9,7 +9,7 @@ Ring one phone or a group from Home Assistant. Answer on Android, use the browse
 
 **Early release.** Device testing is still required. Do not rely on CallBridge for emergency calls or safety-critical alarms.
 
-- Native Android app with a self-managed calling account, call notifications, optional continuous signaling, camera previews and local speech synthesis.
+- Native Android app with a self-managed calling account, call notifications, optional continuous signaling, live camera images, camera talkback and local speech synthesis.
 - Locally served admin panel for calling, pairing, profiles, history, diagnostics and settings. English and German interfaces.
 - Opus or PCM16LE over the existing Home Assistant HTTPS endpoint. No separate media host, UDP port, STUN, TURN or third-party notification subscription is needed.
 - The default wake path uses your existing Android Companion notification channel, which may depend on Google push. Continuous signaling can operate over the HA connection alone. HA and any TLS-terminating proxy can see relayed audio.
@@ -37,7 +37,7 @@ data:
 response_variable: started
 ```
 
-Omit the camera field if unavailable. An administrator can join an automation call from Intercom. The built-in door profile emits an unlock request. It has no direct access to a lock. Review the [English](blueprints/automation/callbridge/door_en.yaml) or [German](blueprints/automation/callbridge/door_de.yaml) blueprint before enabling an automation.
+A camera profile now sends speech to the selected camera after answer. The camera needs a working two-way WebRTC provider in HA. Choose Browser as the audio peer for the previous operator workflow. Omit the camera field if unavailable. An administrator can join browser-mode automation calls from Intercom. The built-in door profile emits an unlock request. It has no direct access to a lock. Review the [English](blueprints/automation/callbridge/door_en.yaml) or [German](blueprints/automation/callbridge/door_de.yaml) blueprint before enabling an automation.
 
 ## Development
 

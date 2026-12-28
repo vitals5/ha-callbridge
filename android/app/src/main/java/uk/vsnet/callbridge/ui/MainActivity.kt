@@ -3,6 +3,7 @@ import android.Manifest.permission.*
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.*
 import android.provider.Settings
@@ -29,7 +30,7 @@ import uk.vsnet.callbridge.telecom.callingAccountStatus
 import uk.vsnet.callbridge.wake.SocketService
 
 @Composable
-fun Screen(page: Int = 0, content: @Composable ColumnScope.() -> Unit) {
+fun Screen(page: Int = 0, compact: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     MaterialTheme(
         colorScheme = if (isSystemInDarkTheme()) {
             darkColorScheme(
@@ -42,8 +43,8 @@ fun Screen(page: Int = 0, content: @Composable ColumnScope.() -> Unit) {
         Surface(Modifier.fillMaxSize()) {
             val scroll = key(page) { rememberScrollState() }
             Column(
-                Modifier.safeDrawingPadding().verticalScroll(scroll).padding(22.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                Modifier.safeDrawingPadding().verticalScroll(scroll).padding(if (compact) 10.dp else 22.dp),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 9.dp else 14.dp),
                 content = content
             )
         }
@@ -56,6 +57,28 @@ class MainActivity : ComponentActivity() {
     private var step by mutableIntStateOf(1)
     private var revision by mutableIntStateOf(0)
     private var waiting by mutableStateOf(false)
+    private val tonePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            @Suppress("DEPRECATION")
+            val picked = result.data?.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            if (picked != null) {
+                app.vault.prefs.edit().putString("localTone", picked.toString()).apply()
+                android.widget.Toast.makeText(this, app.text(R.string.tone_saved), android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun chooseTone() {
+        val existing = app.vault.prefs.getString("localTone", null)?.let(Uri::parse)
+        val picker = Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_RINGTONE)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))
+        runCatching { tonePicker.launch(picker) }.onFailure {
+            android.widget.Toast.makeText(this, app.text(R.string.tone_unavailable), android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
     private val scan = registerForActivityResult(ScanContract()) { link = it.contents.orEmpty() }
     private val ask = registerForActivityResult(ActivityResultContracts.RequestPermission()) { revision++ }
     private fun permitted(permission: String) = checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
@@ -233,6 +256,8 @@ class MainActivity : ComponentActivity() {
             ) { Text(name) }
         }
         HorizontalDivider()
+        OutlinedButton({ chooseTone() }, Modifier.fillMaxWidth()) { Text(app.text(R.string.choose_tone)) }
+        Text(app.text(R.string.tone_hint), style = MaterialTheme.typography.bodySmall)
         OutlinedButton({ step = 3 }, Modifier.fillMaxWidth()) { Text(app.text(R.string.diagnostics)) }
         OutlinedButton({ step = 2 }, Modifier.fillMaxWidth()) { Text(app.text(R.string.permissions)) }
     }

@@ -376,6 +376,11 @@ export const styles = css`
   .matches button:focus {
     background: var(--secondary-background-color, #e4f2f1);
   }
+  .matches button.symbol {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
   .matches small {
     font-weight: 400;
   }

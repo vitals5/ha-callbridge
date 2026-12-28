@@ -1,17 +1,19 @@
+Update **both** the Home Assistant integration and Android app. Restart HA, refresh the panel and install the signed APK over the previous version.
+
 ## Home Assistant integration
 
-- Update CallBridge through HACS using the standard `callbridge.zip` asset. Restart Home Assistant and reopen the side panel.
-- For manual installation, extract `CallBridge-HA-v0.1.2.zip` into the Home Assistant configuration directory. It contains the integration and both automation blueprints.
-- Local icons and light and dark logos now ship with the integration. Profiles support entity search, single captions, scripts and other actions.
+Use HACS or extract `CallBridge-HA-v0.1.3.zip` into the HA configuration directory. The flat `callbridge.zip` is for HACS. HA installs the aiortc dependency on first load.
+
+- Two-way profiles with a camera now connect the phone microphone to the camera after answer. Choose **Browser** under **Talk to** to keep the previous operator workflow.
+- Camera audio requires a compatible, reachable HA WebRTC provider with talkback. A snapshot or a stream name cannot establish compatibility. Verify the same entity in HA before relying on two-way audio.
+- Profile and button icons are searchable. Choose a ringtone and default audio output per profile.
+- Direct script actions report dispatch status. A failed dispatch leaves the call open.
 
 ## Android app
 
-Install `CallBridge-v0.1.2.apk` over the previous version to keep your pairing. The launcher, setup, home and wake test screens now use the CallBridge artwork. Check downloads against SHA256SUMS.
+- Continuous full-duplex speech starts on answer. Use Mute for privacy.
+- The camera image fills the available width. Call buttons appear above Hang up. Completing a requested unlock now continues the selected action.
+- Automatic routing prefers the speaker for camera calls and announcements. Select a different output in the profile or during the call.
+- Use Choose ringtone on the home screen and Selected on phone in the profile to play a device-specific sound.
 
-- Android handles the calling account automatically and explains when it uses notifications. No SIM changes are needed.
-- Select **Finish setup** in step 3. The app remembers your choice for this phone. The home screen shows connection status, paired phones and links to permissions and testing.
-- The optional Companion wake test has a dedicated close button. Start a two-way call from Intercom to test audio.
-
-Existing buttons continue to send events. A direct action also sends the event. Keep **Send event only** when an automation already handles the action. Each recipient can trigger the configured action, so use trusted phones and test with a harmless script first.
-
-Physical lock-screen behavior, audio routing and mobile network performance still need testing on your devices.
+Tested with simulated camera media. Actual talkback, sound levels, lock-screen behavior and Bluetooth routing depend on the target equipment.

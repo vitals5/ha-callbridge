@@ -18,7 +18,7 @@ The app tries the internal address for 1.5 seconds and then uses the external ad
 
 ## Calling and profiles
 
-Choose a phone, all phones or a selection. Allow browser microphone access. Phone users can dial a paired peer from the home screen. To answer an automation as the operator use Join in Intercom. A generic HA camera supplies a preview only. A call has at most two media endpoints.
+Choose a phone, all phones or a selection. Allow browser microphone access. Phone users can dial a paired peer from the home screen. To answer an automation as the operator use Join in Intercom. When a camera is selected, two-way calls use its audio by default. Choose **Browser** under **Talk to** to keep a camera preview with browser audio. A call has at most two media endpoints.
 
 - `two_way` enables Answer and microphone capture. Optional speech plays locally after the connection starts.
 - `one_way_in` reads the message or title on the receiving phone when ringing. This mode does not stream live microphone audio.
@@ -30,9 +30,15 @@ Select **Add button**, give it a label and choose what happens when pressed. Cho
 
 Direct actions are available to every phone receiving the call and run at most once per button per call. Only select trusted recipients. Direct actions also emit the button event. Keep **Send event only** if an existing automation or blueprint performs the same task. The supplied door profile starts in event-only mode.
 
-Use a stock icon such as `mdi:doorbell`, a color, localized captions and up to three buttons. Android uses a small symbol set and falls back to a phone symbol. Use an empty ringtone for the system default, `silent` for vibration only or a readable content://media/ ringtone URI from the receiving phone. Vibration values alternate delay and vibration duration in milliseconds. TTS requires an installed language voice. Use offline voices for local playback.
+Search profile and button icons by name or MDI ID. Clear an existing choice with × to search again. Select the phone ringtone, notification sound, alarm, vibration only or **Selected on phone**. For the last option, use **Choose ringtone** on the Android home screen. The sound selection stays on that phone. Existing media URIs continue to work. Android notification settings can override a channel.
+
+Automatic audio output uses the speaker for camera calls and announcements and the earpiece for other calls. Set an explicit earpiece, speaker or headset preference per profile. Tap the current output to change it during a call. Vibration values alternate delay and vibration duration in milliseconds. TTS requires an installed language voice. Use offline voices for local playback.
 
 In Settings select a language, preferred codec, jitter target (60–120 ms), history retention (0–365 days), maximum call duration (default 300 seconds) and concurrent call limit (default three). The newest 500 outcomes fit in the history. Setting retention to zero clears the log. Device sensors retain their most recent values. Revocation terminates active sessions and removes the credential. Device registry cleanup can take one minute.
+
+## Camera calls
+
+Choose a camera with working talkback in HA, select **Two-way audio** and leave **Talk to** set to **Camera**. Accept the call and grant microphone access. Talk normally without holding a button. The camera connection status distinguishes a negotiated duplex stream, listen-only audio and unavailable audio. Negotiation cannot confirm the physical speaker volume. Check HA preview settings and camera-specific audio settings. Providers limited to snapshots or a one-way stream cannot supply a microphone return path. On such cameras choose **Browser** if an operator is available.
 
 ## Automation contract
 
@@ -40,10 +46,10 @@ Use the device ID shown in Devices. Services require administrator access or a p
 
 | Action | Data |
 | --- | --- |
-| callbridge.start_call | Required target_device (ID, list or all). Optional profile, title, subtitle, audio_mode, camera_entity, actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
+| callbridge.start_call | Required target_device (ID, list or all). Optional profile, title, subtitle, audio_mode, camera_entity, audio_peer (camera or panel), output (auto, speaker, earpiece or headset), actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
 | callbridge.hangup_call | Exactly one of call_id or target_device |
-| callbridge.send_call_update | call_id and any of title, subtitle, camera_entity or actions. Sending the same camera again refreshes the preview. |
+| callbridge.send_call_update | call_id and any of title, subtitle, camera_entity or actions. The camera can only be changed before answer. |
 
 Title, subtitle and button label accept a string or an object with en and de. Each button has id and label, optionally icon and hangup. Listen for callbridge_call_started, callbridge_call_ringing, callbridge_call_answered, callbridge_call_declined, callbridge_call_missed and callbridge_call_ended. The callbridge_action_pressed event includes call_id, device_id, action_id and profile. Scope automations to a trusted device, profile and current call. A compromised device or privileged HA user could request an action. Test with a harmless script before connecting physical access controls.
 
-To install a blueprint, import its GitHub file URL under Settings → Automations & scenes → Blueprints. Select the bell sensor, the exact phone ID and the target lock. The supplied automation listens for 30 seconds. On the lock screen, dismiss the keyguard and tap the action again.
+To install a blueprint, import its GitHub file URL under Settings → Automations & scenes → Blueprints. Select the bell sensor, the exact phone ID and the target lock. The supplied automation listens for 30 seconds. When pressing a button on a locked phone, complete the unlock prompt. The request continues only if the same call is still present. A confirmation means HA accepted the service request. Check script traces for later failures.

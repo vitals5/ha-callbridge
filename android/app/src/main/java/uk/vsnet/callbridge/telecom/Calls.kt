@@ -88,6 +88,7 @@ fun BridgeApp.notifyCall() {
     if (active || m.optBoolean("outgoing")) return
     val notifications = getSystemService(NotificationManager::class.java)
     val tone = m.optString("ringtone")
+    val localTone = if (tone == "device") vault.prefs.getString("localTone", null)?.let(Uri::parse) else null
     val pattern = m.optJSONArray("vibration")
     val vibration = if (pattern != null && pattern.length() > 0) {
         LongArray(pattern.length()) {
@@ -96,9 +97,12 @@ fun BridgeApp.notifyCall() {
     } else {
         longArrayOf(0, 600, 400, 600)
     }
-    val channel = "ring-" + listOf(m.optString("profile"), tone, vibration.toList(), m.optBoolean("dnd")).hashCode()
+    val channel = "ring-" + listOf(m.optString("profile"), tone, localTone, vibration.toList(), m.optBoolean("dnd")).hashCode()
     val uri = when {
         tone == "silent" -> null
+        localTone != null -> localTone
+        tone == "notification" -> RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        tone == "alarm" -> RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
         tone.startsWith("content://media/") -> Uri.parse(tone)
         else -> RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
     }

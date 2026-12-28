@@ -1,6 +1,34 @@
 import { html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 
+declare const __MDI_NAMES__: string[];
+const common = [
+  "doorbell",
+  "doorbell-video",
+  "bell",
+  "door",
+  "lock",
+  "lock-open",
+  "camera",
+  "video",
+  "phone",
+  "alarm-light",
+  "check",
+  "lightbulb",
+  "water",
+  "home",
+  "gate",
+  "microphone",
+  "volume-high",
+  "speaker",
+];
+const iconNames = [
+  ...new Set([
+    ...common,
+    ...(typeof __MDI_NAMES__ === "undefined" ? [] : __MDI_NAMES__),
+  ]),
+];
+
 export type Catalog = {
   states?: Record<string, { attributes: { friendly_name?: string } }>;
   services?: Record<string, Record<string, { name?: string }>>;
@@ -26,6 +54,8 @@ export type Profile = {
   timeout_s?: number;
   audio_mode?: string;
   camera_entity?: string;
+  audio_peer?: string;
+  output?: string;
   ringtone?: string;
   vibration?: number[];
   dnd?: boolean;
@@ -65,6 +95,15 @@ export function search(catalog: Catalog, domain: string, query: string) {
   const match = (id: string, name: string) =>
     (name + " " + id).toLowerCase().includes(query.trim().toLowerCase());
   const rows: { id: string; name: string }[] = [];
+  if (domain === "icons") {
+    return iconNames
+      .filter((name) => match("mdi:" + name, ""))
+      .sort(
+        (a, b) => Number("mdi:" + b === query) - Number("mdi:" + a === query),
+      )
+      .slice(0, 40)
+      .map((name) => ({ id: "mdi:" + name, name: "mdi:" + name }));
+  }
   if (domain === "services") {
     for (const [key, services] of Object.entries(catalog.services ?? {})) {
       for (const [service, info] of Object.entries(services)) {
@@ -129,7 +168,22 @@ export class ProfileEditor {
     set: (s: string) => void,
   ) {
     const active = this.picker === key;
-    const rows = active ? search(h, domain, this.query) : [];
+    const symbols = domain === "icons";
+    const term = symbols
+      ? this.query
+          .toLowerCase()
+          .replace(/tür(klingel)?|klingel/g, "doorbell")
+          .replace(/schloss/g, "lock")
+          .replace(/kamera/g, "camera")
+          .replace(/telefon/g, "phone")
+          .replace(/licht/g, "light")
+          .replace(/glocke/g, "bell")
+          .replace(/haus/g, "home")
+          .replace(/wasser/g, "water")
+          .replace(/öffnen/g, "open")
+          .replace(/lautsprecher/g, "speaker")
+      : this.query;
+    const rows = active ? search(h, domain, term) : [];
     const name = value
       ? h.states?.[value]?.attributes.friendly_name
       : undefined;
@@ -158,8 +212,7 @@ export class ProfileEditor {
           ? html`<div class="field-title">${title}</div>
               <div class="chosen">
                 <div>
-                  <strong>${name ?? value}</strong
-                  >${name ? html`<small>${value}</small>` : nothing}
+                  ${symbols ? html`<ha-icon .icon=${value}></ha-icon> ` : nothing}<strong>${name ?? value}</strong>${name ? html`<small>${value}</small>` : nothing}
                 </div>
                 <button
                   type="button"
@@ -201,7 +254,7 @@ export class ProfileEditor {
       ${
         active
           ? html`<div class="matches">
-              ${rows.length ? rows.map((r) => html`<button type="button" @click=${() => pick(r.id)}>${r.name}${r.id !== r.name ? html`<small>${r.id}</small>` : nothing}</button>`) : html`<small>${t("noMatches")}</small>`}
+              ${rows.length ? rows.map((r) => html`<button type="button" class=${symbols ? "symbol" : ""} @click=${() => pick(r.id)}>${symbols ? html`<ha-icon .icon=${r.id}></ha-icon>` : nothing}${r.name}${r.id !== r.name ? html`<small>${r.id}</small>` : nothing}</button>`) : html`<small>${t("noMatches")}</small>`}
               <button type="button" @click=${close}>${t("cancel")}</button>
             </div>`
           : nothing
@@ -347,7 +400,7 @@ export class ProfileEditor {
           <details>
             <summary>${t("buttonOptions")}</summary>
             <section>
-              ${field("action", a.id, (v) => (a.id = v))}${field("icon", a.icon ?? "", (v) => (a.icon = v))}
+              ${field("action", a.id, (v) => (a.id = v))}${lookup("action_icon" + i, t("icon"), "icons", a.icon, (v) => (a.icon = v))}
               ${
                 x
                   ? html`<label
@@ -368,6 +421,8 @@ export class ProfileEditor {
         </section>`,
       );
     };
+    const tones = ["ringDefault", "device", "notification", "alarm", "silent"];
+    const tone = p.ringtone || "ringDefault";
     const title = label(p.title, lang).trim();
     const key = this.customId.trim() || profileId(title);
     const persist = async (remove = false) => {
@@ -488,13 +543,31 @@ export class ProfileEditor {
                   /></label>
                 </section>
                 ${lookup("camera_entity", t("camera_entity"), "camera", p.camera_entity, (v) => (p.camera_entity = v))}
+                ${
+                  p.camera_entity && (p.audio_mode ?? "two_way") === "two_way"
+                    ? html`${select("audio_peer", ["camera", "panel"], p.audio_peer ?? "camera", (v) => (p.audio_peer = v))}
+                        <small
+                          >${t(p.audio_peer === "panel" ? "browserHint" : "talkbackHint")}</small
+                        >`
+                    : nothing
+                }
+                ${select("output", ["auto", "speaker", "earpiece", "headset"], p.output ?? "auto", (v) => (p.output = v))}
+                ${!p.output || p.output === "auto" ? html`<small>${t("outputHint")}</small>` : nothing}
                 ${p.audio_mode === "one_way_in" || p.announce ? field("tts_message", p.tts_message ?? "", (v) => (p.tts_message = v)) : nothing}
                 <details>
                   <summary>${t("more")}</summary>
                   <section>
-                    ${field("icon", p.icon ?? "mdi:phone", (v) => (p.icon = v))}
+                    ${lookup("icon", t("icon"), "icons", p.icon, (v) => (p.icon = v))}
                     ${field("color", p.color ?? "#13766c", (v) => (p.color = v), false, "color")}
-                    ${field("ringtone", p.ringtone ?? "", (v) => (p.ringtone = v))}
+                    ${select(
+                      "ringtone",
+                      tones.includes(tone) ? tones : [...tones, "savedTone"],
+                      tones.includes(tone) ? tone : "savedTone",
+                      (v) => {
+                        if (v !== "savedTone")
+                          p.ringtone = v === "ringDefault" ? "" : v;
+                      },
+                    )}
                     ${field("vibration", this.vibration, (v) => (this.vibration = v))}
                     ${checkbox("dnd", p.dnd, (v) => (p.dnd = v))}
                     ${checkbox("announce", p.announce, (v) => (p.announce = v))}

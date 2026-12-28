@@ -5,7 +5,7 @@ Use Python 3.14, Node 22, JDK 17, Android SDK 36, Build Tools 35.0.0, NDK 27.2.1
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-pip install homeassistant==2026.12.3 pytest pytest-asyncio ruff mypy
+pip install homeassistant==2026.12.3 aiortc==1.18.0 pytest pytest-asyncio ruff mypy
 python scripts/check_clean_refs.py
 ruff check custom_components scripts tests
 mypy custom_components/callbridge
@@ -37,9 +37,11 @@ Record phone model, OS, network, codec, timestamps, observed latency and outcome
 | Upgrade and onboarding | Install over a paired phone, finish step 3, reopen on the home screen and revisit Permissions without changing SIM settings |
 | Profile editor | At 360 px width, find a camera by name, add a script button and save. Reload, press from a simulated recipient and check a virtual switch |
 | Two Android phones | Dial from the home screen, accept, alternate speakers and talk simultaneously |
-| Bluetooth, speaker, earpiece | Route changes, mute, PTT press and release, no residual capture after hangup |
+| Bluetooth, speaker, earpiece | Route changes, mute and continuous speech after answer. Verify no residual capture after hangup |
 | Two phones ringing | Decline one and answer the other. In a second run answer immediately and check the other stops |
-| Action while locked | Unlock first. Check event call ID, device, profile and action with a harmless automation |
+| Camera intercom | Check live images, camera speaker, phone speaker and mute. Test Browser as a separate audio peer. |
+| Ringtone | Select a local tone, select it in the profile and verify the corresponding notification channel. |
+| Action while locked | Tap a button and complete unlock. Cancel unlock on a second call and check nothing runs. Check event call ID, device, profile and action with a harmless automation |
 | Wi-Fi to LTE | Signaling reconnects or terminates cleanly. Lost media ends the call |
 | Timeout, token revocation and HA restart | No stranded microphone or stale session access |
 | Packet bursts | Buffer bounded, old speech discarded, gaps concealed, RTT and drops observable |
