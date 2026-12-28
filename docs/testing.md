@@ -21,6 +21,8 @@ Install the debug package from android/app/build/outputs/apk/debug only on a tes
 
 Run scripts/smoke.py only against a disposable configured HA with a dummy notify.mobile_app_test service. Supply HA_URL and an administrator HA_TOKEN in the environment. The script creates and revokes two simulated devices, redeems a pairing code twice, rings a group, checks first-answer behavior, rejects access by the losing phone, relays PCM in both directions and exercises an action. It changes history and fires real events. Disable physical automations before testing.
 
+Run **Android launch check** from the Actions tab to install the latest published APK on an Android 15 emulator and capture the onboarding screen. The job checks the downloaded checksums, process and visible UI. It does not pair with a server.
+
 ## Field matrix
 
 Record phone model, OS, network, codec, timestamps, observed latency and outcome for each run. These are acceptance targets, not measurements.
