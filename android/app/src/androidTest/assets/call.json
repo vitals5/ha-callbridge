@@ -1,0 +1,11 @@
+{
+  "call_id": "preview",
+  "type": "call.active",
+  "title": {"en": "Front door", "de": "Haustür"},
+  "audio_mode": "two_way",
+  "actions": [
+    {"id": "door", "icon": "mdi:door-open", "label": {"en": "Open door", "de": "Tür öffnen"}},
+    {"id": "gate", "icon": "mdi:gate", "label": {"en": "Open gate", "de": "Tor öffnen"}},
+    {"id": "light", "icon": "mdi:lightbulb-on-outline", "label": {"en": "Turn on light", "de": "Licht einschalten"}}
+  ]
+}

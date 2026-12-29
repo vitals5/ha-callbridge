@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import uk.vsnet.callbridge.BridgeApp
 import uk.vsnet.callbridge.R
@@ -53,6 +55,9 @@ class IncomingCallActivity : ComponentActivity() {
             if (call == null) {
                 LaunchedEffect(Unit) { finish() }
                 return@setContent
+            }
+            val icons by produceState<CallIcons?>(null) {
+                value = withContext(Dispatchers.IO) { CallIcons(assets.open("mdi.properties")) }
             }
             Screen(compact = true) {
                 val outgoing = call.optBoolean("outgoing")
@@ -101,13 +106,11 @@ class IncomingCallActivity : ComponentActivity() {
                                 app.press(cid, actionId)
                             }
                         }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = app.connected && app.pendingAction.isEmpty()) {
-                            val glyph = when (action.optString("icon")) {
-                                "mdi:lock-open" -> "🔓 "
-                                "mdi:check" -> "✓ "
-                                "mdi:bell-off" -> "🔕 "
-                                else -> ""
+                            icons?.glyph(action.optString("icon"))?.let {
+                                CallIcon(it)
+                                Spacer(Modifier.width(10.dp))
                             }
-                            Text(glyph + app.label(action, "label"))
+                            Text(app.label(action, "label"))
                         }
                         if (lock.isDeviceLocked) Text(app.text(R.string.unlock))
                     }
@@ -129,31 +132,26 @@ class IncomingCallActivity : ComponentActivity() {
                     Button({ answer() }, Modifier.fillMaxWidth().height(64.dp)) { Text(app.text(R.string.answer)) }
                 }
                 Button(
-                    {
-                        app.end()
-                    },
-                    Modifier.fillMaxWidth().height(
-                        64.dp
-                    ),
+                    onClick = { app.end() },
+                    modifier = Modifier.fillMaxWidth().height(64.dp),
                     colors = if (test) {
                         ButtonDefaults.buttonColors()
                     } else {
-                        ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error
-                        )
+                        ButtonDefaults.buttonColors(containerColor = Color(0xFFC62828), contentColor = Color.White)
                     }
                 ) {
-                    Text(
-                        app.text(
-                            if (test) {
-                                R.string.close_test
-                            } else if (app.active || outgoing) {
-                                R.string.hangup
-                            } else {
-                                R.string.reject
-                            }
-                        )
-                    )
+                    if (!test) {
+                        icons?.glyph("mdi:phone-hangup")?.let {
+                            CallIcon(it)
+                            Spacer(Modifier.width(10.dp))
+                        }
+                    }
+                    val label = when {
+                        test -> R.string.close_test
+                        app.active || outgoing -> R.string.hangup
+                        else -> R.string.reject
+                    }
+                    Text(app.text(label), style = MaterialTheme.typography.titleMedium)
                 }
                 repeat((call.optJSONArray("extra_cameras")?.length() ?: 0).coerceAtMost(4)) {
                     CameraImage(it + 1)

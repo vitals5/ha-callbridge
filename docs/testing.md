@@ -48,3 +48,9 @@ Record phone model, OS, network, codec, timestamps, observed latency and outcome
 | Diagnostics | No URLs, credentials, button values, labels, images or voice recordings |
 
 Measure acoustic latency with synchronized capture at both endpoints. The in-app echo probe only measures relay RTT. For a useful wake distribution collect at least 20 attempts per network and tier and report median, 95th percentile and misses separately.
+
+## Call screen icons
+
+The Android app includes the unmodified Material Design Icons font from `@mdi/font` 7.4.47 (Pictogrammers, Apache 2.0). The font, license and icon index ship in the APK. When updating the icon set, match the panel's `@mdi/svg` version, copy `fonts/materialdesignicons-webfont.ttf` to `android/app/src/main/res/font/mdi.ttf`, verify the package license and update the version and checksum in `scripts/icon_index.py`. After running `npm ci` in frontend, run `python3 scripts/icon_index.py` from the repository root. CI checks the committed index.
+
+Run **Android launch check** with the call screen option enabled to render an isolated call with three configured icons on an Android 15 emulator. Inspect both theme captures for the door, gate, light and red hang-up button. The fixture is confined to the instrumentation APK. The default workflow still tests the signed release.

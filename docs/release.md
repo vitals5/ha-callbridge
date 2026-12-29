@@ -1,20 +1,8 @@
-Update **both** the Home Assistant integration and Android app. Restart Home Assistant, reload the panel and install the signed APK over the previous version. Existing pairings and primary camera settings are retained.
+## Android call screen
 
-## Home Assistant
+- Hang up and Decline now use a red button with a white hang-up icon in light and dark themes. Closing a wake test retains its normal color.
+- Action buttons display the icons chosen in the profile editor. All 7,447 Material Design Icons from the panel are available offline. An empty icon selection keeps a text-only button.
 
-- **Start a call** now has two dropdowns for device and profile. End or update a call by choosing its device. Advanced YAML fields and existing call IDs still work.
-- Add up to four video-only cameras to the primary camera. Only the primary camera can receive phone audio.
-- On the HA go2rtc provider, negotiate camera and microphone audio separately so the two directions can use different codecs. Native camera providers retain their existing negotiation.
-- Choose a vibration preset or specify a repeating pattern in milliseconds.
+Install the signed APK over the previous version to keep your pairing. Existing Home Assistant profiles on v0.1.5 work without a server update. To choose a symbol, open **Profiles → Call buttons**, expand the button options, select an icon and save the profile.
 
-## Android
-
-- Profile action buttons appear under the title, before the camera feeds.
-- The home screen lists the ten most recent calls for this phone, subject to the HA history retention setting.
-- CallBridge controls vibration while ringing and stops it on answer, dismissal or timeout. Android sound and interruption policies still apply.
-
-## Installation and testing
-
-Use HACS or extract `CallBridge-HA-v0.1.5.zip` into the HA configuration directory. The flat `callbridge.zip` is for HACS.
-
-For Reolink select a live RTSP stream and enable the two-way audio preview in Home Assistant Labs where applicable. Verify talkback on that entity in HA. Tests used a simulated RTSP camera with different G.711 formats for receiving and speaking, a native WebRTC test camera and four additional feeds. Physical Reolink, Ring and phone hardware still require device testing.
+The Home Assistant packages are included for version consistency. There are no server or protocol changes.
