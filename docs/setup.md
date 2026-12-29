@@ -30,25 +30,29 @@ Select **Add button**, give it a label and choose what happens when pressed. Cho
 
 Direct actions are available to every phone receiving the call and run at most once per button per call. Only select trusted recipients. Direct actions also emit the button event. Keep **Send event only** if an existing automation or blueprint performs the same task. The supplied door profile starts in event-only mode.
 
-Search profile and button icons by name or MDI ID. Clear an existing choice with × to search again. Select the phone ringtone, notification sound, alarm, vibration only or **Selected on phone**. For the last option, use **Choose ringtone** on the Android home screen. The sound selection stays on that phone. Existing media URIs continue to work. Android notification settings can override a channel.
+Search profile and button icons by name or MDI ID. Clear an existing choice with × to search again. Select the phone ringtone, notification sound, alarm, no ringtone or **Selected on phone**. For the last option, use **Choose ringtone** on the Android home screen. The sound selection stays on that phone. Existing media URIs continue to work. Android notification settings can override a channel.
 
-Automatic audio output uses the speaker for camera calls and announcements and the earpiece for other calls. Set an explicit earpiece, speaker or headset preference per profile. Tap the current output to change it during a call. Vibration values alternate delay and vibration duration in milliseconds. TTS requires an installed language voice. Use offline voices for local playback.
+Automatic audio output uses the speaker for camera calls and announcements and the earpiece for other calls. Set an explicit earpiece, speaker or headset preference per profile. Tap the current output to change it during a call. Choose a vibration preset or enter alternating buzz and pause lengths in milliseconds. For example, `300, 180, 300, 1100` gives two pulses and a longer pause before repeating. A single duration creates a pulse followed by a one-second pause. A leading zero from an older pattern is accepted. Choose **Off** to disable vibration. Check the phone sound mode, vibration intensity and interruption settings. TTS requires an installed language voice. Use offline voices for local playback.
 
-In Settings select a language, preferred codec, jitter target (60–120 ms), history retention (0–365 days), maximum call duration (default 300 seconds) and concurrent call limit (default three). The newest 500 outcomes fit in the history. Setting retention to zero clears the log. Device sensors retain their most recent values. Revocation terminates active sessions and removes the credential. Device registry cleanup can take one minute.
+In Settings select a language, preferred codec, jitter target (60–120 ms), history retention (0–365 days), maximum call duration (default 300 seconds) and concurrent call limit (default three). The newest 500 outcomes fit in the history. The Android home screen requests the ten most recent calls for that phone. New entries include the call title, direction, time and result. Wake tests are excluded. Setting retention to zero clears the log. Device sensors retain their most recent values. Revocation terminates active sessions and removes the credential. Device registry cleanup can take one minute.
 
 ## Camera calls
 
 Choose a camera with working talkback in HA, select **Two-way audio** and leave **Talk to** set to **Camera**. Accept the call and grant microphone access. Talk normally without holding a button. The camera connection status distinguishes a negotiated duplex stream, listen-only audio and unavailable audio. Negotiation cannot confirm the physical speaker volume. Check HA preview settings and camera-specific audio settings. Providers limited to snapshots or a one-way stream cannot supply a microphone return path. On such cameras choose **Browser** if an operator is available.
 
+Select up to four additional camera entities by name after the first camera. The list order determines display order. To change the microphone destination select a new primary camera before calling. Additional feeds use video-only sessions while a call is active. Cameras without live WebRTC use periodic snapshots where available. Each additional stream consumes HA decoding resources and network bandwidth.
+
+For [Reolink](https://www.home-assistant.io/integrations/reolink/#two-way-audio) use a live stream such as Fluent, select the RTSP protocol in the integration and enable the two-way audio preview under Settings → System → Labs where required. Test both directions in the HA live view over HTTPS. The camera name alone cannot confirm support.
+
 ## Automation contract
 
-Use the device ID shown in Devices. Services require administrator access or a privileged automation context.
+Choose **CallBridge → Start a call** in the HA action editor, then select a phone and a profile. Edit the profile to change call behavior. End a call by device or update the title, subtitle or ringing camera by device. Reload the editor if a new pairing or profile is missing. In YAML use the device ID shown in Devices. Services require administrator access or a privileged automation context.
 
 | Action | Data |
 | --- | --- |
-| callbridge.start_call | Required target_device (ID, list or all). Optional profile, title, subtitle, audio_mode, camera_entity, audio_peer (camera or panel), output (auto, speaker, earpiece or headset), actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
+| callbridge.start_call | Required target_device (ID, list or all). Optional profile, title, subtitle, audio_mode, camera_entity, extra_cameras (list of up to four), audio_peer (camera or panel), output (auto, speaker, earpiece or headset), actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
 | callbridge.hangup_call | Exactly one of call_id or target_device |
-| callbridge.send_call_update | call_id and any of title, subtitle, camera_entity or actions. The camera can only be changed before answer. |
+| callbridge.send_call_update | Either call_id or target_device and any of title, subtitle, camera_entity or actions. The camera can only be changed before answer. |
 
 Title, subtitle and button label accept a string or an object with en and de. Each button has id and label, optionally icon and hangup. Listen for callbridge_call_started, callbridge_call_ringing, callbridge_call_answered, callbridge_call_declined, callbridge_call_missed and callbridge_call_ended. The callbridge_action_pressed event includes call_id, device_id, action_id and profile. Scope automations to a trusted device, profile and current call. A compromised device or privileged HA user could request an action. Test with a harmless script before connecting physical access controls.
 

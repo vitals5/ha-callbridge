@@ -54,6 +54,7 @@ export type Profile = {
   timeout_s?: number;
   audio_mode?: string;
   camera_entity?: string;
+  extra_cameras?: string[];
   audio_peer?: string;
   output?: string;
   ringtone?: string;
@@ -122,6 +123,14 @@ export function search(catalog: Catalog, domain: string, query: string) {
   return rows.sort((a, b) => a.name.localeCompare(b.name)).slice(0, 30);
 }
 
+const patterns: Record<string, string> = {
+  regular: "",
+  shortPulse: "250, 900",
+  doublePulse: "300, 180, 300, 1100",
+  longPulse: "900, 600",
+  noPulse: "0",
+};
+
 type Translate = (key: string) => string;
 type Save = (id: string, fields?: Profile, create?: boolean) => Promise<void>;
 type DraftButton = Button & { json: string };
@@ -132,6 +141,7 @@ export class ProfileEditor {
   private buttons: DraftButton[] = [];
   private customId = "";
   private vibration = "";
+  private pattern = "regular";
   private dirty = false;
   private saving = false;
   private status = "";
@@ -153,6 +163,9 @@ export class ProfileEditor {
       json: a.execute?.data ? JSON.stringify(a.execute.data, null, 2) : "",
     }));
     this.vibration = p.vibration?.join(", ") ?? "";
+    this.pattern =
+      Object.keys(patterns).find((k) => patterns[k] === this.vibration) ??
+      "customPulse";
     this.status = this.picker = this.query = "";
     this.dirty = false;
     this.redraw();
@@ -183,7 +196,15 @@ export class ProfileEditor {
           .replace(/öffnen/g, "open")
           .replace(/lautsprecher/g, "speaker")
       : this.query;
-    const rows = active ? search(h, domain, term) : [];
+    const used = [
+      this.draft?.camera_entity,
+      ...(this.draft?.extra_cameras ?? []),
+    ];
+    const rows = active
+      ? search(h, domain, term).filter(
+          (r) => domain !== "camera" || !used.includes(r.id),
+        )
+      : [];
     const name = value
       ? h.states?.[value]?.attributes.friendly_name
       : undefined;
@@ -433,8 +454,15 @@ export class ProfileEditor {
       };
       if (remove && !confirm(t("confirm"))) return;
       if (!remove) {
+        if (!p.camera_entity && p.extra_cameras?.length)
+          return error("mainRequired");
         if (!title || !identifier.test(key)) return error("invalidId");
         if (!id && Object.hasOwn(profiles, key)) return error("duplicateId");
+        if (
+          this.pattern === "customPulse" &&
+          !/^\s*\d+(\s*,\s*\d+)*\s*$/.test(this.vibration)
+        )
+          return error("invalidVibration");
         p.vibration = this.vibration.trim()
           ? this.vibration.split(",").map(Number)
           : [];
@@ -544,6 +572,27 @@ export class ProfileEditor {
                 </section>
                 ${lookup("camera_entity", t("camera_entity"), "camera", p.camera_entity, (v) => (p.camera_entity = v))}
                 ${
+                  p.camera_entity || p.extra_cameras?.length
+                    ? html`
+                        <small>${t("cameraHint")}</small>
+                        ${(p.extra_cameras ?? []).map((camera, i) => lookup("extra_" + i, t("camera") + " " + (i + 2), "camera", camera, () => p.extra_cameras!.splice(i, 1)))}
+                        ${
+                          p.camera_entity && (p.extra_cameras?.length ?? 0) < 4
+                            ? lookup(
+                                "extra_camera",
+                                t("extraCamera"),
+                                "camera",
+                                "",
+                                (v) => {
+                                  if (v) (p.extra_cameras ??= []).push(v);
+                                },
+                              )
+                            : nothing
+                        }
+                      `
+                    : nothing
+                }
+                ${
                   p.camera_entity && (p.audio_mode ?? "two_way") === "two_way"
                     ? html`${select("audio_peer", ["camera", "panel"], p.audio_peer ?? "camera", (v) => (p.audio_peer = v))}
                         <small
@@ -568,7 +617,16 @@ export class ProfileEditor {
                           p.ringtone = v === "ringDefault" ? "" : v;
                       },
                     )}
-                    ${field("vibration", this.vibration, (v) => (this.vibration = v))}
+                    ${select(
+                      "pattern",
+                      [...Object.keys(patterns), "customPulse"],
+                      this.pattern,
+                      (v) => {
+                        this.pattern = v;
+                        if (v !== "customPulse") this.vibration = patterns[v];
+                      },
+                    )}
+                    ${this.pattern === "customPulse" ? html`${field("vibration", this.vibration, (v) => (this.vibration = v))}<small>${t("pulseHint")}</small>` : nothing}
                     ${checkbox("dnd", p.dnd, (v) => (p.dnd = v))}
                     ${checkbox("announce", p.announce, (v) => (p.announce = v))}
                     ${p.audio_mode !== "one_way_in" && !p.announce ? field("tts_message", p.tts_message ?? "", (v) => (p.tts_message = v)) : nothing}

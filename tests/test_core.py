@@ -140,3 +140,53 @@ def test_blueprints():
     for lang in ("en", "de"):
         doc = load_yaml(f"blueprints/automation/callbridge/door_{lang}.yaml")
         assert BLUEPRINT_SCHEMA(doc)["blueprint"]["domain"] == "automation"
+
+
+def test_camera_limits():
+    main = "camera.front"
+    extra = [f"camera.side_{i}" for i in range(4)]
+    assert PROFILE(dict(camera_entity=main, extra_cameras=extra))["extra_cameras"] == extra
+    for invalid in [extra + ["camera.fifth"], [main], ["light.kitchen"], extra[:1] * 2]:
+        with pytest.raises(vol.Invalid):
+            PROFILE(dict(camera_entity=main, extra_cameras=invalid))
+    with pytest.raises(vol.Invalid):
+        PROFILE(dict(extra_cameras=extra))
+
+
+async def test_history_is_device_scoped(bridge):
+    b = bridge
+    for i in range(12):
+        cid = b.start(dict(target_device="A", title=str(i), tts_message="private"))
+        b.end(b.calls[cid], "missed")
+    assert b.recent("B") == []
+    assert [r["title"] for r in b.recent("A")] == [str(i) for i in range(11, 1, -1)]
+    assert "private" not in str(b.recent("A"))
+    cid = b.start(dict(target_device="B"), "C")
+    b.end(b.calls[cid], "declined")
+    assert b.recent("C")[0]["outgoing"] and not b.recent("B")[0]["outgoing"]
+    b.settings["retention_days"] = 0
+    assert b.recent("A") == []
+
+
+def test_service_choices(bridge):
+    from custom_components.callbridge import services
+
+    b = bridge
+    b.service_templates = services.load_templates()
+    b.settings["language"] = "de"
+    b.devices["A"]["name"] = "Kitchen"
+    with patch.object(services, "async_set_service_schema") as setter:
+        services.refresh(b)
+        fields = {call.args[2]: call.args[3]["fields"] for call in setter.call_args_list}
+    assert set(fields["start_call"]) == {"target_device", "profile"}
+    assert set(fields["hangup_call"]) == {"target_device"}
+    assert {"value": "A", "label": "Kitchen"} in fields["start_call"]["target_device"]["selector"][
+        "select"
+    ]["options"]
+    assert {"value": "door", "label": "Haustür"} in fields["start_call"]["profile"]["selector"][
+        "select"
+    ]["options"]
+    assert "all" not in {
+        opt["value"]
+        for opt in fields["send_call_update"]["target_device"]["selector"]["select"]["options"]
+    }

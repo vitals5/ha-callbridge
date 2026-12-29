@@ -45,6 +45,7 @@ type Call = Session &
     type: string;
     snapshot_url: string;
     video_url?: string;
+    video_urls?: string[];
     camera_audio?: boolean;
   };
 const tabs = ["intercom", "devices", "profiles", "history", "settings"];
@@ -81,8 +82,8 @@ class Panel extends LitElement {
   private pending = false;
   private call?: Call;
   private audio?: Duplex;
-  private snapshot = "";
-  private video?: WebSocket;
+  private snapshots: string[] = [];
+  private videos: WebSocket[] = [];
   private connecting = false;
   set hass(value: Hass) {
     const first = !this.home;
@@ -212,28 +213,31 @@ class Panel extends LitElement {
           this.hangup(true);
         }
       }
-      if (this.snapshot) URL.revokeObjectURL(this.snapshot);
-      this.snapshot = "";
-      this.video?.close();
-      if (m.video_url && m.video_url.startsWith("/api/callbridge/ws/video/")) {
-        const ws = (this.video = new WebSocket(
-          new URL(m.video_url, location.origin).href.replace(/^http/, "ws"),
-        ));
+      this.stopVideos();
+      const paths = m.video_urls ?? (m.video_url ? [m.video_url] : []);
+      paths.slice(0, 5).forEach((path, slot) => {
+        if (!path.startsWith("/api/callbridge/ws/video/")) return;
+        const ws = new WebSocket(
+          new URL(path, location.origin).href.replace(/^http/, "ws"),
+        );
+        this.videos.push(ws);
         ws.onopen = () => ws.send(JSON.stringify({ token: m.audio_token }));
         ws.onmessage = (e) => {
           if (this.call !== m || !(e.data instanceof Blob)) return;
-          if (this.snapshot) URL.revokeObjectURL(this.snapshot);
-          this.snapshot = URL.createObjectURL(e.data);
+          const previous = this.snapshots[slot];
+          if (previous) URL.revokeObjectURL(previous);
+          this.snapshots[slot] = URL.createObjectURL(e.data);
           this.requestUpdate();
         };
-      } else if (m.snapshot_url) {
+      });
+      if (!paths.length && m.snapshot_url) {
         try {
           const r = await fetch(m.snapshot_url, {
             headers: { Authorization: "Bearer " + m.audio_token },
             cache: "no-store",
           });
           if (r.ok && m === this.call)
-            this.snapshot = URL.createObjectURL(await r.blob());
+            this.snapshots[0] = URL.createObjectURL(await r.blob());
         } catch {
           this.fail();
         }
@@ -241,14 +245,17 @@ class Panel extends LitElement {
     }
     this.requestUpdate();
   }
+  private stopVideos() {
+    this.videos.forEach((ws) => ws.close());
+    this.videos = [];
+    this.snapshots.forEach((url) => URL.revokeObjectURL(url));
+    this.snapshots = [];
+  }
   private stop() {
-    this.video?.close();
-    this.video = undefined;
+    this.stopVideos();
     this.audio?.close();
     this.audio = this.call = undefined;
     this.pending = false;
-    if (this.snapshot) URL.revokeObjectURL(this.snapshot);
-    this.snapshot = "";
     this.requestUpdate();
   }
   private hangup(error = false) {
@@ -308,7 +315,7 @@ class Panel extends LitElement {
     return html`<section class="split">
       <section>
         <article class="hero">
-          ${this.snapshot ? html`<img src=${this.snapshot} alt=${t("live")} />` : html`<ha-icon .icon=${p.icon || "mdi:phone-in-talk"}></ha-icon>`}
+          ${this.snapshots.length ? this.snapshots.map((url, i) => (url ? html`<img src=${url} alt=${t("camera") + " " + (i + 1)} />` : nothing)) : html`<ha-icon .icon=${p.icon || "mdi:phone-in-talk"}></ha-icon>`}
           <h2>${c ? label(c.title, this.lang) : t("ready")}</h2>
           <p>
             ${c ? label(c.subtitle, this.lang) + " · " + t(c.type === "call.active" ? "active" : "ringing") : label(p.title, this.lang)}
@@ -657,7 +664,7 @@ class Panel extends LitElement {
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.4" : "/callbridge-brand/logo.png?v=0.1.4"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.5" : "/callbridge-brand/logo.png?v=0.1.5"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>

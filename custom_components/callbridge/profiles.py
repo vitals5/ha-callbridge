@@ -29,6 +29,7 @@ FIELDS = {
     "audio_mode": MODE,
     "audio_peer": vol.In(["camera", "panel"]),
     "output": vol.In(["auto", "speaker", "earpiece", "headset"]),
+    "extra_cameras": vol.All([vol.Match(r"^camera\.[a-z0-9_]+$")], vol.Length(max=4), vol.Unique()),
     "camera_entity": vol.Match(r"^(camera\.[a-z0-9_]+)?$"),
     "ringtone": TEXT,
     "vibration": vol.All([vol.All(int, vol.Range(min=0, max=5000))], vol.Length(max=16)),
@@ -80,11 +81,23 @@ def unique_buttons(actions):
     return actions
 
 
-PROFILE = vol.Schema(
-    {
-        **FIELDS,
-        "actions": vol.All([{**ACTION, "execute": EXECUTION}], vol.Length(max=3), unique_buttons),
-    }
+def validate_cameras(fields):
+    extra = fields.get("extra_cameras", [])
+    if extra and (not fields.get("camera_entity") or fields["camera_entity"] in extra):
+        raise vol.Invalid("invalid_cameras")
+    return fields
+
+
+PROFILE = vol.All(
+    vol.Schema(
+        {
+            **FIELDS,
+            "actions": vol.All(
+                [{**ACTION, "execute": EXECUTION}], vol.Length(max=3), unique_buttons
+            ),
+        }
+    ),
+    validate_cameras,
 )
 START_FIELDS: dict = {
     **FIELDS,

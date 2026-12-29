@@ -124,7 +124,7 @@
   "ringDefault": "Telefonklingelton",
   "notification": "Benachrichtigungston",
   "alarm": "Weckton",
-  "silent": "Nur Vibration",
+  "silent": "Kein Klingelton",
   "savedTone": "Bisheriger Klingelton",
   "output": "Standard-Audioausgabe",
   "speaker": "Lautsprecher",
@@ -137,5 +137,16 @@
   "talkbackHint": "Nach dem Annehmen spricht das Telefon direkt mit der Kamera. Der Kamerastream in Home Assistant muss Gegensprechen unterstützen.",
   "browserHint": "Die Kamera liefert das Bild. Der Ton läuft zwischen Telefon und Browser.",
   "cameraCall": "Telefon ↔ Kamera · Browser-Mikrofon aus",
-  "device": "Auf dem Telefon gewählt"
+  "device": "Auf dem Telefon gewählt",
+  "cameraHint": "Nur Kamera 1 überträgt Ton. Bis zu vier weitere Kameras liefern Bild.",
+  "extraCamera": "Weitere Kamera hinzufügen",
+  "mainRequired": "Kamera 1 auswählen oder die weiteren Kameras entfernen.",
+  "pattern": "Vibration",
+  "regular": "Standard",
+  "shortPulse": "Kurz",
+  "doublePulse": "Doppelimpuls",
+  "longPulse": "Lang",
+  "customPulse": "Eigenes Muster",
+  "noPulse": "Aus",
+  "pulseHint": "Abwechselnd Vibration und Pause in Millisekunden, z. B. 300, 180, 300, 1100. Das Muster wiederholt sich beim Klingeln."
 }

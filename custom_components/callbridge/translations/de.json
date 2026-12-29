@@ -64,47 +64,13 @@
   "services": {
     "start_call": {
       "name": "Anruf starten",
-      "description": "Anruf starten.",
+      "description": "Mit den Einstellungen des gewählten Profils anrufen.",
       "fields": {
         "target_device": {
-          "name": "Geräte-ID oder all",
-          "description": "Geräte-ID oder all."
+          "name": "Gerät"
         },
         "profile": {
-          "name": "Profil-ID",
-          "description": "Profil-ID."
-        },
-        "title": {
-          "name": "Titel",
-          "description": "Titel."
-        },
-        "subtitle": {
-          "name": "Untertitel",
-          "description": "Untertitel."
-        },
-        "audio_mode": {
-          "name": "Audiomodus",
-          "description": "Audiomodus."
-        },
-        "camera_entity": {
-          "name": "Kamera",
-          "description": "Kamera."
-        },
-        "actions": {
-          "name": "Tasten",
-          "description": "Tasten."
-        },
-        "timeout_s": {
-          "name": "Klingeldauer in Sekunden",
-          "description": "Klingeldauer in Sekunden."
-        },
-        "wake_tier_override": {
-          "name": "Weckstufe",
-          "description": "Weckstufe."
-        },
-        "tts_message": {
-          "name": "Sprachtext",
-          "description": "Sprachtext."
+          "name": "Anrufprofil"
         }
       }
     },
@@ -112,40 +78,34 @@
       "name": "Anruf beenden",
       "description": "Anruf beenden.",
       "fields": {
-        "call_id": {
-          "name": "Anruf-ID",
-          "description": "Anruf-ID."
-        },
         "target_device": {
-          "name": "Geräte-ID oder all",
-          "description": "Geräte-ID oder all."
+          "name": "Gerät"
         }
       }
     },
     "send_call_update": {
       "name": "Anruf aktualisieren",
-      "description": "Anruf aktualisieren.",
+      "description": "Anruf des gewählten Geräts aktualisieren. Die Kamera kann nur beim Klingeln geändert werden.",
       "fields": {
-        "call_id": {
-          "name": "Anruf-ID",
-          "description": "Anruf-ID."
+        "target_device": {
+          "name": "Gerät"
         },
         "title": {
-          "name": "Titel",
-          "description": "Titel."
+          "name": "Titel"
         },
         "subtitle": {
-          "name": "Untertitel",
-          "description": "Untertitel."
+          "name": "Untertitel"
         },
         "camera_entity": {
-          "name": "Kamera",
-          "description": "Kamera."
-        },
-        "actions": {
-          "name": "Tasten",
-          "description": "Tasten."
+          "name": "Kamera"
         }
+      }
+    }
+  },
+  "selector": {
+    "device": {
+      "options": {
+        "all": "Alle Geräte"
       }
     }
   }

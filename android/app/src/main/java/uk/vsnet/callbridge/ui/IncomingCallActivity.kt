@@ -80,28 +80,6 @@ class IncomingCallActivity : ComponentActivity() {
                 HorizontalDivider(center.width(56.dp), thickness = 3.dp, color = tint)
                 val subtitle = if (test) app.text(R.string.test_success) else app.label(call, "subtitle")
                 if (subtitle.isNotBlank()) Text(subtitle, center)
-                app.image?.let {
-                    Image(
-                        it.asImageBitmap(),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(it.width.toFloat() / it.height),
-                        contentScale = ContentScale.FillWidth
-                    )
-                }
-                if (app.active && call.optBoolean("camera_audio")) {
-                    val status = when (app.cameraStatus) {
-                        "duplex" -> R.string.camera_duplex
-                        "listen" -> R.string.camera_listen
-                        "unavailable" -> R.string.camera_unavailable
-                        else -> R.string.camera_connecting
-                    }
-                    Text(app.text(status), center, style = MaterialTheme.typography.bodyMedium)
-                }
-                if (app.active) {
-                    Controls(call)
-                } else if (!outgoing && call.optString("audio_mode") == "two_way") {
-                    Button({ answer() }, Modifier.fillMaxWidth().height(64.dp)) { Text(app.text(R.string.answer)) }
-                }
                 val actions = call.optJSONArray("actions")
                 if (!outgoing && actions != null) {
                     repeat(actions.length()) {
@@ -135,6 +113,21 @@ class IncomingCallActivity : ComponentActivity() {
                     }
                 }
                 if (app.actionFeedback != 0) Text(app.text(app.actionFeedback), center)
+                if (call.optString("camera_entity").isNotEmpty()) CameraImage(0)
+                if (app.active && call.optBoolean("camera_audio")) {
+                    val status = when (app.cameraStatus) {
+                        "duplex" -> R.string.camera_duplex
+                        "listen" -> R.string.camera_listen
+                        "unavailable" -> R.string.camera_unavailable
+                        else -> R.string.camera_connecting
+                    }
+                    Text(app.text(status), center, style = MaterialTheme.typography.bodyMedium)
+                }
+                if (app.active) {
+                    Controls(call)
+                } else if (!outgoing && call.optString("audio_mode") == "two_way") {
+                    Button({ answer() }, Modifier.fillMaxWidth().height(64.dp)) { Text(app.text(R.string.answer)) }
+                }
                 Button(
                     {
                         app.end()
@@ -162,8 +155,24 @@ class IncomingCallActivity : ComponentActivity() {
                         )
                     )
                 }
+                repeat((call.optJSONArray("extra_cameras")?.length() ?: 0).coerceAtMost(4)) {
+                    CameraImage(it + 1)
+                }
             }
         }
+    }
+
+    @Composable private fun CameraImage(slot: Int) {
+        val title = app.localized.getString(R.string.camera_number, slot + 1)
+        if (slot > 0) Text(title, style = MaterialTheme.typography.titleSmall)
+        app.images[slot]?.let {
+            Image(
+                it.asImageBitmap(),
+                contentDescription = title,
+                modifier = Modifier.fillMaxWidth().aspectRatio(it.width.toFloat() / it.height),
+                contentScale = ContentScale.FillWidth
+            )
+        } ?: Text(app.text(R.string.wait_image))
     }
 
     @Composable private fun Controls(call: JSONObject) {

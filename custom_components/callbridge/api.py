@@ -10,6 +10,7 @@ import voluptuous as vol
 from aiohttp import WSMsgType, web
 from homeassistant.components.http import KEY_HASS, KEY_HASS_USER, HomeAssistantView
 
+from . import services
 from .audio_bridge import parse
 from .camera_peer import CameraSession
 from .const import BASE, DOMAIN
@@ -83,6 +84,7 @@ class Devices(HomeAssistantView):
         b = admin(request)
         try:
             b.revoke(request.query["device_id"])
+            services.refresh(b)
         except KeyError:
             raise web.HTTPNotFound from None
         await b.store.async_save(b.data)
@@ -166,6 +168,8 @@ class Control(HomeAssistantView):
                 b.end(b.calls[m["call_id"]])
             else:
                 raise ValueError
+            if op in ("profile", "delete", "settings"):
+                services.refresh(b)
             b.changed()
             return self.json({})
         except INVALID:
@@ -193,6 +197,7 @@ class Exchange(HomeAssistantView):
         b = bridge(request)
         try:
             result = b.directory.exchange((await request.json())["code"], request.remote)
+            services.refresh(b)
             b.changed()
             await b.store.async_save(b.data)
             return self.json(result, headers=PRIVATE)
@@ -261,6 +266,7 @@ class Signal(HomeAssistantView):
             b.send(
                 key,
                 "ready",
+                recent=b.recent(key) if key in b.devices else [],
                 calls=[c.id for c in b.calls.values() if key in c.members()],
                 devices=[dict(id=k, name=d["name"]) for k, d in b.devices.items() if k != key],
             )
@@ -300,19 +306,32 @@ class Video(HomeAssistantView):
         await ws.prepare(request)
         token = await credential(ws, request)
         c = b.calls.get(call_id)
-        if not participant(c, token) or not c.fields.get("camera_entity"):
+        slot = request.query.get("slot", "0")
+        if (
+            not participant(c, token)
+            or slot not in ("0", "1", "2", "3", "4")
+            or int(slot) >= len(c.cameras)
+        ):
             await ws.close(code=4003)
             return ws
-        camera = c.fields["camera_entity"]
+        index = int(slot)
+        cameras = c.cameras
+        camera = cameras[index]
 
         async def frames():
             last = None
             while (
-                not ws.closed
-                and participant(b.calls.get(call_id), token)
-                and c.fields.get("camera_entity") == camera
+                not ws.closed and participant(b.calls.get(call_id), token) and c.cameras == cameras
             ):
-                live = c.camera_session and c.camera_session.latest
+                session = c.camera_session
+                if index:
+                    session = c.secondary.get(index)
+                    if c.winner and session is None:
+                        session = c.secondary[index] = CameraSession(
+                            b.hass, camera, None, None, lambda _: None, video_only=True
+                        )
+                        session.start()
+                live = session and session.latest
                 if live:
                     if live is last:
                         await asyncio.sleep(0.05)
@@ -325,10 +344,7 @@ class Video(HomeAssistantView):
                     except Exception:
                         await asyncio.sleep(1)
                         continue
-                if (
-                    not participant(b.calls.get(call_id), token)
-                    or c.fields.get("camera_entity") != camera
-                ):
+                if not participant(b.calls.get(call_id), token) or c.cameras != cameras:
                     return
                 if 0 < len(image) <= 3000000:
                     async with asyncio.timeout(2):
@@ -365,12 +381,17 @@ class Audio(HomeAssistantView):
         c.media[key] = ws
         try:
             if c.camera_audio:
+
+                def status_changed(status):
+                    c.camera_status = status
+                    b.send(key, "camera.status", c.id, status=status)
+
                 c.camera_session = CameraSession(
                     b.hass,
                     c.fields["camera_entity"],
                     c.codec,
                     ws.send_bytes,
-                    lambda status: b.send(key, "camera.status", c.id, status=status),
+                    status_changed,
                 )
                 c.camera_session.start()
             async for msg in ws:

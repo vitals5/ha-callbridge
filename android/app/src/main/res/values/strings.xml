@@ -67,4 +67,17 @@
     <string name="tone_hint">Used by profiles set to “Selected on phone”.</string>
     <string name="tone_saved">Ringtone saved</string>
     <string name="tone_unavailable">The ringtone picker is unavailable on this device.</string>
+    <string name="recent">Recent calls</string>
+    <string name="no_calls">No recent calls</string>
+    <string name="camera_number">Camera %1$d</string>
+    <string name="wait_image">Waiting for camera image…</string>
+    <string name="missed">Missed</string>
+    <string name="answered">Answered</string>
+    <string name="declined">Declined</string>
+    <string name="elsewhere">Answered elsewhere</string>
+    <string name="busy_call">Busy</string>
+    <string name="call_error">Failed</string>
+    <string name="action_done">Action</string>
+    <string name="ended">Ended</string>
+    <string name="outgoing_call">Outgoing</string>
 </resources>

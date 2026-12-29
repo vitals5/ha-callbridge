@@ -64,47 +64,13 @@
   "services": {
     "start_call": {
       "name": "Start a call",
-      "description": "Start a call.",
+      "description": "Call using the selected profile settings.",
       "fields": {
         "target_device": {
-          "name": "Device ID or all",
-          "description": "Device ID or all."
+          "name": "Device"
         },
         "profile": {
-          "name": "Profile ID",
-          "description": "Profile ID."
-        },
-        "title": {
-          "name": "Title",
-          "description": "Title."
-        },
-        "subtitle": {
-          "name": "Subtitle",
-          "description": "Subtitle."
-        },
-        "audio_mode": {
-          "name": "Audio mode",
-          "description": "Audio mode."
-        },
-        "camera_entity": {
-          "name": "Camera",
-          "description": "Camera."
-        },
-        "actions": {
-          "name": "Buttons",
-          "description": "Buttons."
-        },
-        "timeout_s": {
-          "name": "Ring time in seconds",
-          "description": "Ring time in seconds."
-        },
-        "wake_tier_override": {
-          "name": "Wake tier",
-          "description": "Wake tier."
-        },
-        "tts_message": {
-          "name": "Speech text",
-          "description": "Speech text."
+          "name": "Call profile"
         }
       }
     },
@@ -112,40 +78,34 @@
       "name": "End a call",
       "description": "End a call.",
       "fields": {
-        "call_id": {
-          "name": "Call ID",
-          "description": "Call ID."
-        },
         "target_device": {
-          "name": "Device ID or all",
-          "description": "Device ID or all."
+          "name": "Device"
         }
       }
     },
     "send_call_update": {
       "name": "Update a call",
-      "description": "Update a call.",
+      "description": "Update the selected device’s call. The camera can only change while ringing.",
       "fields": {
-        "call_id": {
-          "name": "Call ID",
-          "description": "Call ID."
+        "target_device": {
+          "name": "Device"
         },
         "title": {
-          "name": "Title",
-          "description": "Title."
+          "name": "Title"
         },
         "subtitle": {
-          "name": "Subtitle",
-          "description": "Subtitle."
+          "name": "Subtitle"
         },
         "camera_entity": {
-          "name": "Camera",
-          "description": "Camera."
-        },
-        "actions": {
-          "name": "Buttons",
-          "description": "Buttons."
+          "name": "Camera"
         }
+      }
+    }
+  },
+  "selector": {
+    "device": {
+      "options": {
+        "all": "All devices"
       }
     }
   }

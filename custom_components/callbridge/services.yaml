@@ -1,84 +1,41 @@
-hangup_call:
-  fields:
-    call_id:
-      required: false
-      selector:
-        text: {}
-    target_device:
-      required: false
-      selector:
-        text: {}
-send_call_update:
-  fields:
-    actions:
-      required: false
-      selector:
-        object: {}
-    call_id:
-      required: true
-      selector:
-        text: {}
-    camera_entity:
-      required: false
-      selector:
-        entity:
-          domain: camera
-    subtitle:
-      required: false
-      selector:
-        text: {}
-    title:
-      required: false
-      selector:
-        text: {}
 start_call:
   fields:
-    actions:
-      required: false
-      selector:
-        object: {}
-    audio_mode:
-      required: false
-      selector:
-        select:
-          options:
-          - two_way
-          - one_way_in
-          - alert_only
-    camera_entity:
-      required: false
-      selector:
-        entity:
-          domain: camera
-    profile:
-      required: false
-      selector:
-        text: {}
-    subtitle:
-      required: false
-      selector:
-        text: {}
     target_device:
       required: true
       selector:
-        text: {}
-    timeout_s:
-      required: false
+        select:
+          options: []
+          mode: dropdown
+    profile:
+      required: true
+      default: intercom
       selector:
-        number:
-          max: 120
-          min: 10
+        select:
+          options: []
+          mode: dropdown
+hangup_call:
+  fields:
+    target_device:
+      required: true
+      selector:
+        select:
+          options: []
+          mode: dropdown
+send_call_update:
+  fields:
+    target_device:
+      required: true
+      selector:
+        select:
+          options: []
+          mode: dropdown
     title:
-      required: false
       selector:
         text: {}
-    tts_message:
-      required: false
+    subtitle:
       selector:
         text: {}
-    wake_tier_override:
-      required: false
+    camera_entity:
       selector:
-        number:
-          max: 2
-          min: 1
+        entity:
+          domain: camera

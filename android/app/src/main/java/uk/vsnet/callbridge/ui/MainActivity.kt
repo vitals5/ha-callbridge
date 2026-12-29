@@ -98,6 +98,7 @@ class MainActivity : ComponentActivity() {
                 val data = Transport.pair(uri.getQueryParameter("url")!!, uri.getQueryParameter("code")!!)
                 app.vault.save(data)
                 runOnUiThread {
+                    app.recent = emptyList()
                     app.device = data
                     app.latency = -1
                     intent.data = null
@@ -254,6 +255,32 @@ class MainActivity : ComponentActivity() {
                 Modifier.fillMaxWidth(),
                 enabled = app.connected && app.call == null && permitted(RECORD_AUDIO)
             ) { Text(name) }
+        }
+        HorizontalDivider()
+        Text(app.text(R.string.recent), style = MaterialTheme.typography.titleLarge)
+        if (app.recent.isEmpty()) Text(app.text(if (app.connected) R.string.no_calls else R.string.offline))
+        val format = java.text.DateFormat.getDateTimeInstance(
+            java.text.DateFormat.SHORT,
+            java.text.DateFormat.SHORT,
+            app.localized.resources.configuration.locales[0]
+        )
+        app.recent.forEach { item ->
+            val result = when (item.optString("result")) {
+                "missed" -> R.string.missed
+                "declined" -> R.string.declined
+                "answered" -> R.string.answered
+                "answered_elsewhere" -> R.string.elsewhere
+                "busy" -> R.string.busy_call
+                "error" -> R.string.call_error
+                "action" -> R.string.action_done
+                else -> R.string.ended
+            }
+            val time = format.format(java.util.Date((item.optDouble("time") * 1000).toLong()))
+            val direction = if (item.optBoolean("outgoing")) R.string.outgoing_call else R.string.incoming
+            Column {
+                Text(app.label(item, "title").ifBlank { item.optString("profile") }, style = MaterialTheme.typography.titleMedium)
+                Text(time + " · " + app.text(direction) + " · " + app.text(result), style = MaterialTheme.typography.bodySmall)
+            }
         }
         HorizontalDivider()
         OutlinedButton({ chooseTone() }, Modifier.fillMaxWidth()) { Text(app.text(R.string.choose_tone)) }

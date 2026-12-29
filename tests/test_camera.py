@@ -110,3 +110,27 @@ async def test_no_camera_status():
     ):
         await session.run()
     status.assert_called_once_with("unavailable")
+
+
+@pytest.mark.parametrize("video_only", [False, True])
+async def test_provider_media_directions(video_only):
+    from aiortc.sdp import SessionDescription
+
+    offers = []
+
+    async def offer(sdp, session_id, callback):
+        offers.append([(m.kind, m.direction) for m in SessionDescription.parse(sdp).media])
+        raise ValueError
+
+    camera = SimpleNamespace(
+        webrtc_provider=SimpleNamespace(domain="go2rtc"),
+        async_handle_async_webrtc_offer=offer,
+        close_webrtc_session=Mock(),
+    )
+    session = CameraSession(Mock(), "camera.front", "pcm16", None, Mock(), video_only=video_only)
+    with patch(
+        "custom_components.callbridge.camera_peer.get_camera_from_entity_id", return_value=camera
+    ):
+        await session.run()
+    audio = [] if video_only else [("audio", "recvonly"), ("audio", "sendonly")]
+    assert offers == [[*audio, ("video", "recvonly")]]

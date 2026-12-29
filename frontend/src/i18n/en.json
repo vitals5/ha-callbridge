@@ -124,7 +124,7 @@
   "ringDefault": "Phone ringtone",
   "notification": "Notification sound",
   "alarm": "Alarm sound",
-  "silent": "Vibration only",
+  "silent": "No ringtone",
   "savedTone": "Previously selected sound",
   "output": "Default audio output",
   "speaker": "Speaker",
@@ -137,5 +137,16 @@
   "talkbackHint": "On answer, the phone connects directly to the camera audio. Requires a two-way camera stream in Home Assistant.",
   "browserHint": "The camera supplies images. Audio connects the phone and browser.",
   "cameraCall": "Phone ↔ camera · browser microphone off",
-  "device": "Selected on phone"
+  "device": "Selected on phone",
+  "cameraHint": "Only camera 1 carries audio. Add up to four more cameras for video.",
+  "extraCamera": "Add another camera",
+  "mainRequired": "Choose camera 1 or remove the additional cameras.",
+  "pattern": "Vibration",
+  "regular": "Default",
+  "shortPulse": "Short",
+  "doublePulse": "Double pulse",
+  "longPulse": "Long",
+  "customPulse": "Custom pattern",
+  "noPulse": "Off",
+  "pulseHint": "Alternate vibration and pause in milliseconds, e.g. 300, 180, 300, 1100. The pattern repeats while ringing."
 }

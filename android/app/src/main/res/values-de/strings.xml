@@ -67,4 +67,17 @@
     <string name="tone_hint">Gilt für Profile mit der Auswahl „Auf dem Telefon gewählt“.</string>
     <string name="tone_saved">Klingelton gespeichert</string>
     <string name="tone_unavailable">Die Klingeltonauswahl ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="recent">Letzte Anrufe</string>
+    <string name="no_calls">Noch keine Anrufe</string>
+    <string name="camera_number">Kamera %1$d</string>
+    <string name="wait_image">Warte auf Kamerabild…</string>
+    <string name="missed">Verpasst</string>
+    <string name="answered">Angenommen</string>
+    <string name="declined">Abgelehnt</string>
+    <string name="elsewhere">Anderweitig angenommen</string>
+    <string name="busy_call">Besetzt</string>
+    <string name="call_error">Fehlgeschlagen</string>
+    <string name="action_done">Aktion</string>
+    <string name="ended">Beendet</string>
+    <string name="outgoing_call">Ausgehend</string>
 </resources>

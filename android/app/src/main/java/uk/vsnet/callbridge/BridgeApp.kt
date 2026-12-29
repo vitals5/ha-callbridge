@@ -14,7 +14,6 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import androidx.compose.runtime.*
 import java.util.Locale
-import kotlin.concurrent.thread
 import okhttp3.*
 import org.json.JSONObject
 import uk.vsnet.callbridge.audio.CallOutput
@@ -42,12 +41,15 @@ class BridgeApp : Application() {
     var locale by mutableStateOf("")
     var latency by mutableIntStateOf(-1)
     var stats by mutableStateOf(JSONObject())
-    var image by mutableStateOf<Bitmap?>(null)
+    var vibratingCall = ""
+    val images = mutableStateMapOf<Int, Bitmap>()
+    var recent by mutableStateOf(emptyList<JSONObject>())
+    private var hasHistory = false
     var engine by mutableStateOf<Duplex?>(null)
     var actionFeedback by mutableIntStateOf(0)
     var pendingAction by mutableStateOf("")
     var cameraStatus by mutableStateOf("")
-    private var video: WebSocket? = null
+    private val videos = mutableMapOf<Int, WebSocket>()
     private var announcement: CallOutput? = null
     private var socket: WebSocket? = null
     private var url = ""
@@ -129,6 +131,7 @@ class BridgeApp : Application() {
                         if (code == 4003) {
                             problem = true
                             device = null
+                            recent = emptyList()
                             vault.prefs.edit().remove("identity").apply()
                             clear()
                             stopService(Intent(this@BridgeApp, SocketService::class.java))
@@ -194,27 +197,50 @@ class BridgeApp : Application() {
         }, 12000)
     }
 
+    private fun stopVideo() {
+        videos.values.forEach { it.cancel() }
+        videos.clear()
+        images.clear()
+    }
+
     private fun startVideo(m: JSONObject) {
-        video?.cancel()
-        video = null
-        val path = m.optString("video_url")
-        if (!path.startsWith("/api/callbridge/ws/video/")) return
-        video = Transport.client.newWebSocket(
-            Transport.request(url + path, m.getString("audio_token")),
-            object : WebSocketListener() {
-                override fun onMessage(webSocket: WebSocket, bytes: okio.ByteString) {
-                    if (bytes.size !in 1..3000000) return
-                    val frame = BitmapFactory.decodeByteArray(bytes.toByteArray(), 0, bytes.size) ?: return
-                    main.post { if (video === webSocket) image = frame }
+        stopVideo()
+        val paths = m.optJSONArray("video_urls")
+        repeat((paths?.length() ?: 1).coerceAtMost(5)) { slot ->
+            val path = paths?.optString(slot) ?: m.optString("video_url")
+            if (!path.startsWith("/api/callbridge/ws/video/")) return@repeat
+            videos[slot] = Transport.client.newWebSocket(
+                Transport.request(url + path, m.getString("audio_token")),
+                object : WebSocketListener() {
+                    override fun onMessage(webSocket: WebSocket, bytes: okio.ByteString) {
+                        if (bytes.size !in 1..3000000) return
+                        val data = bytes.toByteArray()
+                        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        BitmapFactory.decodeByteArray(data, 0, data.size, options)
+                        options.inJustDecodeBounds = false
+                        while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize.coerceAtLeast(1) > 1440) {
+                            options.inSampleSize = options.inSampleSize.coerceAtLeast(1) * 2
+                        }
+                        val frame = BitmapFactory.decodeByteArray(data, 0, data.size, options) ?: return
+                        main.post { if (videos[slot] === webSocket) images[slot] = frame }
+                    }
                 }
-            }
-        )
+            )
+        }
+    }
+
+    private fun readHistory(m: JSONObject) {
+        val list = m.optJSONArray("recent")
+        hasHistory = list != null
+        recent = if (list == null) emptyList() else List(minOf(10, list.length())) { list.getJSONObject(it) }
     }
 
     private fun handle(m: JSONObject) {
         val cid = m.getString("call_id")
         when (m.getString("type")) {
+            "history" -> readHistory(m)
             "ready" -> {
+                readHistory(m)
                 val list = m.getJSONArray("devices")
                 phones = (0 until list.length()).map {
                     val d = list.getJSONObject(it)
@@ -256,25 +282,11 @@ class BridgeApp : Application() {
                     }
                     dialDeadline = 0
                 }
-                val refreshVideo =
-                    first || m.optString("camera_entity") != call?.optString("camera_entity") ||
-                        m.getString("type") != call?.optString("type")
+                val refreshVideo = first || m.optString("camera_entity") != call?.optString("camera_entity") ||
+                    m.optString("extra_cameras") != call?.optString("extra_cameras")
                 call = m
                 if (refreshVideo) startVideo(m)
-                val path = m.optString("snapshot_url")
-                if (path.startsWith("/api/callbridge/snapshot/")) {
-                    val request = Transport.request(url + path, m.getString("audio_token"))
-                    thread {
-                        runCatching {
-                            val result = Transport.client.newCall(request).execute().use {
-                                if (it.isSuccessful) BitmapFactory.decodeStream(it.body?.byteStream()) else null
-                            }
-                            main.post { if (call === m && result != null && (image == null || video == null)) image = result }
-                        }
-                    }
-                } else {
-                    image = null
-                }
+                if (m.optString("camera_status").isNotEmpty()) cameraStatus = m.getString("camera_status")
                 if (active) {
                     if (consentId != cid) {
                         end(true)
@@ -354,6 +366,7 @@ class BridgeApp : Application() {
             return
         }
         if (consentId == id) return
+        stopVibration()
         consentId = id
         startForegroundService(Intent(this, CallService::class.java))
         if (!m.optBoolean("outgoing")) {
@@ -376,8 +389,8 @@ class BridgeApp : Application() {
         clear()
     }
     fun clear() {
-        video?.cancel()
-        video = null
+        stopVideo()
+        if (hasHistory && connected) send("history.get", cid = "")
         cameraStatus = ""
         pendingAction = ""
         actionFeedback = 0
@@ -388,7 +401,6 @@ class BridgeApp : Application() {
         consentId = ""
         stats = JSONObject()
         call = null
-        image = null
         speech?.shutdown()
         speech = null
         stopRinging()

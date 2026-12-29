@@ -3,10 +3,13 @@ import android.app.*
 import android.content.*
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.telecom.*
 import androidx.core.app.NotificationCompat
 import androidx.core.app.Person
@@ -90,14 +93,9 @@ fun BridgeApp.notifyCall() {
     val tone = m.optString("ringtone")
     val localTone = if (tone == "device") vault.prefs.getString("localTone", null)?.let(Uri::parse) else null
     val pattern = m.optJSONArray("vibration")
-    val vibration = if (pattern != null && pattern.length() > 0) {
-        LongArray(pattern.length()) {
-            pattern.getLong(it)
-        }
-    } else {
-        longArrayOf(0, 600, 400, 600)
-    }
-    val channel = "ring-" + listOf(m.optString("profile"), tone, localTone, vibration.toList(), m.optBoolean("dnd")).hashCode()
+    val vibration = ringPattern(LongArray(pattern?.length() ?: 0) { pattern!!.getLong(it) })
+    val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE).build()
+    val channel = "calls-v2-" + listOf(m.optString("profile"), tone, localTone, vibration.toList(), m.optBoolean("dnd")).hashCode()
     val uri = when {
         tone == "silent" -> null
         localTone != null -> localTone
@@ -108,9 +106,9 @@ fun BridgeApp.notifyCall() {
     }
     notifications.createNotificationChannel(
         NotificationChannel(channel, text(R.string.incoming), NotificationManager.IMPORTANCE_HIGH).apply {
-            setSound(uri, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE).build())
-            enableVibration(true)
-            vibrationPattern = vibration
+            setSound(uri, attrs)
+            // The call owns the waveform so a notification update cannot truncate it.
+            enableVibration(false)
             if (m.optBoolean("dnd") && notifications.isNotificationPolicyAccessGranted) setBypassDnd(true)
         }
     )
@@ -140,10 +138,34 @@ fun BridgeApp.notifyCall() {
     val note = builder.build()
     note.flags = note.flags or Notification.FLAG_INSISTENT
     runCatching { notifications.notify(RING, note) }.onFailure { if (!visible) return }
+    val settings = notifications.getNotificationChannel(channel)
+    val allowed = notifications.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL ||
+        settings?.canBypassDnd() == true
+    if (vibration.isNotEmpty() && allowed && notifications.areNotificationsEnabled() &&
+        (settings?.importance ?: 0) >= NotificationManager.IMPORTANCE_DEFAULT &&
+        getSystemService(AudioManager::class.java).ringerMode != AudioManager.RINGER_MODE_SILENT &&
+        vibratingCall != id
+    ) {
+        runCatching {
+            val motor = getSystemService(Vibrator::class.java)
+            if (motor.hasVibrator()) {
+                motor.vibrate(VibrationEffect.createWaveform(vibration, 0), attrs)
+                vibratingCall = id
+                val current = id
+                main.postDelayed({ if (vibratingCall == current) stopVibration() }, m.getLong("timeout_s") * 1000)
+            }
+        }
+    }
     if (visible) showCall(false)
     send("call.ringing")
 }
+fun BridgeApp.stopVibration() {
+    if (vibratingCall.isEmpty()) return
+    vibratingCall = ""
+    runCatching { getSystemService(Vibrator::class.java).cancel() }
+}
 fun BridgeApp.stopRinging() {
+    stopVibration()
     getSystemService(NotificationManager::class.java).cancel(RING)
     if (!active) {
         connection?.setDisconnected(DisconnectCause(DisconnectCause.LOCAL))

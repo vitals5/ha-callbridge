@@ -40,10 +40,14 @@ async def async_setup(hass, config):
 async def async_setup_entry(hass, entry):
     store: Store[dict] = Store(hass, 1, DOMAIN, private=True)
     data = await store.async_load() or await hass.async_add_executor_job(initial)
+    templates = await hass.async_add_executor_job(services.load_templates)
     b = hass.data[DOMAIN] = Bridge(hass, store, data)
+    b.service_templates = templates
+    services.refresh(b)
 
     def apply(hass, entry):
         b.settings.update(entry.options)
+        services.refresh(b)
         b.changed()
 
     async def update(hass, entry):
@@ -63,7 +67,7 @@ async def async_setup_entry(hass, entry):
         "callbridge-panel",
         sidebar_title="CallBridge",
         sidebar_icon="mdi:phone-in-talk",
-        module_url="/callbridge-assets/panel.js?v=0.1.4",
+        module_url="/callbridge-assets/panel.js?v=0.1.5",
         require_admin=True,
     )
     return True

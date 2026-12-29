@@ -11,7 +11,7 @@ from .audio_bridge import CameraSnapshot
 from .const import BASE, DOMAIN
 from .history import prune
 from .identity import Directory
-from .profiles import BASE_PROFILE, FIELDS, START
+from .profiles import BASE_PROFILE, FIELDS, START, validate_cameras
 from .wake import command
 
 
@@ -41,6 +41,14 @@ class Call:
     timer: asyncio.TimerHandle | None = None
 
     camera_session: object | None = None
+    secondary: dict = field(default_factory=dict)
+    camera_status: str = ""
+
+    @property
+    def cameras(self):
+        if main := self.fields.get("camera_entity"):
+            return [main, *self.fields.get("extra_cameras", [])]
+        return []
 
     @property
     def camera_audio(self):
@@ -55,6 +63,8 @@ class Call:
 
 
 class Bridge:
+    service_templates: tuple
+
     def __init__(self, hass, store, data):
         self.hass = hass
         self.store = store
@@ -134,6 +144,7 @@ class Bridge:
             **({} if wake_test or plain else self.data["profiles"][profile]),
             **{k: v for k, v in data.items() if k in FIELDS},
         }
+        validate_cameras(fields)
         tiers = {k: data.get("wake_tier_override", 2 if k in self.sockets else 1) for k in targets}
         c = Call(token_urlsafe(16), profile, fields, caller, targets, tiers, wake_test=wake_test)
         # Keep server-side action configuration out of every signaling message.
@@ -182,6 +193,8 @@ class Bridge:
             **c.fields,
             wake_test=c.wake_test,
             camera_audio=c.camera_audio,
+            camera_status=c.camera_status,
+            video_urls=[f"{BASE}/ws/video/{c.id}?slot={i}" for i in range(len(c.cameras))],
             video_url=f"{BASE}/ws/video/{c.id}" if c.fields.get("camera_entity") else "",
             audio_token=token,
             codec=c.codec or s["codec"],
@@ -192,12 +205,23 @@ class Bridge:
             snapshot_url=f"{BASE}/snapshot/{c.id}" if c.fields.get("camera_entity") else "",
         )
 
+    def recent(self, key):
+        prune(self.data)
+        return [
+            {k: row[k] for k in ("time", "title", "profile", "result", "outgoing") if k in row}
+            for row in reversed(self.data["history"])
+            if row["device_id"] == key and not row.get("wake_test")
+        ][:10]
+
     def record(self, c, key, result):
         row = dict(
             time=time(),
             profile=c.profile,
             device_id=key,
-            tier=c.tiers[key],
+            title=c.fields["title"],
+            outgoing=key == c.caller,
+            wake_test=c.wake_test,
+            tier=c.tiers.get(key),
             wake_ms=c.wake.get(key),
             result=result,
             action=c.action,
@@ -215,16 +239,19 @@ class Bridge:
             c.timer.cancel()
         for key in c.members():
             self.send(key, "call.hangup", c.id, reason=reason)
-            if key in c.targets:
+            if key in self.devices:
                 self.record(
                     c,
                     key,
                     "error" if reason == "error" else "answered" if c.winner else reason,
                 )
-                if reason == "missed":
+                if reason == "missed" and key in c.targets:
                     self.emit(c, "call_missed", key)
         if c.camera_session:
             c.camera_session.stop()
+        for session in c.secondary.values():
+            session.stop()
+        c.secondary.clear()
         for ws in c.media.values():
             self.hass.async_create_task(ws.close())
         self.emit(c, "call_ended", c.winner, reason=reason)
@@ -245,6 +272,9 @@ class Bridge:
             "camera_entity"
         ):
             raise ValueError
+        if fields.get("camera_entity") == "":
+            fields["extra_cameras"] = []
+        validate_cameras({**c.fields, **fields})
         if "actions" in fields:
             c.executions.clear()
         c.fields.update(fields)
@@ -287,6 +317,9 @@ class Bridge:
         if kind == "hello" and key in self.devices:
             self.devices[key]["mode"] = "LAN" if m.get("mode") == "LAN" else "WAN"
             self.changed()
+            return
+        if kind == "history.get" and key in self.devices:
+            self.send(key, "history", recent=self.recent(key))
             return
         if kind == "test" and key in self.devices:
             self.test_wake(key)

@@ -105,7 +105,8 @@ def jpeg(frame):
 
 
 class CameraSession:
-    def __init__(self, hass, entity_id, codec, send_packet, status):
+    def __init__(self, hass, entity_id, codec, send_packet, status, *, video_only=False):
+        self.video_only = video_only
         self.hass = hass
         self.entity_id = entity_id
         self.codec = codec
@@ -138,7 +139,9 @@ class CameraSession:
                 if not self.audio_received.is_set():
                     self.audio_received.set()
                     self.status(
-                        "duplex" if transceiver.currentDirection == "sendrecv" else "listen"
+                        "duplex"
+                        if transceiver.currentDirection in ("sendrecv", "sendonly")
+                        else "listen"
                     )
 
     async def video(self, track):
@@ -165,15 +168,23 @@ class CameraSession:
             pc = RTCPeerConnection(
                 RTCConfiguration(iceServers=[], bundlePolicy=RTCBundlePolicy.MAX_BUNDLE)
             )
-            self.mic = Microphone(self.codec)
-            transceiver = pc.addTransceiver(self.mic, direction="sendrecv")
+            # A single sendrecv m-line can force the RTSP backchannel codec
+            # onto the camera downlink. Negotiate each direction separately.
+            provider = getattr(camera, "webrtc_provider", None)
+            if not self.video_only:
+                self.mic = Microphone(self.codec)
+                if getattr(provider, "domain", None) == "go2rtc":
+                    pc.addTransceiver("audio", direction="recvonly")
+                    transceiver = pc.addTransceiver(self.mic, direction="sendonly")
+                else:
+                    transceiver = pc.addTransceiver(self.mic, direction="sendrecv")
             pc.addTransceiver("video", direction="recvonly")
             messages: asyncio.Queue = asyncio.Queue()
             async with asyncio.TaskGroup() as tasks:
 
                 @pc.on("track")
                 def receive(track):
-                    if track.kind == "audio":
+                    if track.kind == "audio" and not self.video_only:
                         tasks.create_task(self.audio(track, transceiver))
                     elif track.kind == "video":
                         tasks.create_task(self.video(track))
@@ -209,7 +220,8 @@ class CameraSession:
                     except TimeoutError:
                         self.status("unavailable")
 
-                tasks.create_task(watchdog())
+                if not self.video_only:
+                    tasks.create_task(watchdog())
                 while True:
                     msg = await messages.get()
                     if msg is None or isinstance(msg, WebRTCError):
