@@ -28,6 +28,7 @@ actions:
     data:
       target_device: !input phone
       profile: door
+      trigger_entity: !input bell
       timeout_s: 30
     response_variable: started
   - wait_for_trigger:

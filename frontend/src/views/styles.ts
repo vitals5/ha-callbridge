@@ -290,6 +290,30 @@ export const styles = css`
     align-items: start;
     gap: 18px;
   }
+  .message-field {
+    display: grid;
+    gap: 5px;
+  }
+  .message-field .between {
+    gap: 4px;
+  }
+  .message-field .insert {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 5px 9px;
+    gap: 4px;
+    --mdc-icon-size: 17px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .message-field small {
+    color: var(--secondary-text-color, #536770);
+  }
+  .editor .detector-source {
+    padding: 12px;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    gap: 10px;
+  }
   .editor .mode-grid {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: end;

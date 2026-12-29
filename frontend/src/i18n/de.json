@@ -114,7 +114,7 @@
   "afterPress": "Danach auflegen",
   "buttonOptions": "Tasten-ID, Symbol und Optionen",
   "parameters": "Aktionsdaten (optionales JSON-Objekt)",
-  "more": "Darstellung, Klingelton und Sprache",
+  "more": "Darstellung, Klingelton und Vibration",
   "invalidId": "Titel und gültige Profil-ID eingeben. Bis zu 64 Zeichen aus A–Z, a–z, 0–9, Bindestrich und Unterstrich.",
   "duplicateId": "Diese Profil-ID ist schon vergeben. Bitte eine andere wählen.",
   "invalidButton": "Bitte Beschriftungen und eindeutige Tasten-IDs prüfen.",
@@ -148,5 +148,15 @@
   "longPulse": "Lang",
   "customPulse": "Eigenes Muster",
   "noPulse": "Aus",
-  "pulseHint": "Abwechselnd Vibration und Pause in Millisekunden, z. B. 300, 180, 300, 1100. Das Muster wiederholt sich beim Klingeln."
+  "pulseHint": "Abwechselnd Vibration und Pause in Millisekunden, z. B. 300, 180, 300, 1100. Das Muster wiederholt sich beim Klingeln.",
+  "detectorName": "Meldername",
+  "insertDetector": "Meldernamen einfügen",
+  "detectorExample": "Rauchmelder Küche",
+  "example": "Beispiel",
+  "messageTooLong": "Bitte den Text kürzen, um den Namen einzufügen.",
+  "detectorHint": "Der Name kommt von der Entität, die die Automation ausgelöst hat. Für manuelle Anrufe oder Auslöser ohne Entität kannst du eine Ersatzentität wählen. Sonst erscheint „CallBridge“.",
+  "fallbackEntity": "Ersatzentität (optional)",
+  "speakRinging": "Das Telefon liest diesen Text beim Klingeln vor. Wenn das Feld leer ist, liest es den Titel vor.",
+  "speakAlert": "Aktiviere „Beim Klingeln vorlesen“, um die Ansage zu hören.",
+  "speakAnswer": "Das Telefon liest diesen Text nach dem Annehmen vor."
 }

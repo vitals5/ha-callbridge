@@ -8,6 +8,7 @@ from time import time
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
 from .audio_bridge import CameraSnapshot
+from .call_text import detector_name, render_call_text
 from .const import BASE, DOMAIN
 from .history import prune
 from .identity import Directory
@@ -27,6 +28,7 @@ class Call:
     caller: str
     targets: set[str]
     tiers: dict
+    detector: str
     wake_test: bool = False
     executions: dict = field(default_factory=dict)
     pressed: set[str] = field(default_factory=set)
@@ -145,8 +147,21 @@ class Bridge:
             **{k: v for k, v in data.items() if k in FIELDS},
         }
         validate_cameras(fields)
+        name = detector_name(
+            self.hass, data.get("trigger_entity"), fields.pop("fallback_entity", None)
+        )
+        render_call_text(fields, name)
         tiers = {k: data.get("wake_tier_override", 2 if k in self.sockets else 1) for k in targets}
-        c = Call(token_urlsafe(16), profile, fields, caller, targets, tiers, wake_test=wake_test)
+        c = Call(
+            token_urlsafe(16),
+            profile,
+            fields,
+            caller,
+            targets,
+            tiers,
+            wake_test=wake_test,
+            detector=name,
+        )
         # Keep server-side action configuration out of every signaling message.
         c.executions = {a["id"]: a["execute"] for a in fields["actions"] if "execute" in a}
         fields["actions"] = [
@@ -277,6 +292,7 @@ class Bridge:
         validate_cameras({**c.fields, **fields})
         if "actions" in fields:
             c.executions.clear()
+        render_call_text(fields, c.detector)
         c.fields.update(fields)
         for key in c.members():
             self.invite(c, key, update=True)

@@ -8,6 +8,8 @@ if TYPE_CHECKING:
 else:
     import voluptuous as vol
 
+from homeassistant.helpers import config_validation as cv
+
 from .const import DEFAULTS
 
 IDENT = vol.All(str, vol.Match(r"^[A-Za-z0-9_-]{1,64}$"))
@@ -92,6 +94,7 @@ PROFILE = vol.All(
     vol.Schema(
         {
             **FIELDS,
+            "fallback_entity": cv.entity_id,
             "actions": vol.All(
                 [{**ACTION, "execute": EXECUTION}], vol.Length(max=3), unique_buttons
             ),
@@ -103,6 +106,7 @@ START_FIELDS: dict = {
     **FIELDS,
     vol.Required("target_device"): vol.Any(IDENT, vol.All([IDENT], vol.Length(min=1))),
     "profile": IDENT,
+    "trigger_entity": cv.entity_id,
     "wake_tier_override": vol.In([1, 2]),
 }
 START = vol.Schema(START_FIELDS)

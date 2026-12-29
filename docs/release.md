@@ -1,8 +1,8 @@
-## Android call screen
+## Detector names in calls
 
-- Hang up and Decline now use a red button with a white hang-up icon in light and dark themes. Closing a wake test retains its normal color.
-- Action buttons display the icons chosen in the profile editor. All 7,447 Material Design Icons from the panel are available offline. An empty icon selection keeps a text-only button.
+- Insert `{entity_name}` into the title, subtitle or speech text with **+ Detector name** in Profiles. The editor previews the message as you type.
+- Use one profile for multiple detectors. CallBridge uses the triggering entity's display name when the current automation provides one. The live panel and Android phone receive the same resolved text.
+- Choose a fallback entity for manual calls and triggers without an entity. If neither name is available, the placeholder becomes CallBridge. Automations and scripts can also pass `trigger_entity` explicitly.
+- Choose **Spoken message** or **Read aloud when ringing** for immediate speech. See [setup and examples](https://github.com/vitals5/ha-callbridge/blob/v0.1.7/docs/setup.md#detector-names-in-calls).
 
-Install the signed APK over the previous version to keep your pairing. Existing Home Assistant profiles on v0.1.5 work without a server update. To choose a symbol, open **Profiles → Call buttons**, expand the button options, select an icon and save the profile.
-
-The Home Assistant packages are included for version consistency. There are no server or protocol changes.
+Update the integration in HACS or extract `CallBridge-HA-v0.1.7.zip` into the Home Assistant configuration directory. Restart Home Assistant and reload the panel. Android v0.1.6 already supports these messages. No new pairing is required.

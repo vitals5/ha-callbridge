@@ -34,6 +34,8 @@ type State = {
   notify: string[];
   calls: {
     profile: string;
+    title?: Profile["title"];
+    subtitle?: Profile["subtitle"];
     call_id: string;
     active: boolean;
     available: boolean;
@@ -440,7 +442,11 @@ class Panel extends LitElement {
           .map(
             (x) =>
               html`<article>
-                <b>${x.profile} · ${t(x.active ? "active" : "ringing")}</b>
+                <b
+                  >${label(x.title, this.lang) || x.profile} ·
+                  ${t(x.active ? "active" : "ringing")}</b
+                >
+                ${x.subtitle ? html`<p>${label(x.subtitle, this.lang)}</p>` : nothing}
                 ${x.available ? html`<button @click=${() => this.dial(x.call_id)}>${t("join")}</button>` : nothing}
                 <button
                   class="danger"
@@ -664,7 +670,7 @@ class Panel extends LitElement {
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.5" : "/callbridge-brand/logo.png?v=0.1.5"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.7" : "/callbridge-brand/logo.png?v=0.1.7"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>

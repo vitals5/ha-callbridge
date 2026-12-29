@@ -36,6 +36,27 @@ Automatic audio output uses the speaker for camera calls and announcements and t
 
 In Settings select a language, preferred codec, jitter target (60–120 ms), history retention (0–365 days), maximum call duration (default 300 seconds) and concurrent call limit (default three). The newest 500 outcomes fit in the history. The Android home screen requests the ten most recent calls for that phone. New entries include the call title, direction, time and result. Wake tests are excluded. Setting retention to zero clears the log. Device sensors retain their most recent values. Revocation terminates active sessions and removes the credential. Device registry cleanup can take one minute.
 
+### Detector names in calls
+
+In **Profiles**, press **+ Detector name** next to **Title**, **Subtitle** or **Speech text**. The button inserts `{entity_name}` at the cursor. The preview shows an example or the selected fallback. Save the profile and select it in **Start a call**. For example, a single profile with the title `Alarm · {entity_name}` and speech text `Please check {entity_name}.` can announce different detectors in the same automation.
+
+Choose **Spoken message** or enable **Read aloud when ringing** for immediate speech. An empty speech field uses the title when ringing. The phone may show the detector name on the lock screen. Titles can also appear in call history.
+
+CallBridge reads the triggering entity from the current Home Assistant automation run when that information is available. It uses the entity's display name at call start, even for later text updates. For manual calls, triggers without a single entity or entities missing from HA, choose an optional **Fallback entity**. If neither source resolves, the name is CallBridge. Test by changing a test entity's state. Running the actions manually skips the trigger.
+
+An explicit `trigger_entity` takes precedence. Use it if the automation does not expose a trigger to CallBridge, or pass the ID through as a variable when calling a script. This example assumes a state trigger and a saved profile with ID `alarm`.
+
+```yaml
+actions:
+  - action: callbridge.start_call
+    data:
+      target_device: all
+      profile: alarm
+      trigger_entity: "{{ trigger.entity_id }}"
+```
+
+Home Assistant renders the YAML template. Profile fields only support the literal `{entity_name}` placeholder. Each expanded text is limited to 256 characters. Button actions and service data are unaffected.
+
 ## Camera calls
 
 Choose a camera with working talkback in HA, select **Two-way audio** and leave **Talk to** set to **Camera**. Accept the call and grant microphone access. Talk normally without holding a button. The camera connection status distinguishes a negotiated duplex stream, listen-only audio and unavailable audio. Negotiation cannot confirm the physical speaker volume. Check HA preview settings and camera-specific audio settings. Providers limited to snapshots or a one-way stream cannot supply a microphone return path. On such cameras choose **Browser** if an operator is available.
@@ -50,7 +71,7 @@ Choose **CallBridge → Start a call** in the HA action editor, then select a ph
 
 | Action | Data |
 | --- | --- |
-| callbridge.start_call | Required target_device (ID, list or all). Optional profile, title, subtitle, audio_mode, camera_entity, extra_cameras (list of up to four), audio_peer (camera or panel), output (auto, speaker, earpiece or headset), actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
+| callbridge.start_call | Required target_device (ID, list or all). Optional profile, trigger_entity, title, subtitle, audio_mode, camera_entity, extra_cameras (list of up to four), audio_peer (camera or panel), output (auto, speaker, earpiece or headset), actions, timeout_s (10–120), wake_tier_override (1 or 2), tts_message. Returns call_id on request. |
 | callbridge.hangup_call | Exactly one of call_id or target_device |
 | callbridge.send_call_update | Either call_id or target_device and any of title, subtitle, camera_entity or actions. The camera can only be changed before answer. |
 

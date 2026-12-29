@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { label, profileId, search } from "../src/views/profiles";
+import { label, previewText, profileId, search } from "../src/views/profiles";
 
 test("profile titles and legacy labels follow the panel locale", () => {
   assert.equal(profileId("Haustür Straße 3"), "haustur_strasse_3");
@@ -38,4 +38,12 @@ test("icon results include IDs and support exact names", () => {
   assert.ok(
     search({}, "icons", "bell").some((x) => x.id === "mdi:doorbell-video"),
   );
+});
+
+test("preview substitutes detector names literally and only in placeholders", () => {
+  assert.equal(
+    previewText("Alarm at {entity_name} ({entity_name})", "Door $&"),
+    "Alarm at Door $& (Door $&)",
+  );
+  assert.equal(previewText("Door alert", "Kitchen"), "Door alert");
 });

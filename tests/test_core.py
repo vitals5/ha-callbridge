@@ -7,6 +7,7 @@ import pytest
 import voluptuous as vol
 
 from custom_components.callbridge.audio_bridge import HEADER, parse
+from custom_components.callbridge.call_text import automation_entity
 from custom_components.callbridge.history import diagnostics
 from custom_components.callbridge.identity import Directory
 from custom_components.callbridge.profiles import PROFILE, initial
@@ -73,6 +74,68 @@ def bridge():
         b.devices[key] = {"name": key, "last_seen": 0}
         b.sockets[key] = True
     return b
+
+
+def test_detector_from_current_automation_only():
+    def step(trigger):
+        item = Mock()
+        item.as_dict.return_value = {"changed_variables": {"trigger": trigger}}
+        return [item]
+
+    with patch("custom_components.callbridge.call_text.trace.trace_get") as current:
+        current.return_value = None
+        assert automation_entity() is None
+        current.assert_called_once_with(clear=False)
+        current.return_value = {"action/0": step({"entity_id": "binary_sensor.unrelated"})}
+        assert automation_entity() is None
+        for trigger in (
+            {"entity_id": "binary_sensor.kitchen"},
+            {"to_state": Mock(entity_id="binary_sensor.kitchen")},
+            {"event": Mock(data={"entity_id": "binary_sensor.kitchen"})},
+        ):
+            current.return_value = {"trigger/0": step(trigger)}
+            assert automation_entity() == "binary_sensor.kitchen"
+        for trigger in (None, {}, {"entity_id": "bad"}, {"entity_id": ["a.b", "c.d"]}):
+            current.return_value = {"trigger/1": step(trigger)}
+            assert automation_entity() is None
+
+
+async def test_detector_in_call_and_speech(bridge):
+    b = bridge
+    states = {"binary_sensor.kitchen": Mock(), "binary_sensor.hall": Mock()}
+    states["binary_sensor.kitchen"].name = "Kitchen"
+    states["binary_sensor.hall"].name = "Hall"
+    b.hass.states.get.side_effect = states.get
+    profile = b.data["profiles"]["alarm"] = PROFILE(
+        dict(
+            title={"en": "Alarm at {entity_name}", "de": "Alarm · {entity_name}"},
+            subtitle="{entity_name} detected smoke",
+            tts_message="Check {entity_name}. Repeat, {entity_name}.",
+            fallback_entity="binary_sensor.hall",
+            actions=[dict(id="ack", label="{entity_name}")],
+        )
+    )
+    first = b.calls[
+        b.start(dict(target_device="A", profile="alarm", trigger_entity="binary_sensor.kitchen"))
+    ]
+    invite = b.send.call_args.kwargs
+    assert invite["title"] == {"en": "Alarm at Kitchen", "de": "Alarm · Kitchen"}
+    assert invite["subtitle"] == "Kitchen detected smoke"
+    assert invite["tts_message"] == "Check Kitchen. Repeat, Kitchen."
+    assert invite["actions"][0]["label"] == "{entity_name}"
+    assert "fallback_entity" not in invite and "trigger_entity" not in invite
+    second = b.calls[b.start(dict(target_device="B", profile="alarm"))]
+    assert second.fields["subtitle"] == "Hall detected smoke"
+    states.clear()
+    b.update(first, {"subtitle": "Still active at {entity_name}"})
+    assert b.send.call_args.kwargs["subtitle"] == "Still active at Kitchen"
+    assert profile["title"]["en"] == "Alarm at {entity_name}"
+    assert profile["fallback_entity"] == "binary_sensor.hall"
+    b.end(first)
+    b.end(second)
+    manual = b.calls[b.start(dict(target_device="A", profile="alarm"))]
+    assert manual.fields["subtitle"] == "CallBridge detected smoke"
+    b.end(manual)
 
 
 async def test_phone_to_phone(bridge):

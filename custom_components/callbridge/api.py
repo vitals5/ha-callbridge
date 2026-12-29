@@ -111,6 +111,8 @@ class Control(HomeAssistantView):
                             dict(
                                 call_id=c.id,
                                 profile=c.profile,
+                                title=c.fields["title"],
+                                subtitle=c.fields["subtitle"],
                                 active=bool(c.winner),
                                 available=not c.caller
                                 and not c.camera_audio

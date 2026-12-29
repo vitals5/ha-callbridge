@@ -54,6 +54,7 @@ export type Profile = {
   timeout_s?: number;
   audio_mode?: string;
   camera_entity?: string;
+  fallback_entity?: string;
   extra_cameras?: string[];
   audio_peer?: string;
   output?: string;
@@ -66,6 +67,11 @@ export type Profile = {
 };
 export const label = (v: Label | undefined, lang: string) =>
   typeof v === "string" ? v : (v?.[lang] ?? v?.en ?? "");
+
+const detectorToken = "{entity_name}";
+export function previewText(value: string, detector: string) {
+  return value.replaceAll(detectorToken, () => detector);
+}
 
 const presets = [
   "script.turn_on",
@@ -316,6 +322,69 @@ export class ProfileEditor {
             this.change();
           }}
       /></label>`;
+    const detector = p.fallback_entity
+      ? h.states?.[p.fallback_entity]?.attributes.friendly_name ||
+        p.fallback_entity.split(".")[1]?.replaceAll("_", " ") ||
+        t("detectorExample")
+      : t("detectorExample");
+    const hasDetector = [
+      label(p.title, lang),
+      label(p.subtitle, lang),
+      p.tts_message ?? "",
+    ].some((text) => text.includes(detectorToken));
+    const message = (key: "title" | "subtitle" | "tts_message") => {
+      const value = label(p[key], lang);
+      const change = (v: string) => {
+        p[key] = v;
+        this.change();
+      };
+      return html`<div class="message-field">
+        <div class="between">
+          <label for=${"message-" + key}>${t(key)}</label>
+          <button
+            type="button"
+            class="insert"
+            aria-label=${t("insertDetector") + " · " + t(key)}
+            @click=${(event: Event) => {
+              const input = (event.currentTarget as HTMLButtonElement)
+                .closest(".message-field")!
+                .querySelector("input")!;
+              if (
+                input.value.length -
+                  (input.selectionEnd! - input.selectionStart!) +
+                  detectorToken.length >
+                input.maxLength
+              ) {
+                this.status = "messageTooLong";
+                this.redraw();
+                return;
+              }
+              input.setRangeText(
+                detectorToken,
+                input.selectionStart!,
+                input.selectionEnd!,
+                "end",
+              );
+              change(input.value);
+              input.focus();
+            }}
+          >
+            <ha-icon icon="mdi:plus"></ha-icon>${t("detectorName")}
+          </button>
+        </div>
+        <input
+          id=${"message-" + key}
+          name=${key}
+          type="text"
+          maxlength="256"
+          .value=${value}
+          ?required=${key === "title"}
+          @input=${(event: Event) => change((event.target as HTMLInputElement).value)}
+        />
+        ${value.includes(detectorToken) ? html`<small>${t("example")} · ${previewText(value, detector)}</small>` : nothing}
+      </div>`;
+    };
+
     const checkbox = (
       key: string,
       checked: boolean | undefined,
@@ -551,8 +620,7 @@ export class ProfileEditor {
             <section>
               <article>
                 <h2>${t("profile")}</h2>
-                ${field("title", label(p.title, lang), (v) => (p.title = v), true)}
-                ${field("subtitle", label(p.subtitle, lang), (v) => (p.subtitle = v))}
+                ${message("title")} ${message("subtitle")}
                 <section class="mode-grid">
                   ${select("audio_mode", ["two_way", "one_way_in", "alert_only"], p.audio_mode ?? "two_way", (v) => (p.audio_mode = v))}
                   <label
@@ -570,6 +638,30 @@ export class ProfileEditor {
                       }}
                   /></label>
                 </section>
+                ${p.audio_mode !== "one_way_in" ? checkbox("announce", p.announce, (v) => (p.announce = v)) : nothing}
+                ${message("tts_message")}
+                <small
+                  >${t(p.audio_mode === "one_way_in" || p.announce ? "speakRinging" : p.audio_mode === "alert_only" ? "speakAlert" : "speakAnswer")}</small
+                >
+                ${
+                  hasDetector || p.fallback_entity
+                    ? html`
+                        <section class="detector-source">
+                          <small>${t("detectorHint")}</small>
+                          ${lookup(
+                            "fallback_entity",
+                            t("fallbackEntity"),
+                            "",
+                            p.fallback_entity,
+                            (v) => {
+                              if (v) p.fallback_entity = v;
+                              else delete p.fallback_entity;
+                            },
+                          )}
+                        </section>
+                      `
+                    : nothing
+                }
                 ${lookup("camera_entity", t("camera_entity"), "camera", p.camera_entity, (v) => (p.camera_entity = v))}
                 ${
                   p.camera_entity || p.extra_cameras?.length
@@ -602,7 +694,6 @@ export class ProfileEditor {
                 }
                 ${select("output", ["auto", "speaker", "earpiece", "headset"], p.output ?? "auto", (v) => (p.output = v))}
                 ${!p.output || p.output === "auto" ? html`<small>${t("outputHint")}</small>` : nothing}
-                ${p.audio_mode === "one_way_in" || p.announce ? field("tts_message", p.tts_message ?? "", (v) => (p.tts_message = v)) : nothing}
                 <details>
                   <summary>${t("more")}</summary>
                   <section>
@@ -628,8 +719,6 @@ export class ProfileEditor {
                     )}
                     ${this.pattern === "customPulse" ? html`${field("vibration", this.vibration, (v) => (this.vibration = v))}<small>${t("pulseHint")}</small>` : nothing}
                     ${checkbox("dnd", p.dnd, (v) => (p.dnd = v))}
-                    ${checkbox("announce", p.announce, (v) => (p.announce = v))}
-                    ${p.audio_mode !== "one_way_in" && !p.announce ? field("tts_message", p.tts_message ?? "", (v) => (p.tts_message = v)) : nothing}
                   </section>
                 </details>
                 <details>

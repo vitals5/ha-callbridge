@@ -114,7 +114,7 @@
   "afterPress": "End call after pressing",
   "buttonOptions": "Button ID, icon and options",
   "parameters": "Action data (optional JSON object)",
-  "more": "Appearance, ringtone and speech",
+  "more": "Appearance, ringtone and vibration",
   "invalidId": "Enter a title and a valid profile ID with up to 64 letters, digits, hyphens or underscores.",
   "duplicateId": "This ID is in use. Choose another profile ID.",
   "invalidButton": "Check the button labels and unique button IDs.",
@@ -148,5 +148,15 @@
   "longPulse": "Long",
   "customPulse": "Custom pattern",
   "noPulse": "Off",
-  "pulseHint": "Alternate vibration and pause in milliseconds, e.g. 300, 180, 300, 1100. The pattern repeats while ringing."
+  "pulseHint": "Alternate vibration and pause in milliseconds, e.g. 300, 180, 300, 1100. The pattern repeats while ringing.",
+  "detectorName": "Detector name",
+  "insertDetector": "Insert detector name",
+  "detectorExample": "Kitchen smoke detector",
+  "example": "Example",
+  "messageTooLong": "Shorten the text to insert the name.",
+  "detectorHint": "The name comes from the entity that triggered the automation. For manual calls or triggers without an entity, choose a fallback or leave it empty to use CallBridge.",
+  "fallbackEntity": "Fallback entity (optional)",
+  "speakRinging": "The phone reads this message while ringing. Leave it empty to read the title.",
+  "speakAlert": "Enable speech while ringing to hear this message.",
+  "speakAnswer": "The phone reads this message after you answer."
 }

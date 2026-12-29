@@ -27,7 +27,7 @@ See [setup](docs/setup.md), [tunnel configuration](docs/cloudflared.md), [troubl
 
 ## Start a call
 
-In Home Assistant choose **CallBridge → Start a call**, then select a device and profile by name. Profiles support one primary camera with talkback and up to four additional video feeds. Advanced overrides remain available in YAML.
+In Home Assistant choose **CallBridge → Start a call**, then select a device and profile by name. Profiles support one primary camera with talkback and up to four additional video feeds. Use **+ Detector name** in a profile to [show and announce the triggering entity](docs/setup.md#detector-names-in-calls). Advanced overrides remain available in YAML.
 
 ```yaml
 action: callbridge.start_call
