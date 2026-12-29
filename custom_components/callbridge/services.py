@@ -12,7 +12,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.service import async_register_admin_service, async_set_service_schema
 from homeassistant.util.yaml import load_yaml
 
-from .call_text import automation_entity
+from .call_text import automation_trigger
 from .const import DOMAIN
 from .profiles import FIELDS, IDENT, START
 
@@ -64,9 +64,10 @@ def register(hass):
             b = hass.data[DOMAIN]
             data = dict(call.data)
             if call.service == "start_call":
-                if "trigger_entity" not in data and (entity := automation_entity()):
-                    data["trigger_entity"] = entity
-                return {"call_id": b.start(data)}
+                entity, state = automation_trigger()
+                if entity:
+                    data.setdefault("trigger_entity", entity)
+                return {"call_id": b.start(data, trigger_state=state)}
             if call.service == "send_call_update":
                 if "call_id" in data:
                     target = b.calls[data.pop("call_id")]

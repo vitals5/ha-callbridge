@@ -95,6 +95,7 @@ PROFILE = vol.All(
         {
             **FIELDS,
             "fallback_entity": cv.entity_id,
+            "fixed_entity": bool,
             "actions": vol.All(
                 [{**ACTION, "execute": EXECUTION}], vol.Length(max=3), unique_buttons
             ),

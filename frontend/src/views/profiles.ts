@@ -30,7 +30,7 @@ const iconNames = [
 ];
 
 export type Catalog = {
-  states?: Record<string, { attributes: { friendly_name?: string } }>;
+  states?: Record<string, { state?: string; attributes: { friendly_name?: string } }>;
   services?: Record<string, Record<string, { name?: string }>>;
 };
 type Execution = {
@@ -55,6 +55,7 @@ export type Profile = {
   audio_mode?: string;
   camera_entity?: string;
   fallback_entity?: string;
+  fixed_entity?: boolean;
   extra_cameras?: string[];
   audio_peer?: string;
   output?: string;
@@ -68,9 +69,14 @@ export type Profile = {
 export const label = (v: Label | undefined, lang: string) =>
   typeof v === "string" ? v : (v?.[lang] ?? v?.en ?? "");
 
-const detectorToken = "{entity_name}";
-export function previewText(value: string, detector: string) {
-  return value.replaceAll(detectorToken, () => detector);
+const detectorToken = "{entity_value}";
+const hasToken = (text: string) => /\{entity_(value|name)\}/.test(text);
+export function previewText(text: string, name: string, value: string) {
+  return Array.from(
+    text.replace(/\{entity_(value|name)\}/g, (token) =>
+      token === detectorToken ? value : name,
+    ),
+  ).slice(0, 256).join("");
 }
 
 const presets = [
@@ -154,6 +160,9 @@ export class ProfileEditor {
   private picker = "";
   private query = "";
   constructor(private redraw: () => void) {}
+  get previewEntity() {
+    return this.draft?.fallback_entity;
+  }
   private change() {
     this.status = "";
     this.dirty = true;
@@ -322,6 +331,9 @@ export class ProfileEditor {
             this.change();
           }}
       /></label>`;
+    const detectorValue = p.fallback_entity
+      ? (h.states?.[p.fallback_entity]?.state ?? "unknown")
+      : t("valueExample");
     const detector = p.fallback_entity
       ? h.states?.[p.fallback_entity]?.attributes.friendly_name ||
         p.fallback_entity.split(".")[1]?.replaceAll("_", " ") ||
@@ -331,7 +343,7 @@ export class ProfileEditor {
       label(p.title, lang),
       label(p.subtitle, lang),
       p.tts_message ?? "",
-    ].some((text) => text.includes(detectorToken));
+    ].some(hasToken);
     const message = (key: "title" | "subtitle" | "tts_message") => {
       const value = label(p[key], lang);
       const change = (v: string) => {
@@ -344,7 +356,7 @@ export class ProfileEditor {
           <button
             type="button"
             class="insert"
-            aria-label=${t("insertDetector") + " · " + t(key)}
+            aria-label=${t("insertValue") + " · " + t(key)}
             @click=${(event: Event) => {
               const input = (event.currentTarget as HTMLButtonElement)
                 .closest(".message-field")!
@@ -369,7 +381,7 @@ export class ProfileEditor {
               input.focus();
             }}
           >
-            <ha-icon icon="mdi:plus"></ha-icon>${t("detectorName")}
+            <ha-icon icon="mdi:plus"></ha-icon>${t("entityValue")}
           </button>
         </div>
         <input
@@ -381,7 +393,8 @@ export class ProfileEditor {
           ?required=${key === "title"}
           @input=${(event: Event) => change((event.target as HTMLInputElement).value)}
         />
-        ${value.includes(detectorToken) ? html`<small>${t("example")} · ${previewText(value, detector)}</small>` : nothing}
+        ${hasToken(value) ? html`<small>${t("example")} · ${previewText(value, detector, detectorValue)}</small>` : nothing}
+        ${key === "subtitle" && !value.trim() ? html`<small>${t("subtitleHint")}</small>` : nothing}
       </div>`;
     };
 
@@ -655,9 +668,15 @@ export class ProfileEditor {
                             p.fallback_entity,
                             (v) => {
                               if (v) p.fallback_entity = v;
-                              else delete p.fallback_entity;
+                              else {
+                                delete p.fallback_entity;
+                                delete p.fixed_entity;
+                              }
                             },
                           )}
+                          ${p.fallback_entity
+                            ? checkbox("fixedEntity", p.fixed_entity, (v) => (p.fixed_entity = v))
+                            : nothing}
                         </section>
                       `
                     : nothing

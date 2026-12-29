@@ -89,7 +89,9 @@ class Panel extends LitElement {
   private connecting = false;
   set hass(value: Hass) {
     const first = !this.home;
+    const source = this.tab === 2 && this.editor.previewEntity;
     const changed =
+      (source && value.states?.[source]?.state !== this.home?.states?.[source]?.state) ||
       value.language !== this.home?.language ||
       value.themes?.darkMode !== this.home?.themes?.darkMode;
     this.home = value;
@@ -670,7 +672,7 @@ class Panel extends LitElement {
           <img
             class="brand"
             alt="CallBridge"
-            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.7" : "/callbridge-brand/logo.png?v=0.1.7"}
+            src=${this.home?.themes?.darkMode ? "/callbridge-brand/dark_logo.png?v=0.1.8" : "/callbridge-brand/logo.png?v=0.1.8"}
           />
         </h1>
         <i class=${"dot " + (this.ready ? "ok" : "")}></i>

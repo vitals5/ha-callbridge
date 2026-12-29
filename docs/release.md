@@ -1,8 +1,7 @@
-## Detector names in calls
+## Entity values and speech on the call screen
 
-- Insert `{entity_name}` into the title, subtitle or speech text with **+ Detector name** in Profiles. The editor previews the message as you type.
-- Use one profile for multiple detectors. CallBridge uses the triggering entity's display name when the current automation provides one. The live panel and Android phone receive the same resolved text.
-- Choose a fallback entity for manual calls and triggers without an entity. If neither name is available, the placeholder becomes CallBridge. Automations and scripts can also pass `trigger_entity` explicitly.
-- Choose **Spoken message** or **Read aloud when ringing** for immediate speech. See [setup and examples](https://github.com/vitals5/ha-callbridge/blob/v0.1.7/docs/setup.md#detector-names-in-calls).
+- **+ Entity value** inserts `{entity_value}` in a profile's title, subtitle or speech text. To switch an existing profile, select `{entity_name}` before pressing the button. Saved name placeholders keep their previous meaning.
+- State triggers use the value captured at the time of the trigger when available. To read a text helper instead, select it as the fallback entity and enable **Always use this entity**. A binary sensor usually returns `on` or `off`.
+- Leave the subtitle blank to display speech text on Android and in the Home Assistant call panel. A custom subtitle still takes priority. Speech text may be visible on the lock screen.
 
-Update the integration in HACS or extract `CallBridge-HA-v0.1.7.zip` into the Home Assistant configuration directory. Restart Home Assistant and reload the panel. Android v0.1.6 already supports these messages. No new pairing is required.
+Update the Home Assistant integration in HACS or extract `CallBridge-HA-v0.1.8.zip` into your configuration directory. Restart Home Assistant and reload the panel. No Android update or new pairing is required. See [setup and examples](https://github.com/vitals5/ha-callbridge/blob/v0.1.8/docs/setup.md#entity-values-in-calls).

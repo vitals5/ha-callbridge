@@ -11,8 +11,8 @@ android {
         applicationId = namespace
         minSdk = 28
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.1.7"
+        versionCode = 9
+        versionName = "0.1.8"
         testInstrumentationRunner = "uk.vsnet.callbridge.CallScreenCheck"
     }
     externalNativeBuild {

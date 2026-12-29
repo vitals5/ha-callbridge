@@ -149,14 +149,17 @@
   "customPulse": "Custom pattern",
   "noPulse": "Off",
   "pulseHint": "Alternate vibration and pause in milliseconds, e.g. 300, 180, 300, 1100. The pattern repeats while ringing.",
-  "detectorName": "Detector name",
-  "insertDetector": "Insert detector name",
-  "detectorExample": "Kitchen smoke detector",
+  "detectorExample": "Last detector",
   "example": "Example",
-  "messageTooLong": "Shorten the text to insert the name.",
-  "detectorHint": "The name comes from the entity that triggered the automation. For manual calls or triggers without an entity, choose a fallback or leave it empty to use CallBridge.",
+  "messageTooLong": "Shorten the text to insert the placeholder.",
+  "detectorHint": "The value is the state of the triggering entity. Binary sensors usually report “on” or “off”. To use a text helper, select it below and enable “Always use this entity”.",
   "fallbackEntity": "Fallback entity (optional)",
   "speakRinging": "The phone reads this message while ringing. Leave it empty to read the title.",
   "speakAlert": "Enable speech while ringing to hear this message.",
-  "speakAnswer": "The phone reads this message after you answer."
+  "speakAnswer": "The phone reads this message after you answer.",
+  "entityValue": "Entity value",
+  "insertValue": "Insert entity value",
+  "valueExample": "Kitchen smoke detector",
+  "subtitleHint": "Leave the subtitle empty to show the speech text during the call.",
+  "fixedEntity": "Always use this entity"
 }

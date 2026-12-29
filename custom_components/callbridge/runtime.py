@@ -8,7 +8,7 @@ from time import time
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
 from .audio_bridge import CameraSnapshot
-from .call_text import detector_name, render_call_text
+from .call_text import Detector, detector_text, display_subtitle, render_call_text
 from .const import BASE, DOMAIN
 from .history import prune
 from .identity import Directory
@@ -28,7 +28,7 @@ class Call:
     caller: str
     targets: set[str]
     tiers: dict
-    detector: str
+    detector: Detector
     wake_test: bool = False
     executions: dict = field(default_factory=dict)
     pressed: set[str] = field(default_factory=set)
@@ -45,6 +45,10 @@ class Call:
     camera_session: object | None = None
     secondary: dict = field(default_factory=dict)
     camera_status: str = ""
+
+    @property
+    def subtitle(self):
+        return display_subtitle(self.fields)
 
     @property
     def cameras(self):
@@ -121,7 +125,7 @@ class Bridge:
             dict(target_device=key, wake_tier_override=1, audio_mode="alert_only"), wake_test=True
         )
 
-    def start(self, data, caller="", *, wake_test=False, plain=False):
+    def start(self, data, caller="", *, wake_test=False, plain=False, trigger_state=None):
         data = START(data)
         target = data["target_device"]
         targets = set(
@@ -147,10 +151,14 @@ class Bridge:
             **{k: v for k, v in data.items() if k in FIELDS},
         }
         validate_cameras(fields)
-        name = detector_name(
-            self.hass, data.get("trigger_entity"), fields.pop("fallback_entity", None)
+        detector = detector_text(
+            self.hass,
+            data.get("trigger_entity"),
+            fields.pop("fallback_entity", None),
+            fields.pop("fixed_entity", False),
+            trigger_state,
         )
-        render_call_text(fields, name)
+        render_call_text(fields, detector)
         tiers = {k: data.get("wake_tier_override", 2 if k in self.sockets else 1) for k in targets}
         c = Call(
             token_urlsafe(16),
@@ -160,7 +168,7 @@ class Bridge:
             targets,
             tiers,
             wake_test=wake_test,
-            detector=name,
+            detector=detector,
         )
         # Keep server-side action configuration out of every signaling message.
         c.executions = {a["id"]: a["execute"] for a in fields["actions"] if "execute" in a}
@@ -205,7 +213,7 @@ class Bridge:
             "call.update" if update else "call.active" if c.winner else "call.invite",
             c.id,
             profile=c.profile,
-            **c.fields,
+            **{**c.fields, "subtitle": c.subtitle},
             wake_test=c.wake_test,
             camera_audio=c.camera_audio,
             camera_status=c.camera_status,

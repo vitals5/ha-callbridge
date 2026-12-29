@@ -42,8 +42,16 @@ test("icon results include IDs and support exact names", () => {
 
 test("preview substitutes detector names literally and only in placeholders", () => {
   assert.equal(
-    previewText("Alarm at {entity_name} ({entity_name})", "Door $&"),
+    previewText("Alarm at {entity_name} ({entity_name})", "Door $&", "on"),
     "Alarm at Door $& (Door $&)",
   );
-  assert.equal(previewText("Door alert", "Kitchen"), "Door alert");
+  assert.equal(previewText("Door alert", "Kitchen", "on"), "Door alert");
+});
+
+test("preview renders entity states without reinterpreting their contents", () => {
+  assert.equal(
+    previewText("{entity_name} · {entity_value}", "Alarm", "{entity_name} $&"),
+    "Alarm · {entity_name} $&",
+  );
+  assert.equal(previewText("{entity_value}", "Counter", "0"), "0");
 });

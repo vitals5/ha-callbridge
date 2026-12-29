@@ -36,15 +36,17 @@ Automatic audio output uses the speaker for camera calls and announcements and t
 
 In Settings select a language, preferred codec, jitter target (60–120 ms), history retention (0–365 days), maximum call duration (default 300 seconds) and concurrent call limit (default three). The newest 500 outcomes fit in the history. The Android home screen requests the ten most recent calls for that phone. New entries include the call title, direction, time and result. Wake tests are excluded. Setting retention to zero clears the log. Device sensors retain their most recent values. Revocation terminates active sessions and removes the credential. Device registry cleanup can take one minute.
 
-### Detector names in calls
+### Entity values in calls
 
-In **Profiles**, press **+ Detector name** next to **Title**, **Subtitle** or **Speech text**. The button inserts `{entity_name}` at the cursor. The preview shows an example or the selected fallback. Save the profile and select it in **Start a call**. For example, a single profile with the title `Alarm · {entity_name}` and speech text `Please check {entity_name}.` can announce different detectors in the same automation.
+In **Profiles**, press **+ Entity value** next to **Title**, **Subtitle** or **Speech text**. This inserts `{entity_value}` at the cursor. To update a profile from v0.1.7, select the old `{entity_name}` placeholder before pressing the button. Existing name placeholders still use the display name.
 
-Choose **Spoken message** or enable **Read aloud when ringing** for immediate speech. An empty speech field uses the title when ringing. The phone may show the detector name on the lock screen. Titles can also appear in call history.
+For example, set the title to `Alarm`, leave the subtitle empty and enter `Please check {entity_value}.` as the speech text. When the entity named Last detector has the state `Kitchen smoke detector`, the phone and live panel show “Please check Kitchen smoke detector.” under the title. Entering a subtitle overrides this display without changing speech. For immediate playback choose **Spoken message** or enable **Read aloud when ringing**. An empty speech field uses the title when ringing.
 
-CallBridge reads the triggering entity from the current Home Assistant automation run when that information is available. It uses the entity's display name at call start, even for later text updates. For manual calls, triggers without a single entity or entities missing from HA, choose an optional **Fallback entity**. If neither source resolves, the name is CallBridge. Test by changing a test entity's state. Running the actions manually skips the trigger.
+The value is the raw Home Assistant state. A binary sensor typically reports `on` or `off`. For a readable message, select a text helper under **Fallback entity** and enable **Always use this entity**. This reads the selected entity at call start, even if a different device triggered the automation. The preview uses the selected entity or an example. Choose values suitable for the lock screen. Titles can also appear in call history.
 
-An explicit `trigger_entity` takes precedence. Use it if the automation does not expose a trigger to CallBridge, or pass the ID through as a variable when calling a script. This example assumes a state trigger and a saved profile with ID `alarm`.
+With the fixed source disabled, CallBridge uses the current automation's triggering entity when available. It keeps the state from the trigger even if it changes before the call starts. If only an entity ID is available, CallBridge reads the current state at call start. Later text updates reuse the same value. Manual calls and triggers without an entity use the optional fallback. A missing source yields `unknown` for the value and CallBridge for the name. Test by changing a test entity's state. Running the actions manually skips the trigger.
+
+An explicit `trigger_entity` overrides automatic trigger detection. Use it if the automation does not expose a trigger to CallBridge, or pass the ID through as a variable when calling a script. This example assumes a state trigger and a saved profile with ID `alarm`.
 
 ```yaml
 actions:
@@ -55,7 +57,7 @@ actions:
       trigger_entity: "{{ trigger.entity_id }}"
 ```
 
-Home Assistant renders the YAML template. Profile fields only support the literal `{entity_name}` placeholder. Each expanded text is limited to 256 characters. Button actions and service data are unaffected.
+Home Assistant renders the YAML template. Profile fields support the literal `{entity_value}` and `{entity_name}` placeholders. Each expanded text is limited to 256 characters. Button actions and service data are unaffected.
 
 ## Camera calls
 

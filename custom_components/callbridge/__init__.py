@@ -67,7 +67,7 @@ async def async_setup_entry(hass, entry):
         "callbridge-panel",
         sidebar_title="CallBridge",
         sidebar_icon="mdi:phone-in-talk",
-        module_url="/callbridge-assets/panel.js?v=0.1.7",
+        module_url="/callbridge-assets/panel.js?v=0.1.8",
         require_admin=True,
     )
     return True
